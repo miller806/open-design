@@ -179,3 +179,59 @@ daemon 构建、根 `pnpm guard` 与 `pnpm typecheck` 通过。CLI `od project i
   `pnpm tools-dev start web --daemon-port 18456 --web-port 18573`。
   原数据目录、媒体配置目录和 namespace 记录在 `.tmp/personal-acceptance/live-state.json`（不入库）。
 - 真实模型生成验收尚未完成；此前 `od run start` 被宿主审批拒绝。
+
+## 上游同步守则（每次同步必读）
+
+个人版是长期的线上分支：官方 main 会持续前进，个人版只应保留「成为一个人本地设计工具」
+所必需的差异。同步时按下面的固定立场处理冲突，避免每次重新判断。
+
+### 一次性准备
+
+```bash
+git remote add upstream git@github.com:nexu-io/open-design.git   # 已完成
+git fetch upstream main
+```
+
+HTTPS 走本地代理时容易 TLS 抖动；upstream 与 origin 一样用 SSH 最稳。
+
+### 同步流程（5 步）
+
+```bash
+git fetch upstream main
+git switch -c sync/upstream-<版本>          # 永远在新分支上合并，main 保持可回退
+git merge upstream/main
+# 按下方「冲突立场表」解冲突 → guard / typecheck / 聚焦测试
+git switch main && git merge --ff-only sync/upstream-<版本>
+```
+
+同步前可先用 `git merge-tree --write-tree HEAD upstream/main` 预演，只读、不动工作区，
+输出第一段就是会冲突的文件清单。
+
+### 冲突立场表
+
+| 文件 | 立场 |
+| --- | --- |
+| `apps/web/src/analytics/client.ts` | **固定 ours**：个人版没有浏览器 SDK、身份与网络传输，只有惰性桩 |
+| `apps/web/src/components/EntrySettingsMenu.tsx` | **固定 ours**：官方社交/社区/企业入口整块删除 |
+| `apps/web/src/components/EntryShell.tsx` step 0 | **ours**（本地欢迎页），但**移植**与云无关的上游改进（日文模型名、API Key 占位符、baseUrl 提示等） |
+| `apps/web/src/App.tsx` | **两边都要**：个人版的路由/面板逻辑 + 上游的基础设施（如切 profile 时重置 tab） |
+| `data/plugin-previews/manifest.json` | 取**上游**版本，再删掉本地已移除的示例条目（当前 3 个 marketing 示例） |
+| 云端 onboarding 测试 | 删除。个人版没有 AMR 登录/云欢迎页，这些用例断言的是已删除的 UI |
+
+### 判断原则
+
+- 上游新增的**云端**能力（AMR/Vela 媒体目录、会话 keychain、Workspace/计费、遥测）：
+  合并进来但由 `personalMode` 与「路由不挂载」拦住，不要为了删而制造冲突。
+- 上游新增的**非云**修复（纯 bug fix、i18n、可访问性、本地预览）：一律移植。
+- 删除类冲突（本地删了示例/营销内容）永远取本地删除，上游对该文件的修改直接丢弃。
+
+## 已知遗留（同步后仍成立）
+
+- daemon 的云平面在个人模式下**不挂载路由**（`server.ts` 的 `cloudPlaneMounted`），Team 资源
+  reconcile 也跳过，这是设计而非缺陷；不要改成「挂载后再逐个拒绝」。
+- `apps/web/src/analytics/*` 的安全遥测模块仍在生产包内，但**没有任何调用方会激活它**：
+  `setExceptionTrackingContext` 在 `apps/web/src` 中零调用，所以缓冲区永远不派发。
+  删除它需要同时改写约 20 个 `observability/*` 测试（实测会新增 141 个失败），
+  属于单独一笔改造，不要在同步提交里顺手做。
+- web 测试套件存在历史遗留失败（云端 onboarding 与遥测断言），个人化改造时应逐个
+  按「已删除能力」清理，而不是靠 `skip` 掩盖。
