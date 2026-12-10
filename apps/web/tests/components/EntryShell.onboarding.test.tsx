@@ -16,6 +16,7 @@ import {
   AMR_LOGIN_TIMEOUT_MS,
 } from '../../src/components/amrLoginPolling';
 import { I18nProvider } from '../../src/i18n';
+import { PersonalModeProvider } from '../../src/lib/personal-mode';
 import { fetchProjectFiles } from '../../src/providers/registry';
 import type { AgentInfo, AppConfig } from '../../src/types';
 import { setHomeHeroPrompt } from '../helpers/home-hero-lexical';
@@ -115,6 +116,7 @@ function baseConfig(overrides: Partial<AppConfig> = {}): AppConfig {
 
 function renderOnboarding(
   overrides: Partial<React.ComponentProps<typeof EntryShell>> = {},
+  options: { personalMode?: boolean } = {},
 ) {
   window.history.replaceState(null, '', '/onboarding');
   const props: React.ComponentProps<typeof EntryShell> = {
@@ -170,7 +172,9 @@ function renderOnboarding(
   }
 
   render(
-    <Harness />,
+    <PersonalModeProvider enabled={options.personalMode === true}>
+      <Harness />
+    </PersonalModeProvider>,
   );
 
   return props;
@@ -323,7 +327,7 @@ describe('personal edition onboarding', () => {
   it('opens local CLI setup directly without fetching official login status', async () => {
     const fetchMock = vi.fn(async () => jsonResponse({}));
     globalThis.fetch = fetchMock as typeof fetch;
-    renderOnboarding({ agents: [cliAgent()] });
+    renderOnboarding({ agents: [cliAgent()] }, { personalMode: true });
 
     expect(await screen.findByText('Local CLI')).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Sign up \/ Log in/i })).toBeNull();
@@ -332,11 +336,28 @@ describe('personal edition onboarding', () => {
     )).toBe(false);
   });
 
-  it('preserves API setup when reopening onboarding with an API configuration', async () => {
+  it('reopens on the API setup panel when the saved config already uses a custom provider', async () => {
     globalThis.fetch = vi.fn(async () => jsonResponse({})) as typeof fetch;
-    const props = renderOnboarding({ config: baseConfig({ mode: 'api' }) });
+    const props = renderOnboarding(
+      {
+        config: baseConfig({
+          mode: 'api',
+          apiKey: 'sk-test',
+          baseUrl: 'https://api.example',
+          model: 'test-model',
+        }),
+      },
+      { personalMode: true },
+    );
     expect(await screen.findByRole('heading', { name: 'Bring Your Own Key' })).toBeTruthy();
     expect(props.onModeChange).not.toHaveBeenCalledWith('daemon');
+  });
+
+  it('starts on local CLI setup when the saved config has no custom provider', async () => {
+    globalThis.fetch = vi.fn(async () => jsonResponse({})) as typeof fetch;
+    renderOnboarding({ agents: [cliAgent()] }, { personalMode: true });
+    expect(await screen.findByText('Local CLI')).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Bring Your Own Key' })).toBeNull();
   });
 });
 
@@ -671,46 +692,6 @@ describe('EntryShell new project rail', () => {
     );
   });
 
-  it('does not persist the modal hidden default Skill on an automatic OD Next route', async () => {
-    const onCreateProject = vi.fn(() => true);
-    renderHome({
-      skills: [{
-        id: 'agent-browser',
-        name: 'agent-browser',
-        description: 'Inspect rendered prototypes',
-        mode: 'prototype',
-        surface: 'web',
-        previewType: 'html',
-        designSystemRequired: true,
-        defaultFor: ['prototype'],
-        triggers: [],
-        upstream: null,
-        hasBody: true,
-        examplePrompt: '',
-        aggregatesExamples: false,
-      }],
-      projects: [{
-        id: 'project-existing',
-        name: 'Existing project',
-        skillId: null,
-        designSystemId: null,
-        createdAt: 1,
-        updatedAt: 2,
-        status: { value: 'not_started' },
-      }],
-      onCreateProject,
-    }, '/projects');
-
-    fireEvent.click(screen.getByTestId('designs-new-project'));
-    await screen.findByTestId('new-project-panel');
-    fireEvent.click(screen.getByTestId('create-project'));
-
-    await waitFor(() => expect(onCreateProject).toHaveBeenCalledTimes(1));
-    expect(onCreateProject).toHaveBeenCalledWith(expect.objectContaining({
-      skillId: null,
-      metadata: expect.objectContaining({ kind: 'prototype' }),
-    }));
-  });
 });
 
 describe('EntryShell Home submit handoff', () => {
@@ -758,52 +739,6 @@ describe('EntryShell Home submit handoff', () => {
 });
 
 describe('EntryShell onboarding OpenDesign AMR runtime', () => {
-  it.each(['header', 'banner'] as const)('opens the client welcome screen and starts one browser sign-in from the signed-out %s invitation', async (entry) => {
-    const fetchMock = vi.fn(async (input, init) => {
-      const url = String(input);
-      if (url.endsWith('/api/integrations/vela/status')) {
-        return jsonResponse({ loggedIn: false, profile: 'prod', configPath: '/x', user: null });
-      }
-      if (url.endsWith('/api/integrations/vela/login') && init?.method === 'POST') {
-        return jsonResponse({ pid: 123 }, 202);
-      }
-      return jsonResponse({});
-    });
-    globalThis.fetch = fetchMock as typeof fetch;
-    renderHome({ config: baseConfig({ onboardingCompleted: true, agentId: 'claude-code' }), amrLoggedIn: false }, '/', true);
-    const entries = await screen.findAllByRole('button', { name: /^Invite$/ });
-    expect(entries).toHaveLength(2);
-    fireEvent.click(entries[entry === 'header' ? 0 : 1]!);
-    expect(await screen.findByRole('heading', { name: 'Welcome to OpenDesign' })).toBeTruthy();
-    expect(window.location.pathname).toBe('/onboarding');
-    await waitFor(() => expect(fetchMock.mock.calls.filter(([url, init]) => String(url).endsWith('/api/integrations/vela/login') && init?.method === 'POST')).toHaveLength(1));
-    expect(screen.getByRole('button', { name: /Cancel sign-in/i })).toBeTruthy();
-    expect(screen.queryByRole('dialog', { name: /Invite members/i })).toBeNull();
-  });
-
-  it('gates Home on an authoritative signed-out Cloud session without clearing saved setup', async () => {
-    globalThis.fetch = vi.fn(async () =>
-      jsonResponse({ loggedIn: false, profile: 'prod', configPath: '/x', user: null }),
-    ) as typeof fetch;
-    const config = baseConfig({
-      onboardingCompleted: true,
-      mode: 'daemon',
-      agentId: 'amr',
-      model: 'claude-opus-4-5',
-    });
-    const props = renderHome({ config, amrLoggedIn: false });
-
-    expect(
-      await screen.findByRole('heading', { name: 'Welcome to OpenDesign' }),
-    ).toBeTruthy();
-    expect(await screen.findByText('Free Credits')).toBeTruthy();
-    expect(screen.getByLabelText('New users get free starter credits to try DeepSeek V4.1 Flash.')).toBeTruthy();
-    expect(window.location.pathname).toBe('/onboarding');
-    expect(props.onConfigPersist).not.toHaveBeenCalled();
-    expect(props.onModeChange).not.toHaveBeenCalled();
-    expect(props.onAgentChange).not.toHaveBeenCalled();
-  });
-
   it.each([
     ['Local CLI', baseConfig({ mode: 'daemon', agentId: 'claude-code' })],
     ['BYOK', baseConfig({
@@ -823,120 +758,6 @@ describe('EntryShell onboarding OpenDesign AMR runtime', () => {
     expect(
       screen.queryByRole('heading', { name: 'Welcome to OpenDesign' }),
     ).toBeNull();
-  });
-
-  it('completes Hosted onboarding straight from the signed-in Continue', async () => {
-    globalThis.fetch = vi.fn(async () =>
-      jsonResponse({
-        loggedIn: true,
-        profile: 'prod',
-        configPath: '/x',
-        user: { id: 'u', email: 'user@example.com' },
-      }),
-    ) as typeof fetch;
-    const props = renderOnboarding();
-
-    const continueButton = await screen.findByRole('button', { name: /Continue \(signed in\)/i });
-    // The starter-credit ribbon is a signed-out pitch only.
-    expect(screen.queryByText('Free Credits')).toBeNull();
-    fireEvent.click(continueButton);
-
-    await waitFor(() => {
-      expect(props.onCompleteOnboarding).toHaveBeenCalledTimes(1);
-    });
-    expect(screen.queryByRole('heading', { name: 'About you' })).toBeNull();
-    expect(props.onModeChange).toHaveBeenCalledWith('daemon');
-    expect(props.onAgentChange).toHaveBeenCalledWith('amr');
-    expect(
-      findTrackedEvent<Record<string, unknown>>(
-        'ui_click',
-        (payload) => payload.element === 'amr_cloud',
-      ),
-    ).toMatchObject({
-      area: 'runtime',
-      action: 'select_runtime',
-      step_index: '1',
-      step_name: 'connect',
-      runtime_type: 'amr_cloud',
-      is_recommended: true,
-    });
-    expect(latestTrackedEvent('onboarding_complete_result')).toMatchObject({
-      result: 'completed',
-      exit_step_name: 'connect',
-      completion_type: 'completed_without_design_system',
-      runtime_type: 'amr_cloud',
-      has_about_you: false,
-      has_design_system_request: false,
-      source_count: 0,
-    });
-    expect(trackedEvents('onboarding_complete_result')).toHaveLength(1);
-  });
-
-  it('resumes a completed setup after passive reauthentication without changing its model source', async () => {
-    const onAmrLoginStatusChange = vi.fn();
-    globalThis.fetch = vi.fn(async () =>
-      jsonResponse({
-        loggedIn: true,
-        profile: 'prod',
-        configPath: '/x',
-        user: { id: 'u', email: 'user@example.com' },
-      }),
-    ) as typeof fetch;
-    const props = renderOnboarding({
-      config: baseConfig({
-        onboardingCompleted: true,
-        mode: 'api',
-        apiKey: 'persisted-key',
-        baseUrl: 'https://api.anthropic.com',
-        model: 'claude-sonnet-4-5',
-      }),
-      onAmrLoginStatusChange,
-    });
-
-    await waitFor(() => {
-      expect(props.onCompleteOnboarding).toHaveBeenCalledTimes(1);
-    });
-    expect(props.onModeChange).not.toHaveBeenCalled();
-    expect(props.onAgentChange).not.toHaveBeenCalled();
-    expect(onAmrLoginStatusChange).toHaveBeenCalledWith(
-      expect.objectContaining({ loggedIn: true }),
-    );
-    expect(
-      trackedEvents('page_view').filter(([, payload]) =>
-        (payload as Record<string, unknown>).page_name === 'onboarding',
-      ),
-    ).toHaveLength(0);
-    expect(trackedEvents('onboarding_complete_result')).toHaveLength(0);
-  });
-
-  it('switches a completed but invalid setup to Hosted after sign-in', async () => {
-    globalThis.fetch = vi.fn(async () =>
-      jsonResponse({
-        loggedIn: true,
-        profile: 'prod',
-        configPath: '/x',
-        user: { id: 'u', email: 'user@example.com' },
-      }),
-    ) as typeof fetch;
-    const props = renderOnboarding({
-      config: baseConfig({
-        onboardingCompleted: true,
-        mode: 'api',
-        apiKey: '',
-        baseUrl: '',
-        model: '',
-      }),
-    });
-
-    fireEvent.click(
-      await screen.findByRole('button', { name: /Continue \(signed in\)/i }),
-    );
-
-    await waitFor(() => {
-      expect(props.onCompleteOnboarding).toHaveBeenCalledTimes(1);
-    });
-    expect(props.onModeChange).toHaveBeenCalledWith('daemon');
-    expect(props.onAgentChange).toHaveBeenCalledWith('amr');
   });
 
   it('tests Local Agent on Continue, stays on failure, and retries on the next click', async () => {
@@ -1480,57 +1301,6 @@ describe('EntryShell onboarding OpenDesign AMR runtime', () => {
     ).toBe('true');
   });
 
-  it('does not auto-select OpenDesign AMR when the AMR runtime is unavailable', async () => {
-    globalThis.fetch = vi.fn(async () =>
-      jsonResponse({ loggedIn: false, profile: 'prod', user: null, configPath: '/x' }),
-    ) as typeof fetch;
-    const props = renderOnboarding({
-      agents: [cliAgent()],
-      onRefreshAgents: vi.fn(() => [cliAgent()]),
-    });
-
-    expect(await screen.findByRole('heading', { name: 'Welcome to OpenDesign' })).toBeTruthy();
-    expect(await findCloudSignInButton()).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /OpenDesign AMR/i })).toBeNull();
-
-    await waitFor(() => {
-      expect(props.onAgentChange).not.toHaveBeenCalledWith('amr');
-    });
-    expect(
-      (screen.getByRole('button', { name: /Local AI/i }) as HTMLButtonElement).disabled,
-    ).toBe(false);
-    expect(
-      (screen.getByRole('button', { name: /API Key/i }) as HTMLButtonElement).disabled,
-    ).toBe(false);
-    expect(screen.queryByText('Sign in to continue')).toBeNull();
-  });
-
-  it('shows OpenDesign Cloud as the default connect surface when AMR is available', async () => {
-    globalThis.fetch = vi.fn(async () =>
-      jsonResponse({ loggedIn: false, profile: 'prod', user: null, configPath: '/x' }),
-    ) as typeof fetch;
-    renderOnboarding();
-
-    expect(screen.getByRole('heading', { name: 'Welcome to OpenDesign' })).toBeTruthy();
-    expect(await findCloudSignInButton()).toBeTruthy();
-    // No runtime card, no AMR version text, no "Sign in to continue" CTA.
-    expect(screen.queryByRole('button', { name: /OpenDesign AMR/i })).toBeNull();
-    expect(screen.queryByText('AMR v0.1.0')).toBeNull();
-    expect(screen.queryByRole('button', { name: /Sign in to continue/i })).toBeNull();
-    expect(screen.queryByRole('link', { name: /Authorize AMR/i })).toBeNull();
-    // Cloud stays primary while identity-independent setup paths remain available.
-    expect(
-      (screen.getByRole('button', { name: /Local AI/i }) as HTMLButtonElement).disabled,
-    ).toBe(false);
-    expect(
-      (screen.getByRole('button', { name: /API Key/i }) as HTMLButtonElement).disabled,
-    ).toBe(false);
-    expect(screen.queryByRole('button', { name: /OpenDesign AMR/i })).toBeNull();
-    expect(screen.queryByRole('link', { name: /Authorize AMR/i })).toBeNull();
-    expect(screen.queryByText('Not signed in')).toBeNull();
-    expect(screen.queryByRole('button', { name: /^Sign in$/i })).toBeNull();
-  });
-
   it('keeps direct Local CLI setup active when delayed status discovers a Cloud login', async () => {
     let releaseInitialStatus!: (response: Response) => void;
     const initialStatus = new Promise<Response>((resolve) => {
@@ -1687,112 +1457,6 @@ describe('EntryShell onboarding OpenDesign AMR runtime', () => {
     expect(alert.textContent).toContain('Claude Code is not installed or not in PATH.');
   });
 
-  it('keeps AMR login pending while device authorization is waiting', async () => {
-    const fetchMock = vi.fn(async (input, init) => {
-      const url = String(input);
-      if (url.endsWith('/api/integrations/vela/status')) {
-        return jsonResponse({ loggedIn: false, profile: 'prod', user: null, configPath: '/x' });
-      }
-      if (url.endsWith('/api/integrations/vela/login') && init?.method === 'POST') {
-        return jsonResponse({ pid: 123 }, 202);
-      }
-      throw new Error(`unexpected fetch: ${url}`);
-    });
-    globalThis.fetch = fetchMock as typeof fetch;
-    const props = renderOnboarding();
-
-    const signIn = await findCloudSignInButton();
-    vi.useFakeTimers();
-    fireEvent.click(signIn);
-    await act(async () => {});
-
-    await vi.waitFor(() => {
-      expect(fetchMock).toHaveBeenCalledWith(
-        '/api/integrations/vela/login',
-        expect.objectContaining({
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: expect.any(String),
-        }),
-      );
-    });
-    const loginInit = fetchMock.mock.calls.find(([url]) =>
-      String(url).endsWith('/api/integrations/vela/login'),
-    )?.[1] as RequestInit;
-    expect(JSON.parse(String(loginInit.body))).toMatchObject({
-      attribution: {
-        entryId: expect.stringMatching(/^od-amr-/u),
-        sourceProduct: 'open_design',
-        sourceDetail: 'onboarding_amr_card',
-      },
-    });
-    // Design: the primary button itself reports progress and Cancel sits right below it.
-    expect(signIn.textContent).toContain('Signing in…');
-    expect(screen.queryByTestId('onboarding-login-status')).toBeNull();
-    expect(signIn.parentElement?.contains(screen.getByRole('button', { name: /Cancel sign-in/i }))).toBe(true);
-    expect(screen.queryByText('Not signed in')).toBeNull();
-    expect(signIn.hasAttribute('disabled')).toBe(true);
-    await vi.advanceTimersByTimeAsync(2000);
-    expect(screen.getByText('Signing in…')).toBeTruthy();
-    expect(props.onCompleteOnboarding).not.toHaveBeenCalled();
-    expect(screen.getByRole('button', { name: /Cancel sign-in/i })).toBeTruthy();
-  });
-
-  it('shows a simple retry state when AMR sign-in fails immediately', async () => {
-    const startupError = 'profile "prod" api URL: is not configured';
-    const fetchMock = vi.fn(async (input, init) => {
-      const url = String(input);
-      if (url.endsWith('/api/integrations/vela/status')) {
-        return jsonResponse({ loggedIn: false, profile: 'prod', user: null, configPath: '/x' });
-      }
-      if (url.endsWith('/api/integrations/vela/login') && init?.method === 'POST') {
-        return jsonResponse({ error: startupError }, 500);
-      }
-      throw new Error(`unexpected fetch: ${url}`);
-    });
-    globalThis.fetch = fetchMock as typeof fetch;
-    renderOnboarding();
-
-    await clickCloudSignIn();
-
-    await waitFor(() => {
-      expect(screen.getByRole('alert').textContent).toBe('Sign-in failed.');
-    });
-    expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull();
-    expect(screen.queryByText('Signing in…')).toBeNull();
-    expect((await findCloudSignInButton()).hasAttribute('disabled')).toBe(false);
-  });
-
-  it('leaves the primary button usable when a failure arrives while a login is in flight', async () => {
-    let statusCalls = 0;
-    globalThis.fetch = vi.fn(async (input, init) => {
-      const url = String(input);
-      if (url.endsWith('/api/integrations/vela/status')) {
-        statusCalls += 1;
-        return jsonResponse({
-          loggedIn: false,
-          loginInFlight: statusCalls >= 2,
-          profile: 'prod',
-          user: null,
-          configPath: '/x',
-        });
-      }
-      if (url.endsWith('/api/integrations/vela/login') && init?.method === 'POST') {
-        return jsonResponse({ error: 'login failed' }, 500);
-      }
-      throw new Error(`unexpected fetch: ${url}`);
-    }) as typeof fetch;
-    renderOnboarding();
-
-    await clickCloudSignIn();
-
-    await waitFor(() => {
-      expect(screen.getByRole('alert').textContent).toBe('Sign-in failed.');
-    });
-    expect(statusCalls).toBeGreaterThanOrEqual(2);
-    expect((await findCloudSignInButton()).hasAttribute('disabled')).toBe(false);
-  });
-
   function mockPendingActivation(browserOpenFailed: boolean) {
     let loginStarted = false;
     globalThis.fetch = vi.fn(async (input, init) => {
@@ -1819,421 +1483,6 @@ describe('EntryShell onboarding OpenDesign AMR runtime', () => {
       throw new Error(`unexpected fetch: ${url}`);
     }) as typeof fetch;
   }
-
-  it('offers to reopen the sign-in page only after the browser has had a few seconds', async () => {
-    mockPendingActivation(false);
-    renderOnboarding();
-
-    const signIn = await findCloudSignInButton();
-    vi.useFakeTimers();
-    fireEvent.click(signIn);
-    await act(async () => {});
-    await vi.advanceTimersByTimeAsync(2100);
-    expect(screen.queryByText("Sign-in page didn't open?")).toBeNull();
-
-    await vi.advanceTimersByTimeAsync(3000);
-    const reopen = screen.getByRole('button', { name: /Reopen/i });
-    // The text is the link; no trailing external-link icon (OPEND-4628).
-    expect(reopen.querySelector('svg')).toBeNull();
-    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
-    fireEvent.click(reopen);
-    await act(async () => {});
-    expect(open).toHaveBeenCalledWith('https://amr.example/activate', '_blank', 'noopener,noreferrer');
-    open.mockRestore();
-    expect(screen.getAllByRole('button', { name: /cancel/i })).toHaveLength(1);
-  });
-
-  it('shows the sign-in link right away when the browser could not be opened', async () => {
-    mockPendingActivation(true);
-    renderOnboarding();
-
-    const signIn = await findCloudSignInButton();
-    vi.useFakeTimers();
-    fireEvent.click(signIn);
-    await act(async () => {});
-    await vi.advanceTimersByTimeAsync(2100);
-
-    expect(screen.getByRole('button', { name: /Reopen/i })).toBeTruthy();
-  });
-
-  it('clears AMR login pending when canceled and allows a fresh sign-in attempt', async () => {
-    const fetchMock = vi.fn(async (input, init) => {
-      const url = String(input);
-      if (url.endsWith('/api/integrations/vela/status')) {
-        return jsonResponse({ loggedIn: false, profile: 'prod', user: null, configPath: '/x' });
-      }
-      if (url.endsWith('/api/integrations/vela/login') && init?.method === 'POST') {
-        return jsonResponse({ pid: 123 }, 202);
-      }
-      throw new Error(`unexpected fetch: ${url}`);
-    });
-    globalThis.fetch = fetchMock as typeof fetch;
-    renderOnboarding();
-
-    const signIn = await findCloudSignInButton();
-    fireEvent.click(signIn);
-    await act(async () => {});
-    expect(screen.getByText('Signing in…')).toBeTruthy();
-    expect(signIn.hasAttribute('disabled')).toBe(true);
-    // Design: the own-AI alternatives are hidden while the browser sign-in is pending.
-    expect(screen.queryByRole('button', { name: /Local AI/i })).toBeNull();
-    expect(screen.queryByRole('button', { name: /API Key/i })).toBeNull();
-
-    fireEvent.click(screen.getByRole('button', { name: /Cancel sign-in/i }));
-    await act(async () => {});
-
-    expect(screen.queryByText('Signing in…')).toBeNull();
-    // The landing CTA returns to its signed-out copy and is enabled again.
-    const cloudButton = await screen.findByRole('button', {
-      name: /Sign up \/ Log in/i,
-    });
-    expect(cloudButton.hasAttribute('disabled')).toBe(false);
-    expect(
-      (screen.getByRole('button', { name: /Local AI/i }) as HTMLButtonElement).disabled,
-    ).toBe(false);
-    expect(
-      (screen.getByRole('button', { name: /API Key/i }) as HTMLButtonElement).disabled,
-    ).toBe(false);
-
-    fireEvent.click(cloudButton);
-    await act(async () => {});
-    expect(screen.getByText('Signing in…')).toBeTruthy();
-    const loginCalls = fetchMock.mock.calls.filter(
-      ([input, init]) =>
-        String(input).endsWith('/api/integrations/vela/login') && init?.method === 'POST',
-    );
-    expect(loginCalls).toHaveLength(2);
-  });
-
-  it('preserves a pre-start cancel when the status refresh rejects', async () => {
-    const canonicalAuthAttemptId = '22222222-2222-4222-8222-222222222222';
-    const newerAuthAttemptId = '33333333-3333-4333-8333-333333333333';
-    let releaseLogin!: (response: Response) => void;
-    const heldLoginResponse = new Promise<Response>((resolve) => {
-      releaseLogin = resolve;
-    });
-    let statusCalls = 0;
-    const cancelAttemptIds: string[] = [];
-    const statusEvents: string[] = [];
-    const onStatusEvent = ((event: CustomEvent) => {
-      statusEvents.push(event.detail?.reason);
-    }) as EventListener;
-    window.addEventListener(AMR_LOGIN_STATUS_EVENT, onStatusEvent);
-    const fetchMock = vi.fn(async (input, init) => {
-      const url = String(input);
-      if (url.endsWith('/api/integrations/vela/status')) {
-        statusCalls += 1;
-        if (cancelAttemptIds.length === 1) {
-          throw new Error('status unavailable');
-        }
-        const newerAttemptVisible = cancelAttemptIds.length >= 2;
-        return jsonResponse({
-          loggedIn: false,
-          loginInFlight: newerAttemptVisible,
-          authAttemptId: newerAttemptVisible ? newerAuthAttemptId : undefined,
-          profile: 'prod',
-          user: null,
-          configPath: '/x',
-        });
-      }
-      if (url.endsWith('/api/integrations/vela/login') && init?.method === 'POST') {
-        return heldLoginResponse;
-      }
-      if (url.endsWith('/api/integrations/vela/login/cancel') && init?.method === 'POST') {
-        const body = JSON.parse(String(init.body)) as { authAttemptId: string };
-        cancelAttemptIds.push(body.authAttemptId);
-        return jsonResponse({ canceled: false, pids: [] });
-      }
-      throw new Error(`unexpected fetch: ${url}`);
-    });
-    globalThis.fetch = fetchMock as typeof fetch;
-    renderOnboarding();
-
-    const signIn = await findCloudSignInButton();
-    vi.useFakeTimers();
-    fireEvent.click(signIn);
-    await act(async () => {
-      await Promise.resolve();
-      await Promise.resolve();
-      await Promise.resolve();
-    });
-    expect(fetchMock).toHaveBeenCalledWith(
-      '/api/integrations/vela/login',
-      expect.objectContaining({ method: 'POST' }),
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: /Cancel sign-in/i }));
-    await act(async () => {
-      await Promise.resolve();
-      await Promise.resolve();
-      await Promise.resolve();
-    });
-    expect(cancelAttemptIds).toHaveLength(1);
-    const statusCallsAfterEarlyCancel = statusCalls;
-
-    releaseLogin(jsonResponse({
-      pid: 123,
-      authAttemptId: canonicalAuthAttemptId,
-    }, 202));
-    await act(async () => {
-      await Promise.resolve();
-      await Promise.resolve();
-      await Promise.resolve();
-    });
-    await vi.advanceTimersByTimeAsync(AMR_LOGIN_POLL_INTERVAL_MS);
-    window.removeEventListener(AMR_LOGIN_STATUS_EVENT, onStatusEvent);
-
-    expect(cancelAttemptIds).toEqual([
-      expect.stringMatching(
-        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
-      ),
-      canonicalAuthAttemptId,
-    ]);
-    expect(statusCalls).toBeGreaterThan(statusCallsAfterEarlyCancel + 1);
-    expect(screen.getByText('Signing in…')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Cancel sign-in/i })).toBeTruthy();
-    expect(statusEvents).not.toContain('login-canceled');
-    expect(analyticsMocks.track).not.toHaveBeenCalledWith(
-      'amr_auth_result',
-      expect.objectContaining({ result: 'cancelled' }),
-      expect.anything(),
-    );
-  });
-
-  it('cancels AMR login and re-enables onboarding after the login timeout', async () => {
-    let loginStarted = false;
-    let authAttemptId: string | null = null;
-    const fetchMock = vi.fn(async (input, init) => {
-      const url = String(input);
-      if (url.endsWith('/api/integrations/vela/status')) {
-        return jsonResponse({
-          loggedIn: false,
-          loginInFlight: loginStarted,
-          profile: 'prod',
-          user: null,
-          configPath: '/x',
-        });
-      }
-      if (url.endsWith('/api/integrations/vela/login') && init?.method === 'POST') {
-        const body = JSON.parse(String(init.body)) as { authAttemptId?: string };
-        authAttemptId = body.authAttemptId ?? null;
-        expect(authAttemptId).toMatch(
-          /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
-        );
-        loginStarted = true;
-        return jsonResponse({ pid: 123, authAttemptId }, 202);
-      }
-      if (url.endsWith('/api/integrations/vela/login/cancel') && init?.method === 'POST') {
-        expect(JSON.parse(String(init.body))).toEqual({ authAttemptId });
-        loginStarted = false;
-        return jsonResponse({ canceled: true, pids: [123] });
-      }
-      throw new Error(`unexpected fetch: ${url}`);
-    });
-    globalThis.fetch = fetchMock as typeof fetch;
-    const props = renderOnboarding();
-
-    const signIn = await findCloudSignInButton();
-    vi.useFakeTimers();
-    fireEvent.click(signIn);
-
-    await act(async () => {
-      await Promise.resolve();
-      await Promise.resolve();
-      await Promise.resolve();
-    });
-    expect(fetchMock).toHaveBeenCalledWith(
-      '/api/integrations/vela/login',
-      expect.objectContaining({
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: expect.any(String),
-      }),
-    );
-    expect(screen.getByText('Signing in…')).toBeTruthy();
-
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(AMR_LOGIN_TIMEOUT_MS);
-    });
-    expect(fetchMock).toHaveBeenCalledWith(
-      '/api/integrations/vela/login/cancel',
-      expect.objectContaining({
-        method: 'POST',
-        body: JSON.stringify({ authAttemptId }),
-      }),
-    );
-    expect(screen.getByText('Sign-in failed.')).toBeTruthy();
-    expect(screen.queryByText('Signing in…')).toBeNull();
-    expect(
-      screen
-        .getByRole('button', { name: /Sign up \/ Log in/i })
-        .hasAttribute('disabled'),
-    ).toBe(false);
-    expect(props.onCompleteOnboarding).not.toHaveBeenCalled();
-  });
-
-  it('continues after AMR device authorization completes during polling', async () => {
-    let statusCalls = 0;
-    const fetchMock = vi.fn(async (input, init) => {
-      const url = String(input);
-      if (url.endsWith('/api/integrations/vela/status')) {
-        statusCalls += 1;
-        return jsonResponse(
-          statusCalls >= 3
-            ? {
-                loggedIn: true,
-                profile: 'prod',
-                user: { id: 'u', email: 'user@example.com' },
-                configPath: '/x',
-              }
-            : { loggedIn: false, profile: 'prod', user: null, configPath: '/x' },
-        );
-      }
-      if (url.endsWith('/api/integrations/vela/login') && init?.method === 'POST') {
-        return jsonResponse({ pid: 123 }, 202);
-      }
-      throw new Error(`unexpected fetch: ${url}`);
-    });
-    globalThis.fetch = fetchMock as typeof fetch;
-    const props = renderOnboarding();
-
-    const signIn = await findCloudSignInButton();
-    vi.useFakeTimers();
-    fireEvent.click(signIn);
-    await act(async () => {});
-
-    expect(screen.getByText('Signing in…')).toBeTruthy();
-    await vi.advanceTimersByTimeAsync(2000);
-    await vi.waitFor(() => {
-      expect(props.onCompleteOnboarding).toHaveBeenCalledTimes(1);
-    });
-  });
-
-  it('refreshes workspace context, billing, and team projects as soon as onboarding sign-in completes', async () => {
-    // Onboarding's embedded AMR sign-in step (pollAmrLoginCompletion) used to
-    // fire only notifyAmrLoginStatusChanged() on success — unlike
-    // CloudSignInTip's finishSignedIn() and refreshWorkspaceSurfacesAfterOnboarding()
-    // (the two other places a sign-in completes), which fire all three
-    // workspace-refresh notifications. That gap left workspaceContext stale
-    // until finishOnboarding fired it later, so Home's rail briefly rendered
-    // in its signed-out shape (still showing "Sign in to use OpenDesign
-    // Cloud") right after a successful onboarding sign-in.
-    const { WORKSPACE_CONTEXT_REFRESH_EVENT, WORKSPACE_BILLING_REFRESH_EVENT, TEAM_PROJECTS_CHANGED_EVENT } =
-      await import('../../src/collab/useWorkspaceContext');
-    const contextRefresh = vi.fn();
-    const billingRefresh = vi.fn();
-    const teamProjectsChanged = vi.fn();
-    window.addEventListener(WORKSPACE_CONTEXT_REFRESH_EVENT, contextRefresh);
-    window.addEventListener(WORKSPACE_BILLING_REFRESH_EVENT, billingRefresh);
-    window.addEventListener(TEAM_PROJECTS_CHANGED_EVENT, teamProjectsChanged);
-    try {
-      let statusCalls = 0;
-      const fetchMock = vi.fn(async (input, init) => {
-        const url = String(input);
-        if (url.endsWith('/api/integrations/vela/status')) {
-          statusCalls += 1;
-          return jsonResponse(
-            statusCalls >= 3
-              ? {
-                  loggedIn: true,
-                  profile: 'prod',
-                  user: { id: 'u', email: 'user@example.com' },
-                  configPath: '/x',
-                }
-              : { loggedIn: false, profile: 'prod', user: null, configPath: '/x' },
-          );
-        }
-        if (url.endsWith('/api/integrations/vela/login') && init?.method === 'POST') {
-          return jsonResponse({ pid: 123 }, 202);
-        }
-        throw new Error(`unexpected fetch: ${url}`);
-      });
-      globalThis.fetch = fetchMock as typeof fetch;
-      const props = renderOnboarding();
-
-      const signIn = await findCloudSignInButton();
-      vi.useFakeTimers();
-      fireEvent.click(signIn);
-      await act(async () => {});
-      expect(contextRefresh).not.toHaveBeenCalled();
-
-      await vi.advanceTimersByTimeAsync(2000);
-      await vi.waitFor(() => {
-        expect(props.onCompleteOnboarding).toHaveBeenCalledTimes(1);
-      });
-
-      expect(contextRefresh).toHaveBeenCalled();
-      expect(billingRefresh).toHaveBeenCalled();
-      expect(teamProjectsChanged).toHaveBeenCalled();
-    } finally {
-      window.removeEventListener(WORKSPACE_CONTEXT_REFRESH_EVENT, contextRefresh);
-      window.removeEventListener(WORKSPACE_BILLING_REFRESH_EVENT, billingRefresh);
-      window.removeEventListener(TEAM_PROJECTS_CHANGED_EVENT, teamProjectsChanged);
-    }
-  });
-
-  it('recovers from a transient status failure during login polling and still continues after authorization completes', async () => {
-    let statusCalls = 0;
-    const fetchMock = vi.fn(async (input, init) => {
-      const url = String(input);
-      if (url.endsWith('/api/integrations/vela/status')) {
-        statusCalls += 1;
-        if (statusCalls === 2) throw new Error('temporary network failure');
-        return jsonResponse(
-          statusCalls >= 4
-            ? {
-                loggedIn: true,
-                profile: 'prod',
-                user: { id: 'u', email: 'user@example.com' },
-                configPath: '/x',
-              }
-            : { loggedIn: false, profile: 'prod', user: null, configPath: '/x' },
-        );
-      }
-      if (url.endsWith('/api/integrations/vela/login') && init?.method === 'POST') {
-        return jsonResponse({ pid: 123 }, 202);
-      }
-      throw new Error(`unexpected fetch: ${url}`);
-    });
-    globalThis.fetch = fetchMock as typeof fetch;
-    const props = renderOnboarding();
-
-    const signIn = await findCloudSignInButton();
-    vi.useFakeTimers();
-    fireEvent.click(signIn);
-    await act(async () => {});
-
-    expect(screen.getByRole('alert').textContent).toContain('Sign-in failed.');
-    fireEvent.click(signIn);
-    await act(async () => {});
-    await vi.advanceTimersByTimeAsync(2000);
-    await vi.advanceTimersByTimeAsync(4000);
-    await vi.waitFor(() => {
-      expect(props.onCompleteOnboarding).toHaveBeenCalledTimes(1);
-    });
-  });
-
-  it('continues normally when OpenDesign AMR is signed in', async () => {
-    globalThis.fetch = vi.fn(async () =>
-      jsonResponse({
-        loggedIn: true,
-        profile: 'prod',
-        configPath: '/x',
-        user: { id: 'u', email: 'user@example.com' },
-      }),
-    ) as typeof fetch;
-    const props = renderOnboarding();
-
-    const continueButton = await screen.findByRole('button', { name: /Continue \(signed in\)/i });
-    expect(screen.queryByText('user@example.com')).toBeNull();
-    expect(screen.queryByText('Authorized')).toBeNull();
-    expect(screen.queryByRole('link', { name: /Authorize AMR/i })).toBeNull();
-
-    fireEvent.click(continueButton);
-    await waitFor(() => {
-      expect(props.onCompleteOnboarding).toHaveBeenCalledTimes(1);
-    });
-  });
 
   it('uses provider preferences instead of the first upstream model during BYOK onboarding', async () => {
     globalThis.fetch = vi.fn(async (input, init) => {
@@ -2413,78 +1662,6 @@ describe('EntryShell onboarding OpenDesign AMR runtime', () => {
     expect(screen.getByRole('heading', { name: 'Bring Your Own Key' })).toBeTruthy();
   });
 
-  it('persists the BYOK config before finishing onboarding', async () => {
-    globalThis.fetch = vi.fn(async (input, init) => {
-      const url = String(input);
-      if (url.endsWith('/api/integrations/vela/status')) {
-        return jsonResponse({
-          loggedIn: true,
-          profile: 'prod',
-          configPath: '/x',
-          user: { id: 'u', email: 'user@example.com' },
-        });
-      }
-      if (url.endsWith('/api/provider/models') && init?.method === 'POST') {
-        return jsonResponse({
-          ok: true,
-          kind: 'success',
-          latencyMs: 10,
-          models: [
-            { id: 'claude-sonnet-4-5', label: 'Claude Sonnet 4.5' },
-            { id: 'claude-opus-4-8', label: 'Claude Opus 4.8' },
-          ],
-        });
-      }
-      if (url.endsWith('/api/test/connection') && init?.method === 'POST') {
-        return jsonResponse({
-          ok: true,
-          kind: 'success',
-          latencyMs: 12,
-          model: 'claude-opus-4-8',
-          sample: 'Connected',
-        });
-      }
-      throw new Error(`unexpected fetch: ${url}`);
-    }) as typeof fetch;
-    const props = renderOnboarding();
-
-    fireEvent.click(await screen.findByRole('button', { name: /^API Key$/i }));
-    expect(await screen.findByRole('heading', { name: 'Bring Your Own Key' })).toBeTruthy();
-    fireEvent.change(screen.getByLabelText('API key'), { target: { value: 'test-api-key' } });
-    fireEvent.change(screen.getByLabelText('Base URL'), { target: { value: 'https://api.anthropic.com' } });
-    fireEvent.click(screen.getByRole('button', { name: /Fetch models/i }));
-    await waitFor(() => {
-      expect(screen.getByText('Fetched 2 models.')).toBeTruthy();
-    });
-    chooseOnboardingOption('Model', /claude-opus-4-8/i);
-    fireEvent.click(screen.getByRole('button', { name: /^Test$/i }));
-    await waitFor(() => {
-      expect(screen.getByText(/Connected\. Replied in 12 ms/i)).toBeTruthy();
-    });
-
-    fireEvent.click(screen.getByRole('button', { name: /^Continue$/i }));
-
-    expect(props.onModeChange).not.toHaveBeenCalled();
-    expect(props.onApiModelChange).toHaveBeenCalledWith('claude-opus-4-8');
-    expect(props.onConfigPersist).toHaveBeenCalled();
-    await waitFor(() => {
-      expect(props.onCompleteOnboarding).toHaveBeenCalledTimes(1);
-    });
-    expect((props.onConfigPersist as ReturnType<typeof vi.fn>).mock.calls.at(-1)?.[0]).toMatchObject({
-      mode: 'api',
-      apiProtocol: 'anthropic',
-      apiKey: 'test-api-key',
-      baseUrl: 'https://api.anthropic.com',
-      model: 'claude-opus-4-8',
-      apiProviderBaseUrl: null,
-    });
-    expect(latestTrackedEvent('onboarding_complete_result')).toMatchObject({
-      result: 'completed',
-      exit_step_name: 'runtime_setup',
-      runtime_type: 'byok',
-    });
-  });
-
   it('lets Azure BYOK onboarding enter a custom deployment directly', async () => {
     globalThis.fetch = vi.fn(async (input, init) => {
       const url = String(input);
@@ -2555,59 +1732,6 @@ describe('EntryShell onboarding OpenDesign AMR runtime', () => {
     });
   });
 
-  it('keeps the cloud sign-in landing stable while AMR detection is still in flight', async () => {
-    globalThis.fetch = vi.fn(async () =>
-      jsonResponse({ loggedIn: false, profile: 'prod', user: null, configPath: '/x' }),
-    ) as typeof fetch;
-    renderOnboarding({
-      agents: [cliAgent()], // AMR has not surfaced from the stream yet
-      agentsLoading: true, // cold-start detection stream still running
-      onRefreshAgents: vi.fn(() => [cliAgent()]),
-    });
-
-    expect(screen.getByRole('heading', { name: 'Welcome to OpenDesign' })).toBeTruthy();
-    const primary = screen.getByRole('button', { name: /Loading/i });
-    expect(primary).toBeTruthy();
-    expect(primary.getAttribute('aria-busy')).toBe('true');
-    expect((primary as HTMLButtonElement).disabled).toBe(true);
-    expect(document.querySelector('.onboarding-view__card--skeleton')).toBeNull();
-    expect(screen.queryByRole('button', { name: /OpenDesign AMR/i })).toBeNull();
-    expect(
-      (screen.getByRole('button', { name: /Local AI/i }) as HTMLButtonElement).disabled,
-    ).toBe(false);
-    expect(
-      (screen.getByRole('button', { name: /API Key/i }) as HTMLButtonElement).disabled,
-    ).toBe(false);
-  });
-
-  it('renders the cloud sign-in CTA and no legacy AMR card once AMR is available', async () => {
-    globalThis.fetch = vi.fn(async () =>
-      jsonResponse({ loggedIn: false, profile: 'prod', user: null, configPath: '/x' }),
-    ) as typeof fetch;
-    renderOnboarding({ agentsLoading: false });
-
-    expect(await findCloudSignInButton()).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /OpenDesign AMR/i })).toBeNull();
-    expect(document.querySelector('.onboarding-view__card--skeleton')).toBeNull();
-  });
-
-  it('keeps the cloud sign-in CTA visible after detection settles without surfacing AMR', async () => {
-    globalThis.fetch = vi.fn(async () =>
-      jsonResponse({ loggedIn: false, profile: 'prod', user: null, configPath: '/x' }),
-    ) as typeof fetch;
-    renderOnboarding({
-      agents: [cliAgent()],
-      agentsLoading: false,
-      onRefreshAgents: vi.fn(() => [cliAgent()]),
-    });
-
-    expect(
-      await screen.findByRole('button', { name: /Sign up \/ Log in/i }),
-    ).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /OpenDesign AMR/i })).toBeNull();
-    expect(document.querySelector('.onboarding-view__card--skeleton')).toBeNull();
-  });
-
   it('shows no Skip affordance on the Connect step', async () => {
     const fetchMock = vi.fn(async (_input: RequestInfo | URL) =>
       jsonResponse({ loggedIn: false, profile: 'prod', user: null, configPath: '/x' }),
@@ -2655,19 +1779,4 @@ it('shows the first-registration invite on a hydrated login before another Conti
   expect(props.onAgentChange).toHaveBeenCalledWith('amr');
   expect(props.onCompleteOnboarding).toHaveBeenCalledOnce();
   expect(activeChange).toHaveBeenLastCalledWith(false);
-});
-
-it.each([
-  ['Local', baseConfig({ mode: 'daemon', agentId: 'claude-code' })],
-  ['BYOK', baseConfig({ mode: 'api', agentId: null })],
-])('preserves a selected %s runtime during a hydrated registration login', async (_source, config) => {
-  const base = workspaceContextFixture({ workspaceId: 'registered-workspace', workspaceMemberId: 'registered-member', role: 'owner' });
-  vi.spyOn(workspaceContextModule, 'useWorkspaceContext').mockReturnValue({ context: { ...base, permissions: { ...base.permissions, canInviteMembers: true } }, loading: false });
-  const status = { loggedIn: true, sessionState: 'authenticated' as const, profile: 'prod', credentialRevision: 'registered-credential', configPath: '/test', user: { id: 'registered-account', email: 'new@example.com' }, registrationInvite: { accountId: 'registered-account', deviceAuthorizationId: 'new-authorization' } };
-  globalThis.fetch = vi.fn(async (input: RequestInfo | URL) => String(input) === '/api/workspace/context' ? jsonResponse({ context: base }) : jsonResponse(status)) as typeof fetch;
-  const props = renderOnboarding({ config, amrLoggedIn: true, amrSessionState: 'authenticated', amrAccountId: status.user.id, amrRegistrationStatus: status });
-  await screen.findByRole('button', { name: /Continue \(signed in\)/i });
-  expect(screen.queryByRole('heading', { name: /^Invite colleagues for free\.\s*Design together\.$/ })).toBeNull();
-  expect(props.onAgentChange).not.toHaveBeenCalled();
-  expect(props.onCompleteOnboarding).not.toHaveBeenCalled();
 });

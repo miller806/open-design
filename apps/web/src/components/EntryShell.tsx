@@ -2434,10 +2434,11 @@ function OnboardingView({
   const personalMode = usePersonalMode();
   // Personal mode has no cloud identity to sign into, so the cloud landing
   // (step 0) is skipped entirely: first run starts on the local runtime setup
-  // step with `local` preselected. Every later step is unchanged.
+  // step. A returning user who already configured a custom API provider lands
+  // on that panel instead of being reset to the local CLI every time.
   const [step, setStep] = useState(() => (personalMode ? 2 : 0));
   const [runtime, setRuntime] = useState<'amr' | 'local' | 'byok' | null>(
-    () => (personalMode ? 'local' : null),
+    () => (personalMode ? (config.mode === 'api' ? 'byok' : 'local') : null),
   );
   const [apiKeyVisible, setApiKeyVisible] = useState(false);
   const [cliScanStatus, setCliScanStatus] = useState<'idle' | 'scanning' | 'done'>('idle');
