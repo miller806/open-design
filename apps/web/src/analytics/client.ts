@@ -1,7 +1,20 @@
-// Compatibility surface for instrumentation callers during personal-edition
-// cleanup. There is no browser SDK, tracking identity, or network transport.
-import type { PostHog } from 'posthog-js';
+// Personal-edition analytics client.
+//
+// There is no browser SDK, no tracking identity and no network transport: the
+// only thing this module still provides is the call surface that UI code
+// imports (`getResolvedDeviceId` for request headers, `capture` for product
+// events, consent/identity setters). Every function is inert.
+//
+// The `PostHog` handle type that upstream re-exported from `posthog-js` is
+// replaced by an opaque local type so this build does not depend on the SDK at
+// all (`posthog-js` is a ~35 MB dev dependency of nothing else).
+
 import type { AnalyticsClientType, AnalyticsConfigureGlobals } from '@open-design/contracts/analytics';
+
+/** Opaque stand-in for the SDK client this build never creates. */
+export interface AnalyticsClient {
+  readonly __analyticsClient: 'disabled';
+}
 
 interface AnalyticsContext {
   anonymousId: string;
@@ -32,9 +45,9 @@ export function setConfigureGlobals(next: AnalyticsConfigureGlobals): void { con
 export function setAnalyticsUserId(_userId: string | null): void {}
 export function setAnalyticsPersonProperties(_properties: Record<string, unknown>): void {}
 export async function bootstrapExceptionTracking(_context: AnalyticsContext): Promise<void> {}
-export async function getAnalyticsClient(_context: AnalyticsContext): Promise<PostHog | null> { return null; }
+export async function getAnalyticsClient(_context: AnalyticsContext): Promise<AnalyticsClient | null> { return null; }
 export function applyConsent(_consentGranted: boolean): void {}
 export function applyIdentity(_installationId: string | null): void {}
-export function capture(_client: PostHog | null, _args: {
+export function capture(_client: AnalyticsClient | null, _args: {
   event: string; properties: Record<string, unknown>; insertId: string; requestId?: string | null;
 }): void {}
