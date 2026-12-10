@@ -1833,6 +1833,8 @@ describe('EntryShell onboarding OpenDesign AMR runtime', () => {
 
     await vi.advanceTimersByTimeAsync(3000);
     const reopen = screen.getByRole('button', { name: /Reopen/i });
+    // The text is the link; no trailing external-link icon (OPEND-4628).
+    expect(reopen.querySelector('svg')).toBeNull();
     const open = vi.spyOn(window, 'open').mockImplementation(() => null);
     fireEvent.click(reopen);
     await act(async () => {});
@@ -1873,9 +1875,9 @@ describe('EntryShell onboarding OpenDesign AMR runtime', () => {
     await act(async () => {});
     expect(screen.getByText('Signing in…')).toBeTruthy();
     expect(signIn.hasAttribute('disabled')).toBe(true);
-    // Design: the own-AI paths stay available while the browser sign-in is pending.
-    expect((screen.getByRole('button', { name: /Local AI/i }) as HTMLButtonElement).disabled).toBe(false);
-    expect((screen.getByRole('button', { name: /API Key/i }) as HTMLButtonElement).disabled).toBe(false);
+    // Design: the own-AI alternatives are hidden while the browser sign-in is pending.
+    expect(screen.queryByRole('button', { name: /Local AI/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /API Key/i })).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: /Cancel sign-in/i }));
     await act(async () => {});
