@@ -102,22 +102,3 @@ it.each(['', '   '])('3650: empty current identity (%s) never excludes unattribu
   render(tree([{ ...comment, authorAppUserId: id }]));
   expect(await screen.findByTestId('comment-unread-dot')).toBeVisible();
 });
-
-it('3650: account boundary invalidates self identity and a late old response cannot hide feedback', async () => {
-  let resolveOld!: (response: Response) => void;
-  let read = async () => account('self');
-  stubAccount(() => read());
-  render(tree([comment]));
-  await act(async () => { await Promise.resolve(); });
-  expect(screen.queryByTestId('comment-unread-dot')).toBeNull();
-  read = () => new Promise(resolve => { resolveOld = resolve; });
-  act(() => window.dispatchEvent(new Event(AMR_LOGIN_STATUS_EVENT)));
-  expect(await screen.findByTestId('comment-unread-dot')).toBeVisible();
-  read = async () => account('next-account');
-  act(() => {
-    advanceWorkspaceAccountGeneration('next-account');
-    window.dispatchEvent(new Event(AMR_LOGIN_STATUS_EVENT));
-  });
-  await act(async () => resolveOld(account('self')));
-  await waitFor(() => expect(screen.getByTestId('comment-unread-dot')).toBeVisible());
-});

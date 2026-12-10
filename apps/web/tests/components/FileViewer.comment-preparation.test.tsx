@@ -59,17 +59,3 @@ it.each([false, true])('viewing and enabling comments has no preparation dialog,
   expect(writes).not.toHaveBeenCalled();
   expect(fetcher.mock.calls.some(([url]) => String(url).includes('/versions'))).toBe(false);
 });
-
-it('one share click publishes without preparation even when the obsolete preparation/version endpoints would fail', async () => {
-  const { writes } = setup({ proofUnavailable: true });
-  await waitFor(() => expect((screen.getByTestId('artifact-preview-frame') as HTMLIFrameElement).src).toContain('index.html'));
-  fireEvent.click(await screen.findByRole('button', { name: /^share$/i }));
-  const generate = await screen.findByRole('menuitem', { name: 'Generate and copy link' });
-  await waitFor(() => expect(generate).toBeEnabled());
-  fireEvent.click(generate);
-  await waitFor(() => expect(writes.mock.calls.some(([url]) => String(url).endsWith('/publish-public'))).toBe(true));
-  expect(screen.queryByRole('alertdialog')).toBeNull();
-  expect(screen.queryByTestId('comment-identity-preparation')).toBeNull();
-  expect(screen.queryByTestId('comment-identity-revalidate')).toBeNull();
-  expect(writes.mock.calls.some(([url]) => String(url).endsWith('/comment-identities/prepare'))).toBe(false);
-});

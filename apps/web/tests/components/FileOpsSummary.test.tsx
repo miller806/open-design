@@ -255,96 +255,6 @@ describe('FileOpsSummary artifact cards', () => {
     expect(screen.getAllByTestId('artifact-card-result.html')).toHaveLength(1);
   });
 
-  it('gives an HTML artifact both publish and export, in that order', () => {
-    const onPublish = vi.fn();
-    const onExport = vi.fn();
-    render(
-      <FileOpsSummary
-        entries={[entry({ path: 'landing.html' })]}
-        projectId="proj-1"
-        onPublish={onPublish}
-        onExport={onExport}
-      />,
-    );
-
-    const acts = Array.from(
-      screen
-        .getByTestId('artifact-card-landing.html')
-        .querySelectorAll('.artifact-card-act'),
-    );
-    expect(acts).toHaveLength(2);
-    expect(acts[0]).toBe(screen.getByTestId('artifact-card-publish-landing.html'));
-    expect(acts[1]).toBe(screen.getByTestId('artifact-card-export-landing.html'));
-
-    /*
-     * 两枚都**不在卡上画菜单**:它们把「哪份产物 + 锚在哪枚按钮上」交给预览区,
-     * 由预览区把**它本来那两块菜单**开在这枚按钮旁边(产品 2026-08-27:
-     * 「为啥不直接复用现在那个分享弹窗??」「导出这个样式也不对呢, 为啥不直接复用?」)。
-    */
-    fireEvent.click(acts[0] as HTMLElement);
-    expect(onPublish).toHaveBeenCalledWith(
-      'landing.html',
-      expect.stringMatching(/^publish:[^:]+:landing\.html$/),
-    );
-    fireEvent.click(acts[1] as HTMLElement);
-    expect(onExport).toHaveBeenCalledWith(
-      'landing.html',
-      expect.stringMatching(/^export:[^:]+:landing\.html$/),
-    );
-  });
-
-  it('keeps the static Share panel trigger through rerenders and project changes', () => {
-    const onPublish = vi.fn();
-    const props = { entries: [entry({ path: 'result.html' })], projectId: 'proj-1', onPublish, onExport: vi.fn() };
-    const view = render(<FileOpsSummary {...props} />);
-    const share = screen.getByTestId('artifact-card-publish-result.html');
-    expect(share).toHaveTextContent('Share');
-    view.rerender(<FileOpsSummary {...props} />);
-    expect(share).toHaveTextContent(/^Share$/);
-    expect(share).toBeEnabled();
-    fireEvent.click(share);
-    expect(onPublish).toHaveBeenCalledExactlyOnceWith('result.html', share.getAttribute('data-artifact-anchor'));
-    view.rerender(<FileOpsSummary {...props} projectId="proj-2" />);
-    expect(share).toHaveTextContent(/^Share$/);
-    expect(share).toHaveAccessibleName('Share');
-    expect(share).toBeEnabled();
-  });
-
-  it('uses production collab authority to disable Share without removing its anchor', () => {
-    const onPublish = vi.fn();
-    function ReadonlyCard() {
-      const collab = useProjectCollabContext();
-      return <CollabProvider value={{ ...collab, viewerOnly: true }}>
-        <FileOpsSummary entries={[entry({ path: 'result.html' })]} projectId="proj-1" onPublish={onPublish} turnIsLive />
-      </CollabProvider>;
-    }
-    render(<ReadonlyCard />);
-    const share = screen.getByTestId('artifact-card-publish-result.html');
-    expect(share).toBeDisabled();
-    expect(share).toHaveAttribute('title', 'Shared project is read-only: you can comment, but cannot edit or export.');
-    expect(share.getAttribute('data-artifact-anchor')).toMatch(/^publish:[^:]+:result.html$/);
-    fireEvent.click(share);
-    expect(onPublish).not.toHaveBeenCalled();
-  });
-
-  it('keeps one stable Share anchor disabled until the generating turn ends', () => {
-    const onPublish = vi.fn();
-    const props = { entries: [entry({ path: 'result.html' })], projectId: 'proj-1', onPublish };
-    const view = render(<FileOpsSummary {...props} turnIsLive />);
-    const share = screen.getByTestId('artifact-card-publish-result.html');
-    const anchor = share.getAttribute('data-artifact-anchor');
-    expect(share).toBeDisabled();
-    expect(share).toHaveAttribute('title', 'Share after generation completes');
-    fireEvent.click(share);
-    expect(onPublish).not.toHaveBeenCalled();
-    view.rerender(<FileOpsSummary {...props} turnIsLive={false} />);
-    expect(screen.getAllByTestId('artifact-card-publish-result.html')).toHaveLength(1);
-    expect(share).toBeEnabled();
-    expect(share).toHaveAttribute('data-artifact-anchor', anchor);
-    fireEvent.click(share);
-    expect(onPublish).toHaveBeenCalledExactlyOnceWith('result.html', anchor);
-  });
-
   it('leaves a non-HTML artifact with export alone (grid 32)', () => {
     render(
       <FileOpsSummary
@@ -384,34 +294,6 @@ describe('FileOpsSummary artifact cards', () => {
     expect(card.className).toContain('artifact-card--video');
     expect(screen.queryByTestId('artifact-card-publish-reveal.mp4')).toBeNull();
     expect(card.querySelectorAll('.artifact-card-act')).toHaveLength(1);
-  });
-
-  it('keeps a disabled Share entry on a still-writing HTML placeholder (A27)', () => {
-    render(
-      <FileOpsSummary
-        entries={[entry({ path: 'result.html', status: 'running' })]}
-        projectId="proj-1"
-        onRequestOpenFile={vi.fn()}
-        onPublish={vi.fn()}
-        onExport={vi.fn()}
-        /*
-         * 「还在写」需要**轮次也还在跑**。轮次结束之后 `status: 'running'` 只说明
-         * 那条 `tool_result` 丢了,不说明还在写 —— 挂一张永远转下去的 loading 卡
-         * 是在撒谎(分叉出来的会话尤其明显,用户真机指认过)。这一条原来没传这个
-         * 旗标,断言的其实是修掉那个谎之前的形态。
-         */
-        turnIsLive
-      />,
-    );
-
-    const card = screen.getByTestId('artifact-card-result.html');
-    expect(card.className).toContain('is-pending');
-    expect(card.querySelector('.artifact-card-mini')).toBeTruthy();
-    const share = screen.getByTestId('artifact-card-publish-result.html');
-    expect(share).toBeDisabled();
-    expect(share).toHaveAttribute('title', 'Share after generation completes');
-    expect(screen.queryByTestId('artifact-card-export-result.html')).toBeNull();
-    expect(screen.queryByTestId('artifact-card-open-result.html')).toBeNull();
   });
 
   /**

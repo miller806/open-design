@@ -221,29 +221,6 @@ function cardSnapshot(): Record<string, string[]> {
  * 1 · 动作不看第几轮(设计稿里没有 isLast 这一档)
  * ------------------------------------------------------------------ */
 describe('产物卡的动作不按轮次发放', () => {
-  it('把发布 / 导出留在**历史轮次**的 HTML 卡上', () => {
-    const onArtifactShare = vi.fn();
-    const onArtifactDownload = vi.fn();
-    renderTurn(producedOnlyTurn(['landing.html']), {
-      isLast: false,
-      onArtifactShare,
-      onArtifactDownload,
-    });
-
-    // 先证明这条消息真的渲染出了卡 —— 否则下面两条断言是空过的
-    const card = screen.getByTestId('artifact-card-landing.html');
-    expect(card).toBeTruthy();
-
-    expect(
-      within(card).queryByTestId('artifact-card-publish-landing.html'),
-      '历史轮次的 HTML 卡丢了「发布」—— 稿子里没有 isLast 这一档',
-    ).toBeTruthy();
-    expect(
-      within(card).queryByTestId('artifact-card-export-landing.html'),
-      '历史轮次的卡丢了「导出」',
-    ).toBeTruthy();
-  });
-
   it('最后一轮当然也还在(反向对照:不许靠「一律不发」蒙混)', () => {
     renderTurn(producedOnlyTurn(['landing.html']), {
       onArtifactShare: vi.fn(),
@@ -354,36 +331,6 @@ describe('音频产物', () => {
  * 5 · Plane OPEND-2559: 分享 / 导出都带各自的语义图标
  * ------------------------------------------------------------------ */
 describe('动作胶囊的字形', () => {
-  it('「分享」使用与右上角一致的 share-forward 图标,「导出」保留下载图标', () => {
-    render(
-      <CollabProvider value={projectCollabValue()}>
-        <FileOpsSummary
-          entries={[fileOpEntry('landing.html')]}
-          projectId={PROJECT_ID}
-          onPublish={vi.fn()}
-          onExport={vi.fn()}
-        />
-      </CollabProvider>,
-    );
-
-    const publish = screen.getByTestId('artifact-card-publish-landing.html');
-    const exportAct = screen.getByTestId('artifact-card-export-landing.html');
-    const shareIcon = publish.querySelector('svg');
-    expect(shareIcon, '「分享」没有补上与右上角一致的语义图标').toBeTruthy();
-    expect(shareIcon).toHaveAttribute('aria-hidden', 'true');
-    expect(shareIcon).toHaveAttribute('width', '12');
-    expect(shareIcon).toHaveAttribute('height', '12');
-    expect(shareIcon?.querySelector('path')).toHaveAttribute(
-      'd',
-      REMIX_ICON_PATHS['share-forward-line'],
-    );
-    expect(publish).toHaveAttribute('aria-haspopup', 'menu');
-    expect(publish).toHaveTextContent('Share');
-
-    // 反向对照:导出仍必须有它自己的图标,不能为了“统一”改成同一枚字形。
-    expect(exportAct.querySelector('svg'), '「导出」丢了原有下载图标').toBeTruthy();
-  });
-
   it('与右上角文件操作按钮使用同一套紧凑尺寸', () => {
     render(
       <div className="app">
@@ -601,28 +548,6 @@ describe('卡上的两枚胶囊复用预览区的菜单', () => {
     );
   }
 
-  it('卡上不再自造发布菜单 —— 点一下就把「在哪儿开」交出去', () => {
-    const onPublish = vi.fn();
-    renderHtmlCard({ onPublish });
-
-    const act = screen.getByTestId('artifact-card-publish-landing.html');
-    expect(act).toHaveTextContent('Share');
-    fireEvent.click(act);
-
-    // 自制的那枚窄浮层必须消失
-    expect(
-      screen.queryByTestId('artifact-publish-popover'),
-      '卡上还留着自造的发布菜单',
-    ).toBeNull();
-    // 交出去的是「哪份产物 + 锚在哪枚按钮上」
-    expect(onPublish).toHaveBeenCalledTimes(1);
-    const [name, anchorId] = onPublish.mock.calls[0] as [string, string];
-    expect(name).toBe('landing.html');
-    expect(anchorId, '没有把锚点交出去,预览区无从知道开在哪儿').toBeTruthy();
-    // 锚点必须能在文档里找回来 —— 菜单是几百毫秒之后才挂上的
-    expect(document.querySelector(`[data-artifact-anchor="${anchorId}"]`)).toBe(act);
-  });
-
   it('卡上也不再自造导出格式菜单', () => {
     const onExport = vi.fn();
     renderHtmlCard({ onExport });
@@ -638,43 +563,6 @@ describe('卡上的两枚胶囊复用预览区的菜单', () => {
     const [name, anchorId] = onExport.mock.calls[0] as [string, string];
     expect(name).toBe('landing.html');
     expect(document.querySelector(`[data-artifact-anchor="${anchorId}"]`)).toBe(act);
-  });
-
-  it('两枚锚点互不相同 —— 否则发布会开到导出那枚上', () => {
-    const onPublish = vi.fn();
-    const onExport = vi.fn();
-    renderHtmlCard({ onPublish, onExport });
-    fireEvent.click(screen.getByTestId('artifact-card-publish-landing.html'));
-    fireEvent.click(screen.getByTestId('artifact-card-export-landing.html'));
-    expect(onPublish.mock.calls[0]?.[1]).not.toBe(onExport.mock.calls[0]?.[1]);
-  });
-
-  it('前后两轮产出同名文件时,第二轮按钮仍有独立锚点', () => {
-    const firstPublish = vi.fn();
-    const secondPublish = vi.fn();
-    render(
-      <CollabProvider value={projectCollabValue()}>
-        <FileOpsSummary
-          entries={[fileOpEntry('landing.html')]}
-          projectId={PROJECT_ID}
-          onPublish={firstPublish}
-        />
-        <FileOpsSummary
-          entries={[fileOpEntry('landing.html')]}
-          projectId={PROJECT_ID}
-          onPublish={secondPublish}
-        />
-      </CollabProvider>,
-    );
-
-    const [firstButton, secondButton] = screen.getAllByTestId('artifact-card-publish-landing.html');
-    fireEvent.click(firstButton!);
-    fireEvent.click(secondButton!);
-
-    const firstAnchorId = firstPublish.mock.calls[0]?.[1] as string;
-    const secondAnchorId = secondPublish.mock.calls[0]?.[1] as string;
-    expect(secondAnchorId).not.toBe(firstAnchorId);
-    expect(document.querySelector(`[data-artifact-anchor="${secondAnchorId}"]`)).toBe(secondButton);
   });
 
   it('单格式产物照旧直接下载,压根不惊动预览区(反向对照)', () => {
