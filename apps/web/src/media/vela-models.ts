@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import type { MediaModel } from './models';
+import { usePersonalMode } from '../lib/personal-mode';
 
 export interface VelaMediaModelsResult {
   image: MediaModel[];
   video: MediaModel[];
 }
+
+const EMPTY_VELA_CATALOGUE: VelaMediaModelsResult = { image: [], video: [] };
 
 export interface UseVelaMediaModelsOptions {
   workspaceId?: string | null;
@@ -105,12 +108,14 @@ function loadOnce(
 /**
  * Subscribe to the live Vela (OpenDesign Cloud) image & video model lists.
  * Returns `null` before the first successful fetch or whenever fetching fails,
- * so callers can fall back to the static `vela/*` seed list.
+ * so callers can fall back to the static `vela/*` seed list. Personal mode
+ * returns an empty catalogue so callers also remove those seeds.
  */
 export function useVelaMediaModels(
   options?: UseVelaMediaModelsOptions,
 ): VelaMediaModelsResult | null {
-  const enabled = options?.enabled ?? true;
+  const personalMode = usePersonalMode();
+  const enabled = (options?.enabled ?? true) && !personalMode;
   const workspaceId = options?.workspaceId ?? null;
   const key = cacheKeyFor(options);
   const [catalogue, setCatalogue] = useState<VelaMediaModelsResult | null>(
@@ -139,5 +144,5 @@ export function useVelaMediaModels(
     };
   }, [enabled, key, workspaceId]);
 
-  return catalogue;
+  return personalMode ? EMPTY_VELA_CATALOGUE : catalogue;
 }

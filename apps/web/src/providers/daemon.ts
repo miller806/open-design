@@ -12,6 +12,7 @@ import type { RunSubmission, UserSubmissionReceipt } from "@open-design/contract
  *                 non-zero (tail appended to the error message).
  */
 import type { AgentEvent, ChatCommentAttachment, ChatMessage } from '../types';
+import { isPersonalModeEnabled } from '../lib/personal-mode';
 import type { AmrEntryAttribution } from '../analytics/amr-attribution';
 import type {
   AmrAuthErrorKind,
@@ -1405,6 +1406,11 @@ export function readVelaLoginStatus(
 }
 
 export async function fetchVelaLoginStatus(options: { refresh?: boolean } = {}): Promise<VelaLoginStatus | null> {
+  // The cloud account plane is retired in personal mode: the daemon answers 410
+  // for this route, so asking only produced a console error on every cold open
+  // (rail, chat pane and the inline pill all read it). Same call as
+  // `isAmrLoggedIn` makes: do not ask at all, report signed-out.
+  if (isPersonalModeEnabled()) return null;
   try {
     const read = await readVelaLoginStatus(options);
     if (!read.ok) return null;
