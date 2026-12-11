@@ -1,0 +1,455 @@
+/* Shared page structure for the personal workspace catalogues and settings.
+   Type lives in `personal-typography.css`; this file owns layout only. */
+.workspace-shell--personal {
+  --personal-page-gutter: clamp(20px, 4vw, 56px);
+  --personal-control-radius: 8px;
+  --personal-panel-radius: 12px;
+  font-family: var(--sans);
+  font-size: var(--type-text, 14px);
+  font-weight: var(--type-w-text, 400);
+  line-height: 1.6;
+}
+
+.workspace-shell--personal :is(.entry-nav-rail__btn.is-active .entry-nav-rail__btn-label, .settings-nav-item.active strong, .personal-project-create .entry-nav-rail__btn-label) {
+  font-weight: var(--type-w-title, 600);
+}
+
+.entry-shell--personal .entry-main__inner--wide {
+  max-width: 1480px;
+  padding: 32px var(--personal-page-gutter) 56px;
+}
+
+.entry-shell--personal :is(.entry-section__head, .plugin-marketplace__hero, .plugins-view__hero, .personal-catalog-heading, .recent-projects__head--personal) {
+  min-height: 42px;
+  align-items: center;
+  padding-block-end: 16px;
+  border-block-end: 1px solid var(--personal-rule);
+}
+
+.entry-shell--personal :is(.entry-section__title, .personal-catalog-heading h1, .recent-projects__head--personal .recent-projects__heading),
+.settings-page-shell--personal .personal-settings-heading h1 {
+  margin: 0;
+  color: var(--text-strong);
+  font-family: var(--sans);
+  font-size: var(--type-title-lg) !important;
+  font-weight: var(--type-w-title, 600);
+  line-height: var(--type-lh-title, 1.32);
+  letter-spacing: -0.01em;
+}
+
+.entry-shell--personal :is(.recent-projects__filter, .plugin-marketplace__create, .plugin-marketplace__search) {
+  border-radius: var(--personal-control-radius);
+}
+
+.entry-shell--personal :is(.plugin-marketplace__switch, .plugin-marketplace__switch button, .recent-projects__collection-option) {
+  border-radius: var(--personal-control-radius);
+}
+
+.entry-shell--personal :is(.recent-projects__card-thumb, .design-card-thumb, .plugin-marketplace__item) {
+  border-radius: var(--personal-panel-radius);
+}
+
+.entry-shell--personal .plugin-marketplace__item {
+  background: var(--bg-app);
+  border-color: var(--personal-rule);
+}
+
+.entry-shell--personal .plugin-marketplace__item:hover {
+  border-color: var(--border-strong);
+}
+
+.settings-page-shell--personal {
+  background: var(--personal-wash);
+}
+
+.settings-page-shell--personal .settings-sidebar {
+  background: var(--personal-wash);
+  padding-inline: 12px;
+  gap: 4px;
+}
+
+.settings-page-shell--personal .settings-nav-item {
+  border-radius: var(--personal-control-radius);
+  color: var(--text-muted);
+}
+
+.settings-page-shell--personal .settings-nav-item.active {
+  background: var(--personal-hover);
+  color: var(--text-strong);
+}
+
+.settings-page-shell--personal .settings-nav-item.active .od-icon {
+  color: #2861ac;
+}
+
+.settings-page-shell--personal .settings-content {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  /* No block-start padding on the scrollport itself: the CLI switch pins to the
+     top of this pane, and a padded scrollport leaves a strip above it where
+     scrolled cards stay visible. The page's top inset lives on the heading
+     instead, so it scrolls away with the rest of the content. */
+  padding: 0 var(--personal-page-gutter) 52px;
+  border: 0;
+  border-inline-start: 1px solid var(--personal-rule);
+  border-radius: 0;
+  background: var(--bg-app);
+}
+
+.settings-page-shell--personal .settings-content > * {
+  max-width: 760px;
+}
+
+.settings-page-shell--personal .settings-content :is(.hint, .agent-card-meta, .agent-card-description) {
+  font-size: var(--type-meta, 12px);
+  font-weight: var(--type-w-text, 400);
+  line-height: var(--type-lh-meta, 1.6);
+}
+
+.settings-page-shell--personal .settings-content :is(.section-head h2, .section-head h3, .settings-general-block-head h3) {
+  font-family: var(--sans);
+  font-size: var(--type-title-md, 16px);
+  font-weight: var(--type-w-title, 600);
+  line-height: var(--type-lh-section, 1.45);
+}
+
+.settings-page-shell--personal .settings-content :is(.agent-card-title, .field-label) {
+  font-size: var(--type-title-sm, 14px);
+  font-weight: var(--type-w-title, 600);
+  line-height: var(--type-lh-control, 1.5);
+}
+
+.personal-settings-heading {
+  padding-block: 32px 12px;
+}
+
+.settings-page-shell--personal .personal-settings-heading h1 {
+  font-size: var(--type-title-lg) !important;
+}
+
+.settings-page-shell--personal .settings-general-block {
+  gap: 14px;
+  border-bottom: 0;
+}
+
+.settings-page-shell--personal .settings-general-block .settings-section-card {
+  border: 0;
+  background: transparent;
+}
+
+.personal-settings-heading p {
+  max-width: 65ch;
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: var(--type-control, 13px);
+  line-height: var(--type-lh-text, 1.7);
+}
+
+.settings-page-shell--personal .settings-execution-sticky {
+  /* The bar now pins to the scrollport's top edge, so it needs its own inset
+     rather than inheriting one from container padding. */
+  padding-block-start: 8px;
+  background: var(--bg-app);
+}
+
+/* The shared sticky bar paints an opaque 40px band above itself so scrolled
+   cards never peek into the padding gap. In personal page mode the page
+   heading sits in exactly that band, so the band clipped the heading subtitle
+   in half on every render. Once the bar is stuck at the container's top edge
+   there is no gap left to cover, so the band can go here. */
+.settings-page-shell--personal .settings-execution-sticky::before {
+  display: none;
+}
+
+.settings-page-shell--personal .settings-content :is(.agent-card, .settings-section-card) {
+  border: 1px solid var(--personal-rule);
+  border-radius: var(--personal-panel-radius);
+  background: var(--bg-app);
+}
+
+.settings-page-shell--personal .settings-content .agent-card:hover:not(.disabled) {
+  border-color: var(--border-strong);
+}
+
+.settings-page-shell--personal .settings-content .agent-card.active {
+  border-color: var(--personal-focus);
+  background: var(--personal-wash);
+}
+
+.settings-page-shell--personal .settings-content .seg-control {
+  border: 1px solid var(--personal-rule);
+  border-radius: var(--personal-control-radius);
+}
+
+.settings-page-shell--personal .settings-content .seg-control button {
+  border-radius: 6px;
+}
+
+.workspace-shell--personal .workspace-projects-rail + .app .split-resize-handle::before {
+  background: var(--personal-rule);
+}
+
+@media (max-width: 760px) {
+  .entry-shell--personal .entry-main__inner--wide,
+  .settings-page-shell--personal .settings-content {
+    padding: 24px 16px 40px;
+  }
+
+  .entry-shell--personal :is(.personal-catalog-heading, .plugin-marketplace__hero) {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .entry-shell--personal .personal-catalog-heading > :last-child {
+    width: auto;
+  }
+
+  .entry-shell--personal .plugin-marketplace__item .plugin-marketplace__row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .entry-shell--personal .plugin-marketplace__row-action {
+    display: inline-flex;
+    grid-column: 2;
+    justify-self: start;
+    min-height: 36px;
+    border-radius: var(--personal-control-radius);
+  }
+
+  .settings-page-shell--personal .settings-content {
+    height: auto;
+    border-inline-start: 0;
+  }
+
+  .settings-page-shell--personal .settings-nav-item {
+    width: auto;
+    min-width: max-content;
+    flex: 0 0 auto;
+  }
+
+  .settings-page-shell--personal .settings-content :is(input, select, textarea) {
+    font-size: 16px;
+  }
+}
+
+.workspace-shell--personal .workspace-shell__body--with-projects-rail > .entry-shell {
+  flex: 1;
+  min-width: 0;
+}
+.workspace-shell--personal .workspace-projects-rail button[aria-current="page"] {
+  background: var(--personal-hover);
+  color: var(--text-strong);
+}
+
+.workspace-shell__body--with-projects-rail > .entry-shell--personal .entry {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The shared sidebar already provides project search and its own toggle. */
+.workspace-shell--personal:has(.workspace-projects-rail[data-workspace]) .workspace-tabs-rail-actions {
+  display: none;
+}
+
+/* In browser entry views the shared rail already owns every navigation action. */
+.workspace-shell--web.workspace-shell--personal:has(.workspace-projects-rail[data-workspace]):not(:has(.workspace-chrome-account-actions :is(button, a, [role="button"]))) {
+  --workspace-tabs-chrome-height: 0px;
+  grid-template-rows: 0 minmax(0, 1fr);
+}
+
+.workspace-shell--web.workspace-shell--personal:has(.workspace-projects-rail[data-workspace]):not(:has(.workspace-chrome-account-actions :is(button, a, [role="button"]))) > .workspace-tabs-chrome {
+  display: none;
+}
+
+.workspace-shell--web.workspace-shell--personal:has(.workspace-projects-rail[data-workspace]) .workspace-tabs-home-chrome {
+  display: none;
+}
+
+/* Page-mode settings already offers 返回首页 in its own nav and never grows a tab
+   strip, so the workspace chrome would leave behind nothing but an empty 44px
+   band holding a second home button. Same reasoning as the entry-view rule
+   above; desktop keeps its chrome because that row is the window drag region. */
+.workspace-shell--web.workspace-shell--personal:has(.settings-page-surface) {
+  --workspace-tabs-chrome-height: 0px;
+  grid-template-rows: 0 minmax(0, 1fr);
+}
+
+.workspace-shell--web.workspace-shell--personal:has(.settings-page-surface) > .workspace-tabs-chrome {
+  display: none;
+}
+
+/* ---------- 设置 → 通用 → 项目位置 ---------- */
+
+/* The general page labels the block above the card, so the section's own
+   heading would be a second "项目位置" a few pixels apart. Its explanation is
+   not duplicated anywhere, so the hint stays and the heading goes. */
+.settings-page-shell--personal .settings-general-block .project-locations-section .section-head {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.settings-page-shell--personal .project-locations-section .section-head h3 {
+  display: none;
+}
+
+.settings-page-shell--personal .project-locations-section .section-head .hint {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: var(--type-meta, 12px);
+  font-weight: var(--type-w-text, 400);
+  line-height: var(--type-lh-meta, 1.6);
+}
+
+/* The shared block paints its rows straight onto the section edge and leaves an
+   inline-code grey band behind each path, which reads as a half-styled input.
+   It is a list of folders — give it this page's card, hairline and control
+   language: one bordered card, rows divided by hairlines, chips instead of
+   pills, and a monospace path that ellipsises instead of wrapping mid-token. */
+.settings-page-shell--personal .project-locations-section {
+  gap: 12px;
+  padding: 18px 20px 20px;
+}
+
+.settings-page-shell--personal .project-location-list {
+  gap: 0;
+}
+
+.settings-page-shell--personal :is(.project-location-card, .project-location-edit) {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 0;
+  border: 0;
+  border-top: 1px solid var(--personal-rule);
+  background: transparent;
+  box-shadow: none;
+}
+
+.settings-page-shell--personal .project-location-card {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.settings-page-shell--personal :is(.project-location-card, .project-location-edit) strong {
+  font-size: var(--type-title-sm, 14px);
+  font-weight: var(--type-w-title, 600);
+  line-height: var(--type-lh-control, 1.5);
+  letter-spacing: 0;
+}
+
+.settings-page-shell--personal :is(.project-location-card, .project-location-edit) code {
+  display: block;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--type-meta, 12px);
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: normal;
+}
+
+.settings-page-shell--personal .project-location-edit-main {
+  gap: 2px;
+}
+
+.settings-page-shell--personal .project-location-edit-main small {
+  font-size: var(--type-meta, 12px);
+  font-weight: var(--type-w-text, 400);
+  line-height: var(--type-lh-meta, 1.6);
+  color: var(--text-soft);
+}
+
+/* The default picker is a radio upstream. Here it reads as a chip: an
+   unchecked "设为默认" action, a checked "默认位置" state. The ring moves to
+   the chip so keyboard focus stays visible without painting a 2px border on
+   the pill itself. */
+.settings-page-shell--personal .project-location-default-control span {
+  padding: 6px 10px;
+  border: 1px solid var(--personal-rule);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--type-meta, 12px);
+  font-weight: var(--type-w-control, 500);
+  line-height: 1.4;
+}
+
+.settings-page-shell--personal .project-location-default-control:has(input:checked) span {
+  border-color: transparent;
+  background: var(--personal-hover);
+  color: var(--text-strong);
+}
+
+.settings-page-shell--personal .project-location-default-control:has(input:focus-visible) span {
+  outline: 2px solid var(--personal-focus);
+  outline-offset: 2px;
+}
+
+.settings-page-shell--personal .project-location-edit .icon-btn.danger {
+  height: 28px;
+  min-width: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--type-control, 13px);
+  font-weight: var(--type-w-control, 500);
+}
+
+.settings-page-shell--personal .project-location-edit .icon-btn.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger, #cf222e) 10%, transparent);
+  color: var(--danger, #cf222e);
+}
+
+/* "Add folder" rides the built-in row upstream; as a chip it reads as the
+   list's action instead of competing with the default-location control. */
+.settings-page-shell--personal .icon-btn.project-location-add {
+  height: 30px;
+  min-width: 0;
+  padding: 0 10px;
+  gap: 6px;
+  border: 1px solid var(--personal-rule);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--type-control, 13px);
+  font-weight: var(--type-w-control, 500);
+  align-self: center;
+}
+
+.settings-page-shell--personal .icon-btn.project-location-add:hover:not(:disabled) {
+  background: var(--personal-hover);
+  color: var(--text-strong);
+}
+
+@media (max-width: 720px) {
+  .settings-page-shell--personal .project-locations-section {
+    padding: 16px 16px 18px;
+  }
+
+  /* Text takes the row, the controls share the line under it — stacking each
+     control on its own line turned a two-folder list into six loose rows. */
+  .settings-page-shell--personal :is(.project-location-card, .project-location-edit) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+  }
+
+  .settings-page-shell--personal .project-location-card > div:first-child,
+  .settings-page-shell--personal .project-location-edit-main {
+    flex: 1 0 100%;
+  }
+
+  .settings-page-shell--personal .project-location-default-control {
+    justify-self: auto;
+  }
+}

@@ -73,6 +73,7 @@ import { resetCloudSignInTipDismissal } from './CloudSignInTip';
 import { SignOutConfirmDialog } from './SignOutConfirmDialog';
 import { notifyAmrLoginStatusChanged } from './amrLoginPolling';
 import { Icon } from './Icon';
+import { WorkspaceMark } from './WorkspaceMark';
 import { GITHUB_STARS_FALLBACK_LABEL, formatStars, useGithubStars } from './useGithubStars';
 import { PlanWordmark, planBadgeTierForWorkspace } from './PlanWordmark';
 import { MarqueeLabel } from './MarqueeLabel';
@@ -2396,6 +2397,18 @@ export function EntryNavRail({
           </div>
         ) : null}
 
+        {personalMode ? (
+          <button
+            type="button"
+            className="entry-nav-rail__btn personal-project-create"
+            onClick={onNewProject}
+            disabled={newProjectDisabled}
+          >
+            <span className="entry-nav-rail__btn-icon" aria-hidden><WorkspaceMark name="create" /></span>
+            <span className="entry-nav-rail__btn-label">{t('entry.navNewProject')}</span>
+          </button>
+        ) : null}
+
         {/* No search row here any more (per product: 搜索和收起跟 home icon 一起
             放在顶部): the search button and the rail toggle sit in the chrome
             row above (WorkspaceTabsBar's `.workspace-tabs-rail-actions`), and
@@ -2408,7 +2421,7 @@ export function EntryNavRail({
           onClick={() => selectView('home')}
           testId="entry-nav-home"
         >
-          <Icon name="home" size={16} />
+          {personalMode ? <WorkspaceMark name="home" /> : <Icon name="home" className="personal-icon--home" size={16} />}
         </NavButton>
         {/* 社区 is a cloud editorial surface (published templates + gallery);
             personal mode has no account to publish from or browse with, so the
@@ -2439,7 +2452,7 @@ export function EntryNavRail({
               onClick={() => selectView('drafts')}
               testId="entry-nav-drafts"
             >
-              <Icon name="file" size={16} />
+              {personalMode ? <WorkspaceMark name="folder" /> : <Icon name="file" className="personal-icon--folder" size={16} />}
             </NavButton>
             <NavButton
               active={view === 'design-systems'}
@@ -2448,7 +2461,7 @@ export function EntryNavRail({
               onClick={() => selectView('design-systems')}
               testId="entry-nav-design-systems"
             >
-              <Icon name="palette" size={16} />
+              {personalMode ? <WorkspaceMark name="design" /> : <Icon name="palette" className="personal-icon--design" size={16} />}
             </NavButton>
             <NavButton
               active={view === 'plugins'}
@@ -2457,7 +2470,7 @@ export function EntryNavRail({
               onClick={() => selectView('plugins')}
               testId="entry-nav-plugins"
             >
-              <Icon name="puzzle" size={16} />
+              {personalMode ? <WorkspaceMark name="puzzle" /> : <Icon name="puzzle" className="personal-icon--plugins" size={16} />}
             </NavButton>
             {/* 设置 is a rail destination on BOTH branches (product: 设置的按钮
                 在插件下边). Signed-in used to keep it only in the account hover
@@ -2479,7 +2492,7 @@ export function EntryNavRail({
               }}
               testId="entry-settings-button"
             >
-              <Icon name="settings" size={16} />
+              {personalMode ? <WorkspaceMark name="settings" /> : <Icon name="settings" className="personal-icon--settings" size={16} />}
             </NavButton>
             {/* 最近项目 sits under 设置 (per product) — the last thing in the
                 destination list, because it is a list of CONTENT rather than a
@@ -2521,7 +2534,7 @@ export function EntryNavRail({
               onClick={() => selectView('drafts')}
               testId="entry-nav-drafts"
             >
-              <Icon name="file" size={16} />
+              {personalMode ? <WorkspaceMark name="folder" /> : <Icon name="file" className="personal-icon--folder" size={16} />}
             </NavButton>
             <NavButton
               active={view === 'design-systems'}
@@ -2530,7 +2543,7 @@ export function EntryNavRail({
               onClick={() => selectView('design-systems')}
               testId="entry-nav-design-systems"
             >
-              <Icon name="palette" size={16} />
+              {personalMode ? <WorkspaceMark name="design" /> : <Icon name="palette" className="personal-icon--design" size={16} />}
             </NavButton>
             <NavButton
               active={view === 'plugins'}
@@ -2539,7 +2552,7 @@ export function EntryNavRail({
               onClick={() => selectView('plugins')}
               testId="entry-nav-plugins"
             >
-              <Icon name="puzzle" size={16} />
+              {personalMode ? <WorkspaceMark name="puzzle" /> : <Icon name="puzzle" className="personal-icon--plugins" size={16} />}
             </NavButton>
             {/* recvq4hGF7BJkI removed this entry while the rail footer still
                 carried EntryShell's `entry-settings-chip` for the signed-out
@@ -2562,7 +2575,7 @@ export function EntryNavRail({
               }}
               testId="entry-settings-button"
             >
-              <Icon name="settings" size={16} />
+              {personalMode ? <WorkspaceMark name="settings" /> : <Icon name="settings" className="personal-icon--settings" size={16} />}
             </NavButton>
             {/* 最近项目 under 设置, exactly as on the signed-in branch
                 (OPEND-3140). Without a cloud identity the catalog EntryShell

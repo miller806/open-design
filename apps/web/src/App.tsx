@@ -5756,6 +5756,8 @@ function AppInner() {
     }, CREATION_HANDOFF_SETTLE_DEADLINE_MS);
     return () => window.clearTimeout(timer);
   }, [pendingCreationProjectId]);
+  const sharedRail = personalMode && (route.kind === 'project' ||
+    (route.kind === 'home' && ['home', 'drafts', 'projects', 'design-systems', 'plugins'].includes(route.view)));
   let appMain: ReactNode;
   const pendingFirstRunOnboardingRoute =
     route.kind === 'home' &&
@@ -6128,6 +6130,7 @@ function AppInner() {
   } else {
     appMain = (
       <EntryView
+        sharedRail={sharedRail}
         onBeginProjectCreation={beginOptimisticProjectCreation}
         onAmrBalanceGateBlockChange={setHomeAmrBalanceGateBlock}
         skills={enabledSkills}
@@ -6209,7 +6212,7 @@ function AppInner() {
     <PersonalModeProvider enabled={config.personalMode === true}>
     <ReferralEntryProvider accountId={isAmrSessionAuthenticated(amrLoginStatus) ? amrLoginStatus?.user?.id ?? amrLoginStatus?.credentialRevision ?? null : null} profile={amrLoginStatus?.profile ?? null}>
       <div
-        className={`workspace-shell workspace-shell--${clientType}`}
+        className={`workspace-shell workspace-shell--${clientType}${personalMode ? ' workspace-shell--personal' : ''}`}
         data-client-type={clientType}
         data-host-platform={hostPlatform}
       >
@@ -6281,19 +6284,21 @@ function AppInner() {
           && projectRouteWorkspaceContext.failure === 'unavailable' ? (
           <ProjectWorkspaceRecoveryTip />
         ) : null}
-        <div className={`workspace-shell__body${route.kind === 'project' ? ' workspace-shell__body--with-projects-rail' : ''}`}>
+        <div className={`workspace-shell__body${sharedRail || route.kind === 'project' ? ' workspace-shell__body--with-projects-rail' : ''}`}>
           {/* The project workbench keeps a persistent project rail. Without it, the
               entry rail vanishes on open and switching projects needs a trip back
               to Home. Rendered here (not inside ProjectView) because the rail is
               shell furniture: it must not re-mount when the open project
               changes. */}
-          {route.kind === 'project' && activeProject ? (
+          {sharedRail || (route.kind === 'project' && activeProject) ? (
             <ProjectsRail
               folderAction={<ProjectImportActions onImportFolder={handleImportFolder} onImportFolderResponse={handleImportFolderResponse} />}
               projects={projects}
-              activeProjectId={activeProject.id}
+              activeProjectId={route.kind === 'project' ? route.projectId : null}
+              workspaceView={sharedRail ? (route.kind === 'home' ? route.view : 'project') : undefined}
+              onWorkspaceView={(view) => navigate({ kind: 'home', view })}
               onOpenProject={(id) => { void handleOpenProject(id); }}
-              onBrowseProjects={() => navigate({ kind: 'home', view: 'projects' })}
+              onBrowseProjects={() => navigate({ kind: 'home', view: sharedRail ? 'drafts' : 'projects' })}
               onRenameProject={(id, name) => handleRenameProject(id, name)}
               onNewProject={() => {
                 setWorkbenchNewProjectOpen(true);
@@ -6303,7 +6308,7 @@ function AppInner() {
             />
           ) : null}
           {appMain}
-          {route.kind === 'project' && workbenchNewProjectOpen ? (
+          {(sharedRail || route.kind === 'project') && workbenchNewProjectOpen ? (
             <WorkbenchNewProjectModal
               open
               skills={enabledSkills}

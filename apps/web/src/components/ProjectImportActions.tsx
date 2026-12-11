@@ -5,6 +5,7 @@ import type { ImportClaudeDesignOutcome } from './NewProjectPanel';
 import { useOpenFolderImport } from './useOpenFolderImport';
 import { useT } from '../i18n';
 import { Icon } from './Icon';
+import { ProjectFolderIcon } from './ProjectFolderIcon';
 import styles from './ProjectImportActions.module.css';
 
 export function ProjectImportActions({ onImportFolder, onImportFolderResponse, onImportClaudeDesign }: {
@@ -20,7 +21,7 @@ export function ProjectImportActions({ onImportFolder, onImportFolderResponse, o
   return (
     <div className={styles.actions}>
       {folder.available ? <Button variant="ghost" disabled={folder.importing || busy} onClick={() => void folder.openFolder()} title={t('newproj.openFolder')} aria-label={t(folder.importing ? 'newproj.openingFolder' : 'newproj.openFolder')}>
-        <Icon name="folder" size={14} /><span className={styles.label}>{t(folder.importing ? 'newproj.openingFolder' : 'newproj.openFolder')}</span>
+        <ProjectFolderIcon size={16} /><span className={styles.label}>{t(folder.importing ? 'newproj.openingFolder' : 'newproj.openFolder')}</span>
       </Button> : null}
       {onImportClaudeDesign ? <>
         <input hidden type="file" accept=".zip,application/zip" ref={inputRef} onChange={async (event) => {

@@ -4,6 +4,12 @@ import { useT } from '../i18n';
 import { useProjectRunStatuses } from '../hooks/useProjectRunStatuses';
 import { STATUS_LABEL_KEYS } from '../state/projectRunStatus';
 import { Icon } from './Icon';
+import { ProjectSearchModal } from './ProjectSearchModal';
+import { isMacPlatform } from '../utils/platform';
+import { WorkspaceMark } from './WorkspaceMark';
+import { projectTint } from './project-mark-tint';
+import { ENTRY_RAIL_STATE_EVENT, ENTRY_RAIL_TOGGLE_EVENT } from './entryRailBridge';
+import { ProjectFolderIcon } from './ProjectFolderIcon';
 import {
   hasRunStatusGlyph,
   ProjectRunStatusIcon,
@@ -13,6 +19,10 @@ import {
   ProjectDeleteConfirmDialog,
 } from './project-actions/ProjectDeleteConfirmDialog';
 import styles from './ProjectsRail.module.css';
+
+/** Diameter of the run-status orb when it rides on the folder instead of
+ *  replacing it: the design's 10px ball would crowd an 18px glyph. */
+const STATUS_BADGE_SIZE = 9;
 
 /**
  * Persistent project rail for the project workbench.
@@ -60,7 +70,8 @@ function readWidthPreference(): number {
 
 function readCollapsedPreference(): boolean {
   try {
-    return window.localStorage.getItem(COLLAPSE_STORAGE_KEY) === '1';
+    const stored = window.localStorage.getItem(COLLAPSE_STORAGE_KEY);
+    return stored === null ? window.innerWidth < 760 : stored === '1';
   } catch {
     return false;
   }
@@ -88,6 +99,8 @@ export type ProjectsRailDeleteHandler = (
 export function ProjectsRail({
   projects,
   activeProjectId,
+  workspaceView,
+  onWorkspaceView,
   onOpenProject,
   onBrowseProjects,
   onRenameProject,
@@ -97,7 +110,9 @@ export function ProjectsRail({
   folderAction,
 }: {
   projects: Project[];
-  activeProjectId: string;
+  activeProjectId: string | null;
+  workspaceView?: string;
+  onWorkspaceView?: (view: 'home' | 'design-systems' | 'plugins') => void;
   onOpenProject: (id: string) => void;
   onBrowseProjects: () => void;
   onRenameProject?: (id: string, name: string) => Promise<unknown> | void;
@@ -115,6 +130,11 @@ export function ProjectsRail({
   const projectIds = useMemo(() => projects.map((project) => project.id), [projects]);
   const runStatusByProjectId = useProjectRunStatuses(projectIds);
   const [collapsed, setCollapsed] = useState<boolean>(() => readCollapsedPreference());
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const search = workspaceView && !collapsed ? query.trim().toLocaleLowerCase() : '';
+  const visibleProjects = search ? projects.filter(project =>
+    (project.name || t('common.untitled')).toLocaleLowerCase().includes(search)) : projects;
   const [width, setWidth] = useState(readWidthPreference);
   const dragRef = useRef<{ pointerId: number; startX: number; width: number } | null>(null);
   const [resizing, setResizing] = useState(false);
@@ -143,6 +163,40 @@ export function ProjectsRail({
   }, [collapsed]);
 
   const toggle = useCallback(() => setCollapsed((current) => !current), []);
+
+  useEffect(() => {
+    if (!workspaceView) return;
+    window.dispatchEvent(new CustomEvent(ENTRY_RAIL_STATE_EVENT, { detail: { open: !collapsed } }));
+    window.addEventListener(ENTRY_RAIL_TOGGLE_EVENT, toggle);
+    return () => window.removeEventListener(ENTRY_RAIL_TOGGLE_EVENT, toggle);
+  }, [workspaceView, collapsed, toggle]);
+
+  useEffect(() => {
+    if (!workspaceView) return;
+    const handleShortcut = (event: KeyboardEvent) => {
+      const primary = isMacPlatform() ? event.metaKey : event.ctrlKey;
+      if (!primary || event.shiftKey || event.altKey || event.isComposing || event.defaultPrevented) return;
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      const key = event.key.toLowerCase();
+      if (key === 'k') {
+        event.preventDefault();
+        setSearchOpen(true);
+      } else if (key === 'b' && !(event.target instanceof Element &&
+          event.target.closest('input, textarea, select, [contenteditable="true"]'))) {
+        event.preventDefault();
+        toggle();
+      }
+    };
+    document.addEventListener('keydown', handleShortcut);
+    return () => document.removeEventListener('keydown', handleShortcut);
+  }, [workspaceView, toggle]);
+
+  function destination(view: 'home' | 'design-systems' | 'plugins', label: string, mark: 'home' | 'design' | 'puzzle') {
+    return <button type="button" className={styles.action} aria-current={workspaceView === view ? 'page' : undefined}
+      title={label} aria-label={label} onClick={() => onWorkspaceView?.(view)}>
+      <WorkspaceMark name={mark} />
+    </button>;
+  }
 
   const cancelDelete = useCallback(() => {
     if (deleteInFlightRef.current) return;
@@ -184,8 +238,9 @@ export function ProjectsRail({
   return (
     <>
       <nav
-        className={`${styles.rail}${collapsed ? ` ${styles.railCollapsed}` : ''}`}
-        style={collapsed ? undefined : { width }}
+        className={`workspace-projects-rail ${styles.rail}${collapsed ? ` ${styles.railCollapsed}` : ''}`}
+        data-workspace={workspaceView}
+        style={collapsed ? undefined : { width: workspaceView ? width + 72 : width }}
         aria-label={t('entry.primaryNavAria')}
         data-testid="projects-rail"
       >
@@ -233,6 +288,46 @@ export function ProjectsRail({
             onPointerCancel={() => { dragRef.current = null; setResizing(false); }}
           />
         ) : null}
+        {workspaceView ? (
+          <>
+            <div className={styles.launcher}>
+          <button
+            type="button"
+            className={styles.iconButton}
+            onClick={toggle}
+            aria-label={collapsed ? t('entry.navExpand') : t('entry.navCollapse')}
+            aria-expanded={!collapsed}
+            title={collapsed ? t('entry.navExpand') : t('entry.navCollapse')}
+            data-testid="projects-rail-toggle"
+          >
+            <WorkspaceMark name="sidebar" />
+          </button>
+              {destination('home', t('entry.navRecents'), 'home')}
+              <button type="button" className={styles.action} aria-label={t('entry.navDrafts')}
+                title={t('entry.navDrafts')} onClick={onBrowseProjects} aria-current={workspaceView === 'drafts' ? 'page' : undefined}>
+                <WorkspaceMark name="folder" />
+              </button>
+              {destination('design-systems', t('entry.navDesignSystems'), 'design')}
+              {destination('plugins', t('entry.navPlugins'), 'puzzle')}
+              {collapsed && <button type="button" className={styles.action} aria-label={t('entry.navNewProject')}
+                title={t('entry.navNewProject')} onClick={onNewProject}><WorkspaceMark name="create" size={16} /></button>}
+              <button type="button" className={styles.action} title={t('entry.accountSettings')}
+                aria-label={t('entry.accountSettings')} onClick={onOpenSettings}><WorkspaceMark name="settings" /></button>
+            </div>
+            {!collapsed && <>
+              <label className={styles.search}>
+                <WorkspaceMark name="search" size={15} />
+                <input type="search" value={query} onChange={event => setQuery(event.target.value)}
+                  aria-label={t('chat.referenceProject.search')} placeholder={t('chat.referenceProject.search')} />
+              </label>
+              <div className={styles.header}>
+                <span className={styles.title}>{t('entry.navProjects')}</span>
+                <button type="button" className={styles.iconButton} onClick={onNewProject}
+                  aria-label={t('entry.navNewProject')} title={t('entry.navNewProject')}><WorkspaceMark name="create" size={15} /></button>
+              </div>
+            </>}
+          </>
+        ) : <>
         <div className={styles.header}>
           {collapsed ? null : <span className={styles.title}>{t('entry.navProjects')}</span>}
           <button
@@ -248,10 +343,37 @@ export function ProjectsRail({
           </button>
         </div>
 
+        <div className={styles.projectActions}>
+          <button
+            type="button"
+            className={`${styles.action} personal-project-create`}
+            onClick={onNewProject}
+            title={t('entry.navNewProject')}
+            aria-label={t('entry.navNewProject')}
+          >
+            <WorkspaceMark name="create" />
+            {collapsed ? null : <span>{t('entry.navNewProject')}</span>}
+          </button>
+          {workspaceView && destination('home', t('entry.navRecents'), 'home')}
+          <button
+            type="button"
+            aria-current={workspaceView === 'drafts' ? 'page' : undefined}
+            className={styles.action}
+            onClick={onBrowseProjects}
+            title={t('recentProjects.viewAll')}
+            aria-label={t('recentProjects.viewAll')}
+          >
+            <ProjectFolderIcon className="personal-icon--folder" size={16} />
+            {collapsed ? null : <span>{t('recentProjects.viewAll')}</span>}
+          </button>
+        </div>
+
+        </>}
         <div className={styles.list}>
-          {projects.map((project) => {
+          {visibleProjects.map((project) => {
             const active = project.id === activeProjectId;
             const name = project.name?.trim() || t('common.untitled');
+            const tint = projectTint(project.id);
             // `succeeded` counts here too: the blue ball is the shared mark for
             // a finished run nobody has opened since, and opening the project
             // (this rail's own click, or the chat) is what spends it.
@@ -295,10 +417,13 @@ export function ProjectsRail({
                     aria-current={active ? 'true' : undefined}
                     data-testid="projects-rail-row-open"
                     onClick={() => onOpenProject(project.id)}
-                    title={collapsed ? name : undefined}
+                    title={name}
                   >
                     {collapsed ? (
-                      <span className={styles.avatar}>
+                      <span
+                        className={styles.avatar}
+                        style={{ background: tint.light, color: tint.deep }}
+                      >
                         <span aria-hidden>{initialFor(name)}</span>
                         {statusGlyph ? (
                           <span className={styles.statusBadge} data-testid="projects-rail-status">
@@ -310,16 +435,21 @@ export function ProjectsRail({
                           </span>
                         ) : null}
                       </span>
-                    ) : statusGlyph ? (
-                      <span className={styles.statusSlot} data-testid="projects-rail-status">
-                        <ProjectRunStatusIcon
-                          status={statusGlyph}
-                          size={STATUS_BALL_SIZE}
-                          label={t(STATUS_LABEL_KEYS[statusGlyph])}
-                        />
-                      </span>
                     ) : (
-                      <span className={styles.avatar} aria-hidden>{initialFor(name)}</span>
+                      <span className={styles.mark}>
+                        <span className={styles.markGlyph}>
+                          <WorkspaceMark name="project" size={18} deep={tint.deep} light={tint.light} />
+                        </span>
+                        {statusGlyph ? (
+                          <span className={styles.markStatus} data-testid="projects-rail-status">
+                            <ProjectRunStatusIcon
+                              status={statusGlyph}
+                              size={STATUS_BADGE_SIZE}
+                              label={t(STATUS_LABEL_KEYS[statusGlyph])}
+                            />
+                          </span>
+                        ) : null}
+                      </span>
                     )}
                     {collapsed ? <span className={styles.srOnly}>{name}</span> : (
                       <span className={styles.name}>{name}</span>
@@ -356,6 +486,7 @@ export function ProjectsRail({
               </div>
             );
           })}
+          {search && !visibleProjects.length && <p className={styles.empty}>{t('quickSwitcher.noMatches')}</p>}
           {projects.length === 0 ? (
             <p className={styles.empty}>{collapsed ? '·' : t('recentProjects.empty')}</p>
           ) : null}
@@ -363,39 +494,20 @@ export function ProjectsRail({
 
         <div className={styles.footer}>
           {folderAction ? <div className={styles.folderAction}>{folderAction}</div> : null}
-          <button
-            type="button"
-            className={styles.action}
-            onClick={onNewProject}
-            title={t('entry.navNewProject')}
-            aria-label={t('entry.navNewProject')}
-          >
-            <Icon name="plus" size={15} />
-            {collapsed ? null : <span>{t('entry.navNewProject')}</span>}
-          </button>
-          <button
-            type="button"
-            className={styles.action}
-            onClick={onBrowseProjects}
-            title={t('recentProjects.viewAll')}
-            aria-label={t('recentProjects.viewAll')}
-          >
-            <Icon name="folder" size={15} />
-            {collapsed ? null : <span>{t('recentProjects.viewAll')}</span>}
-          </button>
-          <button
+          {!workspaceView && <button
             type="button"
             className={styles.action}
             onClick={onOpenSettings}
             title={t('entry.accountSettings')}
             aria-label={t('entry.accountSettings')}
           >
-            <Icon name="settings" size={15} />
+            <WorkspaceMark name="settings" />
             {collapsed ? null : <span>{t('entry.accountSettings')}</span>}
-          </button>
+          </button>}
         </div>
       </nav>
 
+      {searchOpen && <ProjectSearchModal projects={projects} onOpenProject={onOpenProject} onClose={() => setSearchOpen(false)} />}
       {deleteTarget ? (
         <ProjectDeleteConfirmDialog
           projectName={deleteTarget.name?.trim() || t('common.untitled')}

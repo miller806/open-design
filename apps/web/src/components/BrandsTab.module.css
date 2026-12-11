@@ -34,9 +34,10 @@
 
 .title {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: var(--type-title-md, 16px);
+  font-weight: var(--type-w-title, 600);
+  line-height: var(--type-lh-section, 1.45);
+  letter-spacing: 0;
   color: var(--text-strong);
 }
 

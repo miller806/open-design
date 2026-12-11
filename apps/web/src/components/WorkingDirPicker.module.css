@@ -127,6 +127,9 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: var(--type-control, 13px);
+  font-weight: var(--type-w-control, 500);
+  line-height: var(--type-lh-control, 1.5);
 }
 .triggerChevron {
   flex: 0 0 auto;

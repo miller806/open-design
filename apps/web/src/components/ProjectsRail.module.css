@@ -62,9 +62,10 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--text-soft, #848484);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-size: var(--type-meta, 12px);
+  font-weight: var(--type-w-control, 500);
+  line-height: var(--type-lh-control, 1.5);
+  letter-spacing: 0;
 }
 
 .railCollapsed .header {
@@ -141,9 +142,16 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--type-control, 13px);
+  font-weight: var(--type-w-control, 500);
+  line-height: var(--type-lh-control, 1.5);
   text-align: left;
   cursor: pointer;
+}
+
+:global(.workspace-shell--personal) .rowActive {
+  background: var(--personal-hover);
+  box-shadow: inset 2px 0 var(--personal-focus);
 }
 
 .rowMain:focus-visible,
@@ -210,9 +218,9 @@
   border-radius: 6px;
   background: var(--bg-fill-secondary, rgba(0, 0, 0, 0.06));
   color: var(--text-strong, #202020);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
+  font-size: var(--type-meta, 12px);
+  font-weight: var(--type-w-title, 600);
+  line-height: 1.15;
 }
 
 /* A live run's ball takes the avatar's slot instead of sitting beside it: one
@@ -226,6 +234,37 @@
   flex: none;
   width: 22px;
   height: 22px;
+}
+
+/* Same 22px box as the avatar, so a row's leading slot never changes width when
+   its state does. The slot always carries the project's own mark; a live run
+   rides on its corner instead of taking the slot (a row whose status replaced
+   its mark left every finished project looking like the same blue dot). */
+.mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.markGlyph {
+  display: inline-flex;
+}
+
+.markStatus {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline-end: -2px;
+  display: grid;
+  place-items: center;
+  padding: 1px;
+  border-radius: 999px;
+  /* A ring in the rail's own wash keeps the orb legible against the folder
+     outline it sits on top of. */
+  background: var(--personal-wash, var(--bg-app, #fff));
 }
 
 .name {
@@ -249,7 +288,16 @@
 .empty {
   margin: 6px;
   color: var(--text-soft, #848484);
-  font-size: 12px;
+  font-size: var(--type-meta, 12px);
+  font-weight: var(--type-w-text, 400);
+  line-height: var(--type-lh-meta, 1.6);
+}
+
+.projectActions {
+  display: grid;
+  gap: 4px;
+  flex: none;
+  margin-bottom: 8px;
 }
 
 .footer {
@@ -274,7 +322,9 @@
   background: transparent;
   color: var(--text-soft, #848484);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--type-control, 13px);
+  font-weight: var(--type-w-control, 500);
+  line-height: var(--type-lh-control, 1.5);
   text-align: left;
   cursor: pointer;
 }
@@ -322,3 +372,64 @@
   border-radius: 6px;
   outline: none;
 }
+
+.rail[data-workspace] {
+  padding: 12px 10px 8px 58px;
+  font-family: var(--sans);
+}
+
+.launcher {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-block: 10px;
+  background: var(--bg-panel);
+  border-inline-end: 1px solid var(--personal-rule);
+}
+
+.launcher :is(.action, .iconButton) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 9px;
+}
+
+.launcher .action:last-child { margin-top: auto; }
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 9px;
+  background: var(--bg-panel);
+  border: 1px solid var(--personal-rule);
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.search:focus-within { outline: 2px solid var(--personal-focus); }
+.search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 13px;
+}
+
+.rail[data-workspace] .header { margin-top: 8px; }
+.rail[data-workspace] .row { min-height: 36px; }
+.rail[data-workspace] .row:not(:hover):not(:focus-within) .rowDelete { width: 0; }
+.railCollapsed[data-workspace] { width: 46px; padding: 0; }
+.railCollapsed[data-workspace] :is(.list, .footer) { display: none; }

@@ -64,6 +64,7 @@ import { formatPickAndImportFailure } from '../utils/pickAndImportError';
 import { useBrandsByDesignSystemId } from '../runtime/brands';
 import { BrandPreviewCard } from './BrandPreviewCard';
 import { Icon } from './Icon';
+import { ProjectFolderIcon } from './ProjectFolderIcon';
 import { Skeleton } from './Loading';
 import { Toast } from './Toast';
 import { useOpenFolderImport } from './useOpenFolderImport';
@@ -159,6 +160,8 @@ interface Props {
   onDeleteTemplate?: (id: string) => Promise<boolean>;
   promptTemplates: PromptTemplateSummary[];
   onCreate: (input: CreateInput & { requestId?: string }) => void;
+  onCancel?: () => void;
+  cancelDisabled?: boolean;
   /** Require an explicit output folder before submitting the complete creation form. */
   requireProjectFolder?: boolean;
   simplified?: boolean;
@@ -292,6 +295,8 @@ export function NewProjectPanel({
   onDeleteTemplate,
   promptTemplates,
   onCreate,
+  onCancel,
+  cancelDisabled,
   requireProjectFolder = false,
   simplified = false,
   onImportClaudeDesign,
@@ -306,6 +311,7 @@ export function NewProjectPanel({
 }: Props) {
   const t = useT();
   const folderInputId = useId();
+  const hasNativeFolderBridge = isOpenDesignHostAvailable();
   const { locale } = useI18n();
   const analytics = useAnalytics();
   const importInputRef = useRef<HTMLInputElement | null>(null);
@@ -342,6 +348,7 @@ export function NewProjectPanel({
   const tabsRef = useRef<HTMLDivElement | null>(null);
   const [tabScroll, setTabScroll] = useState({ left: false, right: false });
   const [name, setName] = useState('');
+  const [nameEdited, setNameEdited] = useState(false);
   // Design-system selection is now an *array* internally so the same
   // component can drive both single-select and multi-select modes without
   // duplicating state. Single-select coerces to length 0/1.
@@ -816,13 +823,17 @@ export function NewProjectPanel({
     );
     onCreate({
       ...(requireProjectFolder ? { requireProjectFolder: true } : {}),
-      name: trimmedName || autoName(tab, mediaSurface, t),
+      name: trimmedName || suggestedFolderName || autoName(tab, mediaSurface, t),
       skillId: startTemplateId ?? skillIdForTab,
       skillSelectionProvenance: startTemplateId ? 'explicit-user' : 'automatic-default',
       designSystemId: primaryDs,
       metadata: {
         ...metadata,
-        nameSource: trimmedName ? 'user' : 'generated',
+        // `nameEdited`, not `trimmedName`: picking a folder auto-fills the name
+        // field from the folder, so a non-empty field does not mean the user
+        // chose that name. Only an edited field is a user decision — everything
+        // else stays open to the agent's own title.
+        nameSource: nameEdited ? 'user' : 'generated',
         ...(workingDir?.trim() ? { userWorkingDir: workingDir.trim() } : {}),
       },
       ...(workingDirToken ? { userWorkingDirToken: workingDirToken } : {}),
@@ -830,12 +841,16 @@ export function NewProjectPanel({
     });
   }
 
+  const suggestedFolderName = requireProjectFolder
+    ? workingDir?.trim().split(/[\\/]/).filter(Boolean).pop() ?? ''
+    : '';
+
   async function handlePickWorkingDir() {
     if (workingDirPicking) return;
     setWorkingDirPicking(true);
     setWorkingDirError(null);
     try {
-      if (isOpenDesignHostAvailable()) {
+      if (hasNativeFolderBridge) {
         const result = await pickHostWorkingDir();
         if (result.ok) {
           setWorkingDir(result.baseDir);
@@ -899,28 +914,18 @@ export function NewProjectPanel({
     <div className={`newproj ${panelStyles.panel}`} data-testid="new-project-panel">
       <div className="newproj-body">
         <div className={panelStyles.folderField}>
-          <label htmlFor={`${folderInputId}-name`}>{t('newproj.namePlaceholder')}</label>
-          <input
-            id={`${folderInputId}-name`}
-            className="newproj-name"
-            autoFocus
-            data-testid="new-project-name"
-            placeholder={t('newproj.namePlaceholder')}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-        </div>
-
-        <div className={panelStyles.folderField}>
           <label htmlFor={folderInputId}>{t('workingDirPicker.projectFolder')}</label>
-          <div className={panelStyles.folderControls}>
+          <div className={panelStyles.folderControls} data-selected={Boolean(workingDir?.trim())}>
+            <span className={`${panelStyles.folderIcon} personal-icon--folder`} aria-hidden><ProjectFolderIcon size={20} /></span>
             <input
               id={folderInputId}
               data-testid="new-project-folder-path"
               value={workingDir ?? ''}
-              placeholder={t('newproj.folderPathPlaceholder')}
-              readOnly={isOpenDesignHostAvailable()}
+              placeholder={t(hasNativeFolderBridge ? 'settings.projectLocationsNoFolderSelected' : 'newproj.folderPathPlaceholder')}
+              readOnly={hasNativeFolderBridge}
               required={requireProjectFolder}
+              title={workingDir || undefined}
+              aria-describedby={!workingDir?.trim() && requireProjectFolder ? `${folderInputId}-hint` : undefined}
               onChange={(event) => {
                 setWorkingDir(event.target.value || null);
                 setWorkingDirToken(null);
@@ -928,14 +933,26 @@ export function NewProjectPanel({
               onBlur={() => setWorkingDir((current) => current?.trim() || null)}
             />
             <button type="button" data-testid="new-project-choose-folder"
-              onClick={() => void handlePickWorkingDir()} disabled={workingDirPicking}>
-              <Icon name="folder" size={14} />
+              onClick={() => void handlePickWorkingDir()} disabled={workingDirPicking} aria-busy={workingDirPicking}>
               {workingDirPicking ? t('workingDirPicker.processing') : t('workingDirPicker.chooseFolder')}
             </button>
           </div>
-          {!workingDir?.trim() ? <p>{t('newproj.folderRequiredHint')}</p> : null}
+          {workingDir?.trim() && requireProjectFolder ? <p className={panelStyles.selectedPath} dir="auto">{workingDir.trim()}</p> : null}
+          {!workingDir?.trim() && requireProjectFolder ? <p id={`${folderInputId}-hint`}>{t('newproj.folderRequiredHint')}</p> : null}
         </div>
 
+
+        <div className={panelStyles.folderField}>
+          <label htmlFor={`${folderInputId}-name`}>{t('newproj.namePlaceholder')}</label>
+          <input
+            id={`${folderInputId}-name`}
+            className="newproj-name"
+            data-testid="new-project-name"
+            placeholder={t('newproj.namePlaceholder')}
+            value={nameEdited ? name : suggestedFolderName}
+            onChange={(e) => { setNameEdited(true); setName(e.target.value); }}
+          />
+        </div>
 
         <details className={panelStyles.advanced} open={simplified && initialTab === 'prototype' ? undefined : true}>
           <summary>{t('newproj.moreSettings')}{tab !== 'prototype' ? ` · ${t(TAB_LABEL_KEYS[tab])}` : ''}</summary>
@@ -1164,7 +1181,12 @@ export function NewProjectPanel({
           </div>
         </details>
       </div>
-      <div className={panelStyles.actions}>
+      <div className={`${panelStyles.actions}${onCancel ? ` ${panelStyles.dialogActions}` : ''}`}>
+        {onCancel ? (
+          <button type="button" className={panelStyles.cancel} onClick={onCancel} disabled={cancelDisabled}>
+            {t('common.cancel')}
+          </button>
+        ) : null}
         <button
           className="primary newproj-create"
           data-testid="create-project"
@@ -1176,7 +1198,7 @@ export function NewProjectPanel({
               : undefined
           }
         >
-          <Icon name="plus" size={14} />
+          {onCancel ? null : <Icon name="plus" size={14} />}
           <span>
             {tab === 'template'
               ? t('newproj.createFromTemplate')

@@ -22,10 +22,11 @@ export const ENTRY_SEARCH_OPEN_EVENT = 'od:entry-search-open';
 // (the pinned toggle's `aria-expanded`).
 export const ENTRY_RAIL_STATE_EVENT = 'od:entry-rail-state';
 
-export function readStoredRailOpen(): boolean {
+export function readStoredRailOpen(defaultOpen = false): boolean {
   if (typeof window === 'undefined') return false;
   try {
-    return window.localStorage.getItem(RAIL_OPEN_STORAGE_KEY) === 'true';
+    const stored = window.localStorage.getItem(RAIL_OPEN_STORAGE_KEY);
+    return stored === null ? defaultOpen : stored === 'true';
   } catch {
     return false;
   }

@@ -66,6 +66,7 @@ type EntryCreateProjectInput = Omit<CreateInput, 'metadata'> & {
 };
 
 interface Props {
+  sharedRail?: boolean;
   // Union of functional skills + design templates — used for id-based
   // lookups (DesignsTab project chips, NewProjectPanel skill picker).
   // The Templates gallery itself reads `designTemplates` instead so it
@@ -263,6 +264,7 @@ export function sortConnectorsForSearch(
 }
 
 export function EntryView({
+  sharedRail = false,
   skills,
   designTemplates,
   designSystems,
@@ -394,6 +396,7 @@ export function EntryView({
 
   return (
     <EntryShell
+      sharedRail={sharedRail}
       skills={skills}
       designTemplates={designTemplates}
       designSystems={designSystems}

@@ -67,6 +67,7 @@ import {
 } from '../utils/visibleAgents';
 import { ExportDiagnosticsRow } from './ExportDiagnosticsButton';
 import { Icon } from './Icon';
+import { WorkspaceMark } from './WorkspaceMark';
 import { LabsSection } from './LabsSection';
 import { LABS_EXPERIMENTS } from './labs-experiments';
 import { defaultAgentModelId, effectiveAgentModelChoice } from './agentModelSelection';
@@ -4334,7 +4335,7 @@ export function SettingsDialog({
             <Icon name="close" size={16} strokeWidth={2} />
           </button>
         </div>
-        <header className="modal-head" id="settings-dialog-title">
+        <header className="modal-head" id={personalMode && pageMode ? undefined : 'settings-dialog-title'}>
           {welcome ? (
             <>
               <span className="kicker">{t('settings.welcomeKicker')}</span>
@@ -4392,7 +4393,7 @@ export function SettingsDialog({
               onClick={() => setActiveSection('execution')}
               data-testid="settings-nav-execution"
             >
-              <Icon name="sliders" size={18} />
+              {personalMode ? <WorkspaceMark name="sliders" /> : <Icon name="sliders" size={18} />}
               <span>
                 <strong>{t('settings.envConfigure')}</strong>
                 <small>{`${t('settings.localCli')} / ${t('settings.modeApiMeta')}`}</small>
@@ -4403,7 +4404,7 @@ export function SettingsDialog({
               className={`settings-nav-item${activeSection === 'general' ? ' active' : ''}`}
               onClick={() => setActiveSection('general')}
             >
-              <Icon name="settings" size={18} />
+              {personalMode ? <WorkspaceMark name="settings" /> : <Icon name="settings" size={18} />}
               <span>
                 <strong>{t('settings.general')}</strong>
                 <small>{t('settings.generalHint')}</small>
@@ -4427,7 +4428,7 @@ export function SettingsDialog({
               className={`settings-nav-item${activeSection === 'instructions' ? ' active' : ''}`}
               onClick={() => setActiveSection('instructions')}
             >
-              <Icon name="edit" size={18} />
+              {personalMode ? <WorkspaceMark name="edit" /> : <Icon name="edit" size={18} />}
               <span>
                 <strong>{t('settings.instructionsTitle')}</strong>
                 <small>{t('settings.instructionsNavSub')}</small>
@@ -4438,7 +4439,7 @@ export function SettingsDialog({
               className={`settings-nav-item${activeSection === 'memory' ? ' active' : ''}`}
               onClick={() => setActiveSection('memory')}
             >
-              <Icon name="brain" size={18} />
+              {personalMode ? <WorkspaceMark name="memory" /> : <Icon name="brain" size={18} />}
               <span>
                 <strong>{t('settings.memory')}</strong>
                 <small>{t('settings.memoryHint')}</small>
@@ -4449,7 +4450,7 @@ export function SettingsDialog({
               className={`settings-nav-item${activeSection === 'media' ? ' active' : ''}`}
               onClick={() => setActiveSection('media')}
             >
-              <Icon name="image" size={18} />
+              {personalMode ? <WorkspaceMark name="image" /> : <Icon name="image" size={18} />}
               <span>
                 <strong>{t('settings.mediaProviders')}</strong>
                 <small>Image / video / audio</small>
@@ -4460,7 +4461,7 @@ export function SettingsDialog({
               className={`settings-nav-item${activeSection === 'integrations' ? ' active' : ''}`}
               onClick={() => setActiveSection('integrations')}
             >
-              <Icon name="puzzle" size={18} />
+              {personalMode ? <WorkspaceMark name="puzzle" /> : <Icon name="puzzle" size={18} />}
               <span>
                 <strong>{t('settings.mcpServerTitle')}</strong>
                 <small>{t('settings.mcpServerHint')}</small>
@@ -4471,7 +4472,7 @@ export function SettingsDialog({
               className={`settings-nav-item${activeSection === 'about' ? ' active' : ''}`}
               onClick={() => setActiveSection('about')}
             >
-              <Icon name="settings" size={18} />
+              {personalMode ? <WorkspaceMark name="info" /> : <Icon name="settings" size={18} />}
               <span>
                 <strong>{t('settings.about')}</strong>
                 <small>{t('settings.aboutHint')}</small>
@@ -4479,6 +4480,12 @@ export function SettingsDialog({
             </button>
           </aside>
           <div className="settings-content" ref={settingsContentRef}>
+          {personalMode && pageMode ? (
+            <header className="personal-settings-heading">
+              <h1 id="settings-dialog-title">{activeHeader.title}</h1>
+              {activeHeader.subtitle ? <p>{activeHeader.subtitle}</p> : null}
+            </header>
+          ) : null}
           {activeSection === 'execution' ? (
             <>
               {/* Sticky shell: the 本机 CLI / API 提供商 switch stays pinned
@@ -6304,7 +6311,7 @@ export function SettingsDialog({
 
   if (pageMode) {
     return (
-      <div className="settings-page-shell">
+      <div className={`settings-page-shell${personalMode ? ' settings-page-shell--personal' : ''}`}>
         {surface}
         {dshSetup ? (
           <DeepSeekHarnessSetupDialog

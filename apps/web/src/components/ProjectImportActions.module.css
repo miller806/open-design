@@ -1,2 +1,9 @@
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
-.label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--type-control, 13px);
+  font-weight: var(--type-w-control, 500);
+  line-height: var(--type-lh-control, 1.5);
+}

@@ -464,7 +464,16 @@
 .slash-item-desc { font-size: 12px; color: var(--text-muted); line-height: 1.35; }
 
 /* --- CJK (Chinese / Japanese / Korean) Comfort Pass --- */
-:lang(zh), :lang(zh-CN), :lang(zh-TW), :lang(ja), :lang(ko) {
+/* Chinese resolves Han glyphs through Noto Sans SC first: it is the only face in
+   this stack with a full variable axis, so 500 (medium) and 600 (semibold)
+   render as real weights instead of snapping onto YaHei's 400/700 pair. This
+   rule is the one that actually wins for a zh document — a `:root`-only change
+   in tokens.css never reaches Chinese text. Japanese keeps its own stack below;
+   Korean is left on the system fallback. */
+:lang(zh), :lang(zh-CN), :lang(zh-TW) {
+  --sans: "Albert Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+:lang(ja), :lang(ko) {
   --sans: "Albert Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 

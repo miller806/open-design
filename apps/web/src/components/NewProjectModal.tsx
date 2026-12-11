@@ -14,6 +14,7 @@ import type { ConnectorDetail } from '@open-design/contracts';
 import type { OpenDesignHostProjectImportSuccess } from '@open-design/host';
 import { modalOverlay, modalContent } from '../motion';
 import { useT } from '../i18n';
+import { usePersonalMode } from '../lib/personal-mode';
 import type {
   DesignSystemSummary,
   MediaProviderCredentials,
@@ -93,6 +94,7 @@ function NewProjectModalBody({
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
+  const personalMode = usePersonalMode();
   const t = useT();
   const title = t('newproj.titleOther');
 
@@ -107,8 +109,9 @@ function NewProjectModalBody({
   useEffect(() => lockWebModalScroll(), []);
 
   useEffect(() => {
-    document.querySelector<HTMLInputElement>('[data-testid="new-project-name"]')?.focus();
-  }, []);
+    const target = requireProjectFolder ? 'new-project-choose-folder' : 'new-project-name';
+    document.querySelector<HTMLElement>(`[data-testid="${target}"]`)?.focus();
+  }, [requireProjectFolder]);
 
   async function handleCreate(input: CreateInput & { requestId?: string }) {
     if (creating) return;
@@ -130,7 +133,7 @@ function NewProjectModalBody({
 
   return (
     <motion.div
-      className="new-project-modal-backdrop"
+      className={`new-project-modal-backdrop${personalMode ? ' new-project-modal-backdrop--personal' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -178,6 +181,8 @@ function NewProjectModalBody({
             {...(connectors ? { connectors } : {})}
             {...(typeof connectorsLoading === 'boolean' ? { connectorsLoading } : {})}
             loading={Boolean(loading) || creating}
+            onCancel={personalMode ? onClose : undefined}
+            cancelDisabled={creating}
             onCreate={(input) => {
               void handleCreate(input);
             }}

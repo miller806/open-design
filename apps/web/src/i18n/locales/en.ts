@@ -1215,7 +1215,7 @@ export const en: Dict = {
   'workingDirPicker.defaultLabel': 'Local storage',
   'workingDirPicker.projectFolder': 'Project folder',
   'workingDirPicker.projectFolderHint': 'Pick any folder to use as this project’s root.',
-  "newproj.folderPathPlaceholder": "Paste a full folder path, or choose a folder",
+  "newproj.folderPathPlaceholder": "Enter folder path",
   "newproj.folderRequiredHint": "Choose where this project’s files will be saved before creating it.",
   "newproj.moreSettings": "More settings",
   'workingDirPicker.chooseFolder': 'Choose folder',

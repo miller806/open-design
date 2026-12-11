@@ -206,8 +206,15 @@
   --selected: #353535;
   --selected-soft: color-mix(in srgb, #353535 12%, transparent);
 
-  --serif: "Albert Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --sans: "Albert Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  /* CJK resolution order matters more than the Latin face: Albert Sans carries
+     no Han glyphs, so every Chinese character falls to the next family. Noto
+     Sans SC ships a variable 100–900 axis, which is what lets 500 (medium) and
+     600 (semibold) render as real faces instead of collapsing onto YaHei's
+     400/700 pair — the reason Chinese text used to jump from regular straight
+     to bold with nothing in between. Machines without Noto still land on
+     PingFang (macOS) or YaHei UI (Windows). */
+  --serif: "Albert Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --sans: "Albert Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
   --mono: "JiduMono Pro", ui-monospace, "SFMono-Regular", monospace;
 
   /* Chat prose scale: body 13, headings 14, top-level emphasis 16 — the

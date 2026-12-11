@@ -138,6 +138,7 @@ import {
 import { cachedHomeAmrFundingBlock, checkAmrFundingFeedback, confirmHomeAmrFundingAvailable, invalidateAmrFundingFeedback, noteHomeAmrFundingBlockPresented, readSendTimeAmrFundingEvidence, recentHomeAmrFundingInsufficiency, retireHomeAmrFundingBlock, takeHomeAmrFundingFastBlock } from '../runtime/amr-funding-feedback';
 import { ReferralNotice } from './ReferralNotice';
 import { HomeView, seedHomeComposerPrompt } from './HomeView';
+import { PersonalRecentProjects } from './PersonalRecentProjects';
 import { HomeInviteSurface, HomeInviteTrigger } from './HomeInviteSurface';
 import { entryStrategyRoutingFields } from './entry-strategy-routing';
 import { EntryBlankState } from './EntryBlankState';
@@ -386,6 +387,7 @@ export interface ProjectTitleHint {
 }
 
 interface Props {
+  sharedRail?: boolean;
   skills: SkillSummary[];
   designTemplates: SkillSummary[];
   designSystems: DesignSystemSummary[];
@@ -548,6 +550,7 @@ function inactiveViewProps(active: boolean) {
 }
 
 export function EntryShell({
+  sharedRail = false,
   skills,
   designTemplates,
   designSystems,
@@ -1254,19 +1257,18 @@ export function EntryShell({
   // "什么都不显示,有余额就允许运行" — and the project page has now been pulled
   // level with it, so `handlePluginLoopSubmit` having no low-balance branch is
   // simply the shape of the gate: there is no such result kind to handle.
-  // The entry nav rail is collapsed by default (Manus-style) so the entry
-  // view opens clean and full-width; the panel toggle in the topbar opens it
-  // as an overlay that dismisses on selection / backdrop click / Escape.
-  // Its open/collapsed state is persisted (localStorage) so it survives a
-  // home -> project -> home round trip (EntryShell unmounts on the project
-  // route) and a reload, instead of snapping back to collapsed.
-  const [railOpen, setRailOpen] = useState<boolean>(readStoredRailOpen);
+  // Keep recent projects in view on a fresh desktop personal workspace.
+  const [railOpen, setRailOpen] = useState(() =>
+    readStoredRailOpen(personalMode && typeof window !== 'undefined'
+      && !window.matchMedia('(max-width: 1080px)').matches),
+  );
   const [projectSearchOpen, setProjectSearchOpen] = useState(false);
 
   // ⌘K / Ctrl+K opens the project search palette — same as clicking the rail
   // search box. ⌘B / Ctrl+B toggles the nav rail — same as the pinned Home
   // tab's sidebar toggle.
   useEffect(() => {
+    if (sharedRail) return;
     const onKey = (event: KeyboardEvent) => {
       const target = event.target;
       if (
@@ -1300,23 +1302,25 @@ export function EntryShell({
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, []);
+  }, [sharedRail]);
   useEffect(() => {
+    if (sharedRail) return;
     writeStoredRailOpen(railOpen);
     // Broadcast the state so chrome outside this tree (the pinned Home tab's
     // sidebar toggle) can mirror it via aria-expanded.
     window.dispatchEvent(
       new CustomEvent(ENTRY_RAIL_STATE_EVENT, { detail: { open: railOpen } }),
     );
-  }, [railOpen]);
+  }, [railOpen, sharedRail]);
 
   // The pinned Home tab (WorkspaceTabsBar) carries a sidebar toggle; it lives
   // in a sibling tree, so the request arrives as a window event.
   useEffect(() => {
+    if (sharedRail) return;
     const onToggle = () => setRailOpen((v) => !v);
     window.addEventListener(ENTRY_RAIL_TOGGLE_EVENT, onToggle);
     return () => window.removeEventListener(ENTRY_RAIL_TOGGLE_EVENT, onToggle);
-  }, []);
+  }, [sharedRail]);
   // Same story for the search button, which sits in that chrome row beside the
   // rail toggle (per product: 搜索和收起跟 home icon 一起放在顶部) while the
   // palette it opens is owned here.
@@ -1369,6 +1373,9 @@ export function EntryShell({
     [onAgentChange, onAgentModelChange, onModeChange],
   );
   function changeView(next: EntryViewKind) {
+    if (personalMode && window.matchMedia('(max-width: 1080px)').matches) {
+      setRailOpen(false);
+    }
     const navElement = navElementForView(next);
     if (navElement) {
       trackHomeNavClick(analytics.track, {
@@ -1966,7 +1973,7 @@ export function EntryShell({
   };
 
   return (
-    <div className={`entry-shell entry-shell--no-header${['home', 'all-projects', 'projects', 'drafts'].includes(view) ? ` ${styles.memberFrame}` : ''}`}>
+    <div className={`entry-shell entry-shell--no-header${personalMode ? ' entry-shell--personal' : ''}${!personalMode && ['home', 'all-projects', 'projects', 'drafts'].includes(view) ? ` ${styles.memberFrame}` : ''}`}>
       {homeConcurrencyBlock && homeConcurrencyPresentation && homeConcurrencyBlock.identity === homeFundingIdentity ? (
         <AmrConcurrencyDialog pageName="home" stage="before_run" branch={homeConcurrencyPresentation.branch}
           upgradeAllowed={homeConcurrencyPresentation.upgradeAllowed}
@@ -1976,12 +1983,12 @@ export function EntryShell({
           onClose={() => setHomeConcurrencyBlock(null)} />
       ) : null}
       <div
-        className={`entry${railOpen ? ' entry--rail-open' : ''}`}
+        className={`entry${!sharedRail && railOpen ? ' entry--rail-open' : ''}`}
         // The team/local shell is a labeled Manus-style rail, so widen the rail
         // track (the base 56px icon-rail clips the labels + team affordances).
         style={{ ['--entry-rail-width' as string]: '236px' }}
       >
-        <EntryNavRail
+        {sharedRail ? null : <EntryNavRail
           view={view}
           onViewChange={changeView}
           onNewProject={() => {
@@ -2036,7 +2043,7 @@ export function EntryShell({
           /* Same catalog and same opener the 全部项目 grid uses below, so the
              rail's 最近浏览过 list and that view's 最近浏览过 tab are two views of
              ONE list rather than two sorts of two lists. */
-          recentProjects={projectSearchProjects}
+          recentProjects={personalMode && view === 'home' ? undefined : projectSearchProjects}
           onOpenRecentProject={handleOpenAllProjects}
           /* Same handlers the projects grid drives its own row menu with, so a
              rename or a delete from the rail lands in exactly one place. */
@@ -2055,7 +2062,7 @@ export function EntryShell({
           priorityAnnouncementAmrProfile={amrProfile}
           workspaceQuotaStatus={amrRegistrationStatus}
           priorityAnnouncementMetricsConsent={config.telemetry?.metrics === true}
-        />
+        />}
         {projectSearchOpen ? (
           <ProjectSearchModal
             // Search spans personal drafts plus the shared workspace catalog.
@@ -2094,6 +2101,13 @@ export function EntryShell({
                 promptHandoff={homePromptHandoff}
                 executionSwitcher={view === 'home' ? homeExecutionSwitcher : undefined}
               />
+              {personalMode && !sharedRail ? (
+                <PersonalRecentProjects
+                  projects={projectSearchProjects}
+                  onOpen={handleOpenAllProjects}
+                  onBrowse={() => changeView('drafts')}
+                />
+              ) : null}
             </div>
             <div data-testid="entry-view-projects" data-active={view === 'projects' ? 'true' : 'false'} {...inactiveViewProps(view === 'projects')}>
               {projectsLoading || skillsLoading || designSystemsLoading ? (

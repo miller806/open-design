@@ -912,7 +912,7 @@ export function DesignSystemsTab({
   if (loading) {
     return (
       <>
-      <header className={styles.pageHeader} data-testid="design-systems-page-header">
+      <header className={`${styles.pageHeader} personal-catalog-heading`} data-testid="design-systems-page-header">
         <div className={styles.pageTitleBlock}>
           <h1 className={styles.pageTitle}>{t('entry.navDesignSystems')}</h1>
         </div>
@@ -990,7 +990,7 @@ export function DesignSystemsTab({
       ) : null}
       {/* #5517 page header: title left, create action right — the create
           button leaves the sidebar so the list column starts at the tabs. */}
-      <header className={styles.pageHeader} data-testid="design-systems-page-header">
+      <header className={`${styles.pageHeader} personal-catalog-heading`} data-testid="design-systems-page-header">
         <div className={styles.pageTitleBlock}>
           <h1 className={styles.pageTitle}>{t('entry.navDesignSystems')}</h1>
         </div>

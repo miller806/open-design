@@ -21,16 +21,57 @@
   background: var(--bg-panel);
 }
 
+.dialogActions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 12px 24px;
+  background: var(--bg-panel);
+}
+
+.dialogActions .cancel,
+.dialogActions :global(.newproj-create) {
+  width: auto;
+  min-width: 76px;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: var(--type-control, 13px);
+  font-weight: var(--type-w-control, 500);
+}
+
+.dialogActions .cancel {
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-strong);
+  cursor: pointer;
+}
+
+.dialogActions .cancel:hover:not(:disabled) {
+  background: var(--bg-app);
+}
+
+.dialogActions :global(.newproj-create):disabled {
+  opacity: 1;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
 .advanced {
   min-width: 0;
-  border-top: 1px solid var(--border);
-  padding-top: 16px;
+  padding-top: 2px;
 }
 
 .advanced summary {
   cursor: pointer;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--type-control, 13px);
+  font-weight: var(--type-w-control, 500);
+  line-height: var(--type-lh-control, 1.5);
   padding-block: 4px;
 }
 
@@ -51,41 +92,106 @@
 .folderField {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
-  font-size: 12px;
+  font-size: 14px;
+}
+
+.folderField label {
+  color: var(--text-strong);
+  font-weight: var(--type-w-control, 500);
 }
 
 .folderControls {
+  --folder-fill: color-mix(in srgb, #7787a8 7%, var(--bg-panel));
+  --folder-action: color-mix(in srgb, #7787a8 15%, var(--bg-panel));
   display: flex;
-  gap: 8px;
+  min-width: 0;
+  min-height: 52px;
+  gap: 10px;
   align-items: center;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--folder-fill);
+}
+
+.folderControls:focus-within {
+  border-color: var(--accent);
+}
+
+.folderIcon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 7px;
 }
 
 .folderControls input {
-  flex: 1;
+  flex: 1 1 0;
   min-width: 0;
-  padding: 9px 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--bg-panel);
-  color: var(--text);
+  min-height: 34px;
+  padding: 0 2px;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-strong);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.folderControls input::placeholder {
+  color: var(--text-muted);
+}
+
+.folderControls input:focus {
+  text-overflow: clip;
 }
 
 .folderControls button {
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  min-height: 34px;
+  max-width: 48%;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-panel);
+  color: var(--text-strong);
+  font: inherit;
+  font-weight: var(--type-w-control, 500);
+  line-height: var(--type-lh-control, 1.5);
+  text-align: center;
+  cursor: pointer;
+}
+
+.folderControls button:hover:not(:disabled) {
+  background: var(--folder-action);
+}
+
+.folderControls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.folderControls button:disabled {
+  color: var(--text-muted);
+  cursor: wait;
 }
 
 .folderField p {
   margin: 0;
   color: var(--text-muted);
-  line-height: 1.5;
+  font-size: var(--type-meta, 12px);
+  font-weight: var(--type-w-text, 400);
+  line-height: var(--type-lh-meta, 1.6);
 }
 
-@media (max-width: 480px) {
-  .folderControls { flex-wrap: wrap; }
-  .folderControls input { flex-basis: 100%; }
+.selectedPath {
+  overflow-wrap: anywhere;
+  user-select: text;
 }
