@@ -42,14 +42,18 @@ const RETIRED_SECURE_BYOK_KEYS = [
 // Hatched out of the box, but tucked away — the user has to go through
 // either the entry-view "adopt a pet" callout or Settings → Pets to
 // summon them. Keeps the workspace quiet for first-run users.
-// Completion feedback is useful precisely when a task finishes out of focus,
-// so new installs opt in by default. Explicit saved opt-outs still win through
+// Personal edition defaults to quiet: no OS banner and no sound when a run
+// finishes. The upstream default is the opposite ("opt in, it is useful when the
+// task finishes out of focus"), which for a single-user local tool means the
+// first Send pops a browser notification permission prompt and every background
+// run afterwards interrupts whatever else you are doing. Both switches stay in
+// 设置 → 通用; an explicit saved choice still wins through
 // normalizeNotifications' field merge below.
 export const DEFAULT_NOTIFICATIONS: NotificationsConfig = {
-  soundEnabled: true,
+  soundEnabled: false,
   successSoundId: DEFAULT_SUCCESS_SOUND_ID,
   failureSoundId: DEFAULT_FAILURE_SOUND_ID,
-  desktopEnabled: true,
+  desktopEnabled: false,
 };
 
 export const DEFAULT_PET: PetConfig = {

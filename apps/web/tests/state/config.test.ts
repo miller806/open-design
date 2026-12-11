@@ -974,12 +974,15 @@ afterEach(() => {
 });
 
 describe('loadConfig', () => {
-  it('enables completion sound and desktop notifications for a fresh config', () => {
+  // Personal edition: a fresh install is quiet. Upstream opts in ("useful when
+  // the task finishes out of focus"); a single-user local tool instead popped a
+  // permission prompt on the first send and a banner on every background run.
+  it('leaves completion sound and desktop notifications off for a fresh config', () => {
     expect(loadConfig().notifications).toEqual({
-      soundEnabled: true,
+      soundEnabled: false,
       successSoundId: 'ding',
       failureSoundId: 'buzz',
-      desktopEnabled: true,
+      desktopEnabled: false,
     });
   });
 

@@ -9090,6 +9090,11 @@ function NotificationsSection({
     if (next) playSound(notif.successSoundId);
   };
 
+  // A permission warning is only worth showing when the switch is on, or right
+  // after the user tried to turn it on and the browser refused. Without the
+  // second half the refusal would be silent (the switch just springs back).
+  const [desktopAttemptBlocked, setDesktopAttemptBlocked] = useState(false);
+
   const toggleDesktop = async () => {
     if (notif.desktopEnabled) {
       trackSettingsNotificationsClick(analytics.track, {
@@ -9099,10 +9104,12 @@ function NotificationsSection({
         desktop_notification_status: 'off',
       });
       updateNotif({ desktopEnabled: false });
+      setDesktopAttemptBlocked(false);
       return;
     }
     const result = await requestNotificationPermission();
     setPermission(result);
+    setDesktopAttemptBlocked(result !== 'granted');
     if (result === 'granted') {
       trackSettingsNotificationsClick(analytics.track, {
         page_name: 'settings',
@@ -9248,11 +9255,14 @@ function NotificationsSection({
             </div>
           </div>
         </div>
-        {permission === 'unsupported' ? (
-          <p className="hint">{t('settings.notifyDesktopUnsupported')}</p>
+        {/* A permission warning only means something while the switch is on —
+            or right after the user tried to turn it on and the browser refused,
+            which is the one moment the refusal would otherwise be silent. */}
+        {notif.desktopEnabled || desktopAttemptBlocked ? (
+          permission === 'unsupported' ? <p className="hint">{t('settings.notifyDesktopUnsupported')}</p> : null
         ) : null}
-        {permission === 'denied' ? (
-          <p className="hint">{t('settings.notifyDesktopBlocked')}</p>
+        {notif.desktopEnabled || desktopAttemptBlocked ? (
+          permission === 'denied' ? <p className="hint">{t('settings.notifyDesktopBlocked')}</p> : null
         ) : null}
         {notif.desktopEnabled && permission === 'granted' ? (
           <>

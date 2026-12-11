@@ -5295,17 +5295,24 @@ describe('SettingsDialog notifications interactions', () => {
     cleanup();
   });
 
-  it('renders notifications active by default and keeps the sound choices available', () => {
+  // Personal edition default: both switches start off, so the sound pickers stay
+  // hidden until the switch is turned on — they only describe a sound you have
+  // asked to hear.
+  it('renders notifications inactive by default and reveals the sound choices when enabled', () => {
     renderSettingsDialog(
       { mode: 'daemon', agentId: 'codex' },
       { initialSection: 'notifications' },
     );
 
     expect(screen.getByRole('group', { name: 'Completion sound' })).toBeTruthy();
-    expect(screen.getAllByRole('button', { name: 'active' })[0]?.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getAllByRole('button', { name: 'active' })[1]?.getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getAllByRole('button', { name: 'inactive' })[0]?.getAttribute('aria-pressed')).toBe('false');
-    expect(screen.getAllByRole('button', { name: 'inactive' })[1]?.getAttribute('aria-pressed')).toBe('false');
+    expect(screen.getAllByRole('button', { name: 'active' })[0]?.getAttribute('aria-pressed')).toBe('false');
+    expect(screen.getAllByRole('button', { name: 'active' })[1]?.getAttribute('aria-pressed')).toBe('false');
+    expect(screen.getAllByRole('button', { name: 'inactive' })[0]?.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getAllByRole('button', { name: 'inactive' })[1]?.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.queryByRole('group', { name: 'Success sound' })).toBeNull();
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'active' })[0] as HTMLButtonElement);
+
     expect(screen.getByRole('group', { name: 'Success sound' })).toBeTruthy();
     expect(screen.getByRole('group', { name: 'Failure sound' })).toBeTruthy();
   });
