@@ -12983,11 +12983,27 @@ export async function startServer({
     });
     const currentStableSectionsJson = serializeStableSections(currentStableSections);
     const browserUsePromptGuard = renderBrowserUseUnavailablePrompt(run.browserUse ?? null);
+    /*
+     * Resumed sessions may ask for a title too.
+     *
+     * This used to be gated on `!agentResumeCtx.isResuming`, on the reasoning
+     * that the directive is already in the agent's own history. That is true,
+     * but it also meant a project whose name is still the machine's guess (a
+     * folder import, or a project created before the host asked for titles)
+     * could never be renamed: its first turn was long gone by the time the rule
+     * existed, and every later turn was a resume.
+     *
+     * The caller decides how long to keep asking — the web shell only requests
+     * a title while the project name is still machine-derived, and stops the
+     * moment the agent's title is adopted (`nameSource: 'agent'`). Adoption is
+     * likewise gated on the turn's own request flag, so a marker the CLI
+     * replays out of history cannot rename anything the caller did not ask
+     * about.
+     */
     const titleGenerationRequested =
       titleGeneration &&
       typeof titleGeneration === 'object' &&
-      titleGeneration.enabled === true &&
-      !agentResumeCtx.isResuming;
+      titleGeneration.enabled === true;
     const titleGenerationPrompt = titleGenerationRequested
       ? [
           'Internal title task:',

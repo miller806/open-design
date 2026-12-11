@@ -87,10 +87,18 @@ export function canAutoRenameProjectFromPrompt(
   prompt?: string,
 ): boolean {
   if (project.metadata?.nameSource === 'generated') return true;
-  if (project.metadata?.nameSource !== 'prompt' || !prompt) return false;
+  if (!prompt) return false;
 
-  const promptHead = prompt.trim().split(/\s+/).slice(0, 8).join(' ');
   const summarized = summarizeProjectNameFromPrompt(prompt);
   const currentName = project.name.trim();
-  return Boolean(promptHead) && (currentName === promptHead || currentName === summarized);
+  // A name that is byte-identical to what this summarizer would produce was
+  // written by us, not by the user — whatever the metadata says. Folder-created
+  // projects used to record their auto-filled name as `nameSource: 'user'`, so
+  // metadata alone would keep those projects locked to a truncated prompt
+  // forever.
+  if (summarized && currentName === summarized) return true;
+  if (project.metadata?.nameSource !== 'prompt') return false;
+
+  const promptHead = prompt.trim().split(/\s+/).slice(0, 8).join(' ');
+  return Boolean(promptHead) && currentName === promptHead;
 }

@@ -9804,6 +9804,20 @@ export function ProjectView({
         );
       }
       const isFirstTurn = !retryTarget && historyBase.length === 0;
+      // The agent may name this project for as long as the name is still the
+      // machine's guess — not only on the first turn. A project imported from a
+      // folder, or created before folder names stopped counting as user names,
+      // arrives with history and a prompt-prefix title; gating the title request
+      // on `isFirstTurn` meant those projects could never be renamed. Those
+      // projects carry the FIRST message's summary as their name, so the gate
+      // has to be asked with that message, not with the turn in progress.
+      const firstUserPrompt = historyBase.find(
+        (message) => message.role === 'user' && message.content.trim(),
+      )?.content;
+      const agentMayNameProject = canAutoRenameProjectFromPrompt(
+        project,
+        isFirstTurn ? prompt : firstUserPrompt ?? prompt,
+      );
       const fallbackFirstTurnTitle = isDesignSystemWorkspacePrompt(prompt)
         ? t('designFiles.createDesignSystemFromProject')
         : summarizeProjectNameFromPrompt(prompt) || prompt.slice(0, 60).trim();
@@ -9857,7 +9871,7 @@ export function ProjectView({
         );
       };
       const applyAgentGeneratedTitle = (rawTitle: string) => {
-        if (!isFirstTurn) return;
+        if (!isFirstTurn && !agentMayNameProject) return;
         const agentTitle = rawTitle.trim();
         if (!agentTitle || isDesignSystemWorkspacePrompt(prompt)) return;
         const currentConversationTitle = conversationsRef.current.find(
@@ -11135,7 +11149,7 @@ export function ProjectView({
                 }),
               }
             : {}),
-          titleGeneration: isFirstTurn ? { enabled: true } : undefined,
+          titleGeneration: isFirstTurn || agentMayNameProject ? { enabled: true } : undefined,
           locale,
           ...(meta?.strategyTaskExecutionId
             ? { taskExecutionId: meta.strategyTaskExecutionId }
@@ -11385,7 +11399,7 @@ export function ProjectView({
             videoModelOptions: byokVideoModelOptionsPV,
             speechModelOptions: byokSpeechModelOptionsPV,
           }),
-          titleGeneration: isFirstTurn ? { enabled: true } : undefined,
+          titleGeneration: isFirstTurn || agentMayNameProject ? { enabled: true } : undefined,
           locale,
           ...(meta?.strategyTaskExecutionId
             ? { taskExecutionId: meta.strategyTaskExecutionId }

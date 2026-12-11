@@ -74,4 +74,29 @@ describe('summarizeProjectNameFromPrompt', () => {
     ).toBe(false);
     expect(canAutoRenameProjectFromPrompt({ name: 'Project', metadata: undefined })).toBe(false);
   });
+
+  it('treats a name that is exactly the machine summary as machine-written', () => {
+    // Folder-created projects used to record their auto-filled folder name as
+    // `nameSource: 'user'`, which locked them to a truncated prompt forever.
+    // Matching the summarizer's own output is the honest test: no user types
+    // that exact string.
+    expect(
+      canAutoRenameProjectFromPrompt(
+        {
+          name: '把现有演示文稿打磨成适合董事会汇报的',
+          metadata: { kind: 'deck', nameSource: 'user' },
+        },
+        '把现有演示文稿打磨成适合董事会汇报的，输出 14 页',
+      ),
+    ).toBe(true);
+    expect(
+      canAutoRenameProjectFromPrompt(
+        {
+          name: '董事会汇报材料',
+          metadata: { kind: 'deck', nameSource: 'user' },
+        },
+        '把现有演示文稿打磨成适合董事会汇报的，输出 14 页',
+      ),
+    ).toBe(false);
+  });
 });
