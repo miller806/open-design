@@ -2820,9 +2820,16 @@ function openNativeFolderDialog() {
         },
       );
     } else if (platform === 'win32') {
-      const command = buildWindowsFolderDialogCommand();
+      const command = buildWindowsFolderDialogCommand(true);
       execFile(command.command, command.args, { timeout: 120_000 }, (err, stdout) => {
-        resolve(parseFolderDialogStdout(err, stdout));
+        if (err && !err.killed) {
+          const legacy = buildWindowsFolderDialogCommand();
+          execFile(legacy.command, legacy.args, { timeout: 120_000 }, (fallbackError, fallbackStdout) => {
+            resolve(parseFolderDialogStdout(fallbackError, fallbackStdout));
+          });
+        } else {
+          resolve(parseFolderDialogStdout(err, stdout));
+        }
       });
     } else {
       resolve(null);

@@ -39,6 +39,13 @@ describe('native folder dialog helpers', () => {
     expect(script).toContain('$owner.Dispose();');
   });
 
+  it('uses PowerShell 7 for the modern Windows folder picker', () => {
+    const modern = buildWindowsFolderDialogCommand(true);
+    expect(modern.command).toBe('pwsh.exe');
+    expect(modern.args[3]).toContain('$dialog.AutoUpgradeEnabled = $true;');
+    expect(modern.args[3]).toContain('$dialog.ShowDialog($owner)');
+  });
+
   it('parses a selected folder path from stdout', () => {
     expect(parseFolderDialogStdout(null, 'C:\\Users\\Ada\\Project\r\n')).toBe('C:\\Users\\Ada\\Project');
   });

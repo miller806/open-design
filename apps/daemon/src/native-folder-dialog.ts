@@ -23,6 +23,8 @@ function hardLinuxFolderDialogFailure(error: unknown, stderrText: string): strin
 }
 
 const WINDOWS_FOLDER_DIALOG_SCRIPT = [
+  '$ErrorActionPreference = \'Stop\';',
+  '[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false);',
   'Add-Type -AssemblyName System.Windows.Forms;',
   '$owner = New-Object System.Windows.Forms.Form;',
   "$owner.Text = 'OpenDesign';",
@@ -32,18 +34,25 @@ const WINDOWS_FOLDER_DIALOG_SCRIPT = [
   '$owner.Width = 1;',
   '$owner.Height = 1;',
   '$dialog = New-Object System.Windows.Forms.FolderBrowserDialog;',
-  "$dialog.Description = 'Select a code folder to link';",
+  "$dialog.Description = 'OpenDesign';",
+  'if ($PSVersionTable.PSEdition -eq \'Core\') {',
+  '  $dialog.AutoUpgradeEnabled = $true;',
+  '  $dialog.UseDescriptionForTitle = $true;',
+  '}',
   '$dialog.ShowNewFolderButton = $true;',
   'try {',
   '  if ($dialog.ShowDialog($owner) -eq [System.Windows.Forms.DialogResult]::OK) { $dialog.SelectedPath }',
   '} finally {',
+  '  $dialog.Dispose();',
   '  $owner.Dispose();',
   '}',
-].join(' ');
+].join('\n');
 
-export function buildWindowsFolderDialogCommand(): NativeFolderDialogCommand {
+export function buildWindowsFolderDialogCommand(modern = false): NativeFolderDialogCommand {
+  // Windows PowerShell's .NET Framework picker uses the legacy tree. Use the
+  // Explorer-style WinForms picker when PowerShell 7 is available.
   return {
-    command: 'powershell.exe',
+    command: modern ? 'pwsh.exe' : 'powershell.exe',
     args: ['-NoProfile', '-Sta', '-Command', WINDOWS_FOLDER_DIALOG_SCRIPT],
   };
 }
