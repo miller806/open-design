@@ -71,6 +71,10 @@ Expose the common action on the row or in an adjacent inspector. Start with a fu
 
 For high-impact actions name the target, scope and consequence and check authorization. For bulk work distinguish selected rows from all matches, preview the affected count and report partial failures by item. Never equate a personal follow-up with a change to the underlying business record. On timeout reconcile the actual result before retrying.
 
+### Structure the record detail
+
+Open the record with a status strip rather than a metadata table: state, urgency, owner and any blocking condition as labelled chips directly under the title, so the reader knows the situation before scrolling. Group the body by what the reader decides on — identity, the evidence behind the decision, recent activity — and keep the last group for consequential actions. Put destructive actions in that own group, worded and styled as destructive, separated from the primary action; never place one in the pinned footer beside the primary action. Pin the footer and scroll only the body, keeping the object name and close action reachable throughout.
+
 ## 6. Verify the workflow
 
 Exercise one normal record, no matches, the final actionable record, a blocked action, a stale response and a failed save. Verify keyboard access, focus return, accessible status labels, long identifiers and a narrow viewport. If multiple layouts exist, compare filtered IDs and counts, then process and undo across views. Check that a role change drops inaccessible records and stale selections. For personal settings, test cancel, save, reopen and unavailable storage. Report only checks actually run and distinguish prototype behavior from connected services.

@@ -61,6 +61,8 @@ Use 4px increments. Separate icon and text by 8, cells by 12, panel contents by 
 - Align the first task with the top of the contextual rail.
 - Let the title column absorb extra desktop width.
 - Move secondary detail below the queue before compressing primary text.
+- Compose the page header as one row: title and mode switch on the leading edge, search and global actions on the trailing edge. Keep any global search in the header rather than in the list toolbar.
+- Keep one control row under the header for counted tabs and filters. Do not give the result count or the active conditions a row of their own: they belong in the list footer beside the page range, and the list starts directly under the control row.
 
 Use a 52px header and 208px sidebar collapsing to a 56px labeled-by-tooltip rail. Keep navigation labels aligned to a common icon column. Use a 2px accent marker on the active destination and a quiet background on hover. Put keyboard hints in a small outlined keycap.
 At 1440 use 24px gutters, a fluid queue and 310px activity column with a 16px gap. At 1920 expand the activity column to 336px and reveal additional operational columns. At 1250px and below move activity below the queue. Below 900 collapse navigation, wrap filters and scroll the table locally. Preserve row height at every width.
