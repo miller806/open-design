@@ -4,7 +4,7 @@
 
 *From a failing check to the exact change that needs attention.*
 
-A compact visual system for engineering tools with pine surfaces, tabular data, restrained elevation and clear selection states. The included DevPilot workbench demonstrates these components in context. Follow the active product specification for content and behavior.
+A compact visual system for engineering tools with neutral surfaces, tabular data, restrained elevation and clear selection states. The forest lives in the signal, not the canvas. The included DevPilot workbench demonstrates these components in context. Follow the active product specification for content and behavior.
 
 ## Visual identity
 
@@ -12,15 +12,15 @@ Use a split chevron in the reference mark, a fine forest green selection line an
 
 ## Color palette and interaction
 
-Pair deep pine surfaces with soft leaf-green actions in the dark theme. Use a mist-gray canvas and evergreen actions in daylight. Keep success badges a cooler jade with an explicit state label. Reserve sky blue for running jobs, amber for review and red for blocked work.
+Keep the neutrals neutral and spend the forest only on signal. A tinted canvas is not brand, it is a permanent wash that leaves the accent nothing to stand for, and it turns every status hue into a near miss against the surface. Pair a near-black canvas with leaf-green actions in the dark theme. Use a near-white canvas with evergreen actions in daylight. Keep success badges a cooler jade with an explicit state label. Reserve sky blue for running jobs, amber for review and red for blocked work.
 
 ### Forest
-- **Background** #0E1511 — application canvas
-- **Surface** #161F19 — queue, sidebar and inspector
-- **Raised surface** #202E24 — selected segment and table headings
-- **Border** #334439 — controls and region edges
-- **Text** #EFF5EE — titles and record names
-- **Muted text** #9EAFA1 — identifiers and time
+- **Background** #0B0D0C — application canvas, neutral near-black
+- **Surface** #141715 — queue, sidebar and inspector
+- **Raised surface** #1D211E — selected segment and table headings
+- **Border** #2C312D — controls and region edges
+- **Text** #EDEFED — titles and record names
+- **Muted text** #9AA19B — identifiers and time
 - **Primary accent** #93CB94 — current destination and main action
 - **Success** #5DD5AA — checks passed
 - **Warning** #F2BD64 — awaiting review
@@ -29,9 +29,9 @@ Pair deep pine surfaces with soft leaf-green actions in the dark theme. Use a mi
 - **Neutral** #B1BCB3 — waiting jobs
 
 ### Daylight
-- **Light background** #F3F6F1 — application canvas
+- **Light background** #F7F8F7 — application canvas, neutral near-white
 - **Light surface** #FFFFFF — work regions
-- **Light text** #14251A — primary content
+- **Light text** #151816 — primary content
 - **Light accent** #23633A — action fill and focus
 - **Light success** #006849 — checks passed
 - **Light warning** #895000 — awaiting review
