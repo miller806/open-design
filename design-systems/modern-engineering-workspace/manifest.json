@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "modern-engineering-workspace",
+  "name": "Modern Engineering Workspace",
+  "category": "Developer Tools",
+  "description": "Compact engineering interfaces with forest green actions, aligned data, dual themes and precise component states.",
+  "source": {
+    "type": "bundled",
+    "origin": "Original DevPilot design system"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  },
+  "usage": "USAGE.md",
+  "componentsManifest": "components.manifest.json",
+  "preview": {
+    "dir": "preview",
+    "pages": [
+      {
+        "role": "colors",
+        "path": "preview/colors.html",
+        "title": "Colors"
+      },
+      {
+        "role": "typography",
+        "path": "preview/typography.html",
+        "title": "Typography"
+      },
+      {
+        "role": "spacing",
+        "path": "preview/spacing.html",
+        "title": "Spacing"
+      }
+    ]
+  }
+}

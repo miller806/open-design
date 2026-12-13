@@ -1,0 +1,123 @@
+<!doctype html><html lang="en" data-theme="dark"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DevPilot · Design system</title>
+<style>:root {
+  color-scheme: dark;
+  --bg: #0e1511;
+  --surface: #161f19;
+  --surface-warm: #202e24;
+  --fg: #eff5ee;
+  --fg-2: #c6d4c8;
+  --muted: #9eafa1;
+  --meta: #afbeb1;
+  --border: #334439;
+  --border-soft: #27362c;
+  --accent: #93cb94;
+  --accent-on: #102c19;
+  --accent-hover: #a9dbab;
+  --accent-active: #78b87e;
+  --success: #5dd5aa;
+  --warn: #f2bd64;
+  --danger: #ff858e;
+  --info: #86c6e2;
+  --neutral: #b1bcb3;
+  --font-display: Inter, "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 22px;
+  --text-3xl: 26px;
+  --text-4xl: 30px;
+  --leading-body: 1.5;
+  --leading-tight: 1.25;
+  --tracking-display: -0.02em;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 24px;
+  --section-y-tablet: 20px;
+  --section-y-phone: 16px;
+  --container-max: 1920px;
+  --container-gutter-desktop: 24px;
+  --container-gutter-tablet: 20px;
+  --container-gutter-phone: 16px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 12px 36px rgb(0 0 0 / 24%);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --control: 32px;
+  --row: 40px;
+  --header: 52px;
+  --sidebar: 208px;
+  --rail: 56px;
+  --hover: color-mix(in srgb, var(--fg) 6%, var(--surface));
+  --selected: color-mix(in srgb, var(--accent) 13%, var(--surface));
+  --disabled: var(--muted);
+  --button-primary: var(--accent);
+  --success-soft: color-mix(in srgb, var(--success) 10%, var(--surface));
+  --warn-soft: color-mix(in srgb, var(--warn) 10%, var(--surface));
+  --danger-soft: color-mix(in srgb, var(--danger) 10%, var(--surface));
+  --info-soft: color-mix(in srgb, var(--info) 10%, var(--surface));
+  --neutral-soft: color-mix(in srgb, var(--neutral) 10%, var(--surface));
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f6f1;
+  --surface: #ffffff;
+  --surface-warm: #eaf0e9;
+  --fg: #14251a;
+  --fg-2: #364c3d;
+  --muted: #506455;
+  --meta: #4d6252;
+  --border: #d3dfd4;
+  --border-soft: #e3ebe3;
+  --accent: #23633a;
+  --accent-on: #ffffff;
+  --accent-hover: #194f2e;
+  --accent-active: #113f24;
+  --success: #006849;
+  --warn: #895000;
+  --danger: #be273e;
+  --info: #15617e;
+  --neutral: #526256;
+  --elev-raised: 0 12px 36px rgb(20 49 28 / 14%);
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.55 var(--font-body);font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:24px}
+header,.row{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+header{margin-bottom:24px}
+header button{margin-left:auto}
+b,code,a{color:var(--accent)}
+h1,h2{letter-spacing:-.025em;line-height:1.2;margin:12px 0}
+h1{font-size:28px}h2{font-size:18px}
+p,small{color:var(--muted)}
+button,input,select,.cta{border-radius:6px;border:1px solid var(--border);background:var(--surface);font:inherit;color:var(--fg);padding:6px 12px}
+button,.cta{cursor:pointer}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-on);text-decoration:none;font-weight:600}
+section,form,.tile{display:block;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;margin:12px 0;text-decoration:none}
+.tile:hover{border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px}
+label{display:grid;gap:6px;margin:16px 0}
+i{display:block;background:var(--accent);border-radius:4px}
+strong{font-size:30px;display:block}
+code{font:13px var(--font-mono)}
+aside{border-left:3px solid var(--warn);background:var(--warn-soft);padding:16px;margin:20px 0}
+:focus-visible{box-shadow:var(--focus-ring);outline:none}</style>
+<main><header><b>❯❯ &nbsp; DevPilot</b> / Design system<button onclick="let r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'">Switch theme</button></header>
+<h1>Modern Engineering Workspace</h1><p>DevPilot · Engineering operations and product communication</p><div class="grid"><a class="tile" href="kit.dark.html"><small>01 / DevPilot</small><h2>Forest workspace ↗</h2></a><a class="tile" href="kit.html"><small>02 / DevPilot</small><h2>Daylight workspace ↗</h2></a><a class="tile" href="artifacts/landing.html"><small>03 / DevPilot</small><h2>Product overview ↗</h2></a><a class="tile" href="artifacts/deck.html"><small>04 / DevPilot</small><h2>Release review ↗</h2></a><a class="tile" href="artifacts/poster.html"><small>05 / DevPilot</small><h2>Engineering event ↗</h2></a><a class="tile" href="artifacts/email.html"><small>06 / DevPilot</small><h2>Approval request ↗</h2></a><a class="tile" href="artifacts/newsletter.html"><small>07 / DevPilot</small><h2>Engineering digest ↗</h2></a><a class="tile" href="artifacts/form.html"><small>08 / DevPilot</small><h2>Environment settings ↗</h2></a></div></main></html>

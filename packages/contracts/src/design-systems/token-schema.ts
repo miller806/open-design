@@ -209,6 +209,11 @@ export const TOKEN_SCHEMA: readonly TokenSpec[] = [
  * TOKEN_SCHEMA (typically as a B-slot or A2) and remove it here.
  */
 export const BRAND_EXTENSIONS: Readonly<Record<string, readonly string[]>> = {
+  "modern-engineering-workspace": [
+    "--info", "--neutral", "--control", "--row", "--header", "--sidebar", "--rail",
+    "--hover", "--selected", "--disabled", "--button-primary",
+    "--success-soft", "--warn-soft", "--danger-soft", "--info-soft", "--neutral-soft",
+  ],
   default: [
     "--space-20", // 80px — used as section-y-desktop's twin; only default needs it
   ],

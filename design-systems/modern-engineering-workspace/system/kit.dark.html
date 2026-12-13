@@ -1,0 +1,1274 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevPilot · Modern Engineering Workspace</title>
+<style>:root {
+  color-scheme: dark;
+  --bg: #0e1511;
+  --surface: #161f19;
+  --surface-warm: #202e24;
+  --fg: #eff5ee;
+  --fg-2: #c6d4c8;
+  --muted: #9eafa1;
+  --meta: #afbeb1;
+  --border: #334439;
+  --border-soft: #27362c;
+  --accent: #93cb94;
+  --accent-on: #102c19;
+  --accent-hover: #a9dbab;
+  --accent-active: #78b87e;
+  --success: #5dd5aa;
+  --warn: #f2bd64;
+  --danger: #ff858e;
+  --info: #86c6e2;
+  --neutral: #b1bcb3;
+  --font-display: Inter, "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 22px;
+  --text-3xl: 26px;
+  --text-4xl: 30px;
+  --leading-body: 1.5;
+  --leading-tight: 1.25;
+  --tracking-display: -0.02em;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 24px;
+  --section-y-tablet: 20px;
+  --section-y-phone: 16px;
+  --container-max: 1920px;
+  --container-gutter-desktop: 24px;
+  --container-gutter-tablet: 20px;
+  --container-gutter-phone: 16px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 12px 36px rgb(0 0 0 / 24%);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --control: 32px;
+  --row: 40px;
+  --header: 52px;
+  --sidebar: 208px;
+  --rail: 56px;
+  --hover: color-mix(in srgb, var(--fg) 6%, var(--surface));
+  --selected: color-mix(in srgb, var(--accent) 13%, var(--surface));
+  --disabled: var(--muted);
+  --button-primary: var(--accent);
+  --success-soft: color-mix(in srgb, var(--success) 10%, var(--surface));
+  --warn-soft: color-mix(in srgb, var(--warn) 10%, var(--surface));
+  --danger-soft: color-mix(in srgb, var(--danger) 10%, var(--surface));
+  --info-soft: color-mix(in srgb, var(--info) 10%, var(--surface));
+  --neutral-soft: color-mix(in srgb, var(--neutral) 10%, var(--surface));
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f6f1;
+  --surface: #ffffff;
+  --surface-warm: #eaf0e9;
+  --fg: #14251a;
+  --fg-2: #364c3d;
+  --muted: #506455;
+  --meta: #4d6252;
+  --border: #d3dfd4;
+  --border-soft: #e3ebe3;
+  --accent: #23633a;
+  --accent-on: #ffffff;
+  --accent-hover: #194f2e;
+  --accent-active: #113f24;
+  --success: #006849;
+  --warn: #895000;
+  --danger: #be273e;
+  --info: #15617e;
+  --neutral: #526256;
+  --elev-raised: 0 12px 36px rgb(20 49 28 / 14%);
+}
+</style>
+<style>*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--text-sm)/1.5 var(--font-body);font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);height:var(--control);padding:0 12px}
+button,select{cursor:pointer}
+button:hover{background:var(--hover)}
+button:active,button[aria-pressed=true]{background:var(--selected);color:var(--accent)}
+button:disabled{color:var(--disabled);cursor:default;opacity:.6}
+:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.primary{background:var(--button-primary);color:var(--accent-on);font-weight:600;border:0}
+.primary:hover{background:var(--accent-hover)}
+.primary:active{background:var(--accent-active)}
+.ghost,nav button{background:transparent;border:0}
+.danger{color:var(--danger);background:var(--danger-soft)}
+header,.line,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{min-height:var(--header);padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+strong{font-size:16px;letter-spacing:var(--tracking-display)}
+em{color:var(--accent);font: bold 20px var(--font-mono)}
+small,code,th{color:var(--muted);font-size:12px}
+code{font-family:var(--font-mono)}
+.push{margin-left:auto}
+.shell{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:calc(100vh - var(--header))}
+nav{padding:16px 8px;border-right:1px solid var(--border);background:var(--surface)}
+nav button{width:100%;text-align:left;margin-bottom:4px;color:var(--fg-2)}
+nav button[aria-pressed=true]{box-shadow:inset 2px 0 var(--accent)}
+nav span{margin-left:10px}
+main{padding:var(--space-6);min-width:0}
+h1{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:600}
+h2{font-size:16px;margin:0}
+.panel,dialog{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);color:inherit}
+.panel{padding:16px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:16px;align-items:start}
+.scroll{overflow:auto;margin:12px -16px}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}
+th,td{padding:0 12px;border-bottom:1px solid var(--border-soft);height:var(--row)}
+th{height:32px;background:var(--surface-warm);font-weight:500}
+td:last-child,th:last-child{text-align:right}
+tbody tr:hover{background:var(--hover)}
+td button{padding:0}
+.badge{padding:3px 7px;border-radius:var(--radius-sm);font-size:12px}
+article{padding:14px 0;border-bottom:1px solid var(--border-soft)}
+article small{display:block;margin-top:4px}
+dialog{width:440px;padding:24px;box-shadow:var(--elev-raised)}
+dialog::backdrop{background:rgb(0 0 0 / 48%)}
+#detail{margin:0 0 0 auto;width:400px;height:100%;max-height:100%;border-radius:0}
+.tabs{margin:16px 0;border-bottom:1px solid var(--border)}
+.tabs button{border:0;border-radius:0;background:transparent}
+.tabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--accent)}
+.compact .shell{grid-template-columns:56px minmax(0,1fr)}
+.compact nav span{display:none}
+@media(min-width:1700px){.grid{grid-template-columns:minmax(0,1fr) 336px}}
+@media(max-width:1199px){.grid{grid-template-columns:1fr}}
+@media(max-width:899px){.shell{grid-template-columns:56px minmax(0,1fr)}nav span{display:none}main{padding:12px}input{max-width:160px}}body{font-family:var(--font-body)}
+:root[data-theme="light"] nav button[aria-pressed=true]{background:var(--selected)}
+#rows td:nth-child(4){white-space:nowrap}
+#rows td:nth-child(3){min-width:114px}
+#rows td:last-child{color:var(--muted)}
+#detail p{overflow-wrap:anywhere}
+#sort{padding:0;height:26px;font-size:12px}
+#rows .ghost:hover{color:var(--accent)}
+#query::placeholder{color:var(--muted)}
+button,select,input{transition:background var(--motion-fast);font-size:13px}
+button{font-weight:500}
+svg{vertical-align:middle;flex:none}
+header{gap:16px;padding:0 22px}
+.brand{width:170px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:650}
+.brand svg{color:var(--accent)}
+.search{display:flex;align-items:center;gap:6px;padding:0 8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--muted)}
+.search input{border:0;background:transparent;padding:0;width:210px}
+kbd{font:11px var(--font-body);border:1px solid var(--border);border-radius:4px;padding:1px 5px;color:var(--muted)}
+.avatar{display:inline-grid;place-items:center;border-radius:50%;width:24px;height:24px;background:var(--selected);font-size:10px;font-weight:600;color:var(--accent);margin-right:6px}
+nav{padding:18px 12px;display:flex;flex-direction:column;gap:3px}
+nav button{display:flex;align-items:center;height:36px;padding:0 9px;margin:0}
+nav small,.label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+nav small{margin:24px 10px 6px}
+nav .bottom{margin-top:auto;padding-top:36px}
+nav .count{margin-left:auto;font:12px var(--font-mono)}
+nav button[aria-pressed=true]{background:var(--selected);color:var(--accent)}
+.compact nav small,.compact nav .count{display:none}
+.compact nav{padding:16px 10px}
+h1{font-size:24px}
+h1+p{margin:3px 0 0;color:var(--muted)}
+.grid{grid-template-columns:minmax(0,1fr) 310px}
+.panel{overflow:hidden}
+#rows td{height:46px}
+#rows button{font-weight:500}
+#rows button svg{margin-right:9px;color:var(--muted)}
+th{height:34px}
+td:first-child,th:first-child{padding-left:16px}
+td:last-child,th:last-child{padding-right:16px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap}
+.badge:before,.dot{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.segment{display:flex;background:var(--bg);border:1px solid var(--border-soft);border-radius:7px;padding:3px}
+.segment button{height:26px;border:0;background:transparent;color:var(--muted)}
+.segment button[aria-pressed=true]{background:var(--surface-warm);color:var(--fg);box-shadow:var(--elev-ring)}
+aside{display:grid;gap:16px}
+.track{display:flex;height:7px;gap:3px;margin:15px 0 12px}
+.track i{border-radius:2px;background:var(--border);flex:1}
+.track i.done{background:var(--accent)}
+#feed article{position:relative;border:0;padding:0 0 20px 36px}
+#feed article:last-child{padding-bottom:0}
+#feed article:not(:last-child):before{content:"";position:absolute;left:12px;height:100%;border-left:1px solid var(--border)}
+#feed article svg{position:absolute;left:0;top:0;background:var(--surface-warm);padding:5px;border-radius:50%;width:25px;height:25px}
+#feed,#record{margin-top:18px}
+#record p{padding:14px 0;border-bottom:1px solid var(--border)}
+#record b{float:right}
+#kit .examples,.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.examples article{border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:20px}
+.examples p{margin:14px 0 0}
+.examples label{display:grid;gap:6px;color:var(--fg-2)}
+.swatch{flex:1;min-width:85px}
+.swatch i{display:block;height:62px;border-radius:6px;box-shadow:var(--elev-ring);margin-bottom:6px}
+.chart{width:100%;height:110px;display:flex;gap:5px;align-items:end;margin:24px 0 12px;border-bottom:1px solid var(--border)}
+.chart i{flex:1;border-radius:3px 3px 0 0}
+@media(min-width:1700px){.grid{grid-template-columns:minmax(0,1fr) 336px}main{padding:28px 36px}}
+@media(max-width:1250px){.grid{grid-template-columns:1fr}aside{grid-template-columns:1fr 2fr}}
+@media(max-width:899px){nav small,nav .count,.crumb,kbd{display:none}nav{padding:16px 10px}aside,.examples,#kit .examples{grid-template-columns:1fr}header{padding:8px;gap:6px}.brand{width:auto}.search{order:5;width:100%}.search input{width:100%;max-width:none}}
+.examples label.preference{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.preference input{appearance:none;cursor:pointer;width:32px;height:18px;background:var(--border);border:0;border-radius:18px;padding:3px}
+.preference input:checked{background:var(--accent)}
+.preference input:before{display:block;content:"";width:12px;height:12px;background:var(--fg);border-radius:50%}
+.preference input:checked:before{background:var(--accent-on);transform:translateX(14px)}
+#componentTabs button[aria-pressed=true]{color:var(--accent)}
+#kit article h2{display:flex;align-items:center;gap:8px}
+#kit article h2 svg{color:var(--accent)}
+#record{margin-top:24px}
+#record p{display:flex;gap:12px;justify-content:space-between;color:var(--muted)}
+#record b{color:var(--fg);text-align:right}
+#summary{color:var(--muted);margin:6px 0 20px}
+#summary b{color:var(--warn)}
+#workTabs button{height:40px;font-size:14px}
+#workTabs button[aria-pressed=true]{color:var(--accent);background:transparent}
+#workTabs small{margin-left:6px}
+.workGrid{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+
+#queue .scroll:has(#workRows){overflow-anchor:none}
+#workRows tr{cursor:pointer}
+#workRows tr[aria-selected=true]{background:var(--selected);box-shadow:inset 3px 0 var(--accent)}
+#workRows td{height:66px}
+#workRows td:first-child{white-space:normal;min-width:190px}
+#workRows td:first-child button{font-weight:600;height:auto;text-align:left}
+#workRows small{display:block;margin-top:3px}
+#workRows td:last-child button{padding:0 12px}
+#workRows button:hover{color:var(--accent)}
+
+#feedback{white-space:normal}
+
+#workBoard:not([hidden]){display:grid;gap:10px;margin:16px 0;grid-template-columns:repeat(3,minmax(0,1fr));overflow:auto;padding:4px}
+#workBoard[data-columns="1"]:not([hidden]){grid-template-columns:1fr}
+#workBoard[data-columns="2"]:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+.lane{background:var(--bg);padding:10px;border-radius:var(--radius-lg)}
+.lane h3{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 2px 14px}
+.lane h3 small{margin-left:auto;font-weight:500}
+.cards{display:grid;gap:10px}
+.lane:only-child .cards{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.workCard{height:auto;text-align:left;padding:12px;display:grid;gap:10px;width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.workCard[aria-pressed=true]{border-color:var(--accent);color:var(--fg);background:var(--selected)}
+.workCard b{font-size:14px;font-weight:600;line-height:1.45}
+.workCard .line{gap:4px}
+.workCard .avatar{width:20px;height:20px;margin:0}
+.workCard .badge{padding:2px 5px}
+.workCard:focus-visible{outline:2px solid var(--accent);outline-offset:1px;box-shadow:none}
+#queue.boardMode footer{margin-top:12px}
+#queue.boardMode .workGrid>.panel:first-child{padding:14px}
+@media(max-width:960px){#workBoard[data-columns]:not([hidden]){grid-template-columns:1fr}}
+
+#personal{padding:0;width:30px;height:30px;border:1px solid var(--accent)}
+#preferences{width:min(840px,95vw);padding:0;max-height:94vh}
+#layoutForm{height:min(590px,90vh);display:grid;grid-template-columns:194px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.prefRail{padding:24px 12px;background:var(--bg);border-right:1px solid var(--border);overflow:auto;grid-row:1/3}
+.prefRail h2{padding:0 12px;margin-bottom:22px}
+.prefRail button{display:flex;align-items:center;gap:12px;width:100%;height:38px;border:0;background:transparent;margin:3px 0;color:var(--fg-2)}
+.prefRail button:hover{background:var(--hover)}
+.prefRail button[aria-pressed=true]{background:var(--selected);color:var(--accent);font-weight:600}
+.prefBody{overflow:auto;padding:24px 28px}
+.prefBody h2{font-size:18px;margin-bottom:20px}
+.prefBody small{display:block;margin-top:5px;font-weight:400}
+.prefRow,.identity{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:14px 0;border-bottom:1px solid var(--border-soft)}
+.identity{justify-content:flex-start;margin-bottom:8px;padding:16px;background:var(--bg);border-radius:10px}
+#sampleAvatar{background:var(--selected);color:var(--accent);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;font-size:18px;font-weight:600}
+.prefRow select,.prefRow input:not([type=checkbox]){width:44%;background:var(--bg)}
+#preferences footer{border-top:1px solid var(--border);padding:16px 26px}
+#preferences fieldset{padding:0;border:0;margin:20px 0}
+#preferences legend{margin-bottom:10px}
+#preferences input[type=radio]{height:15px;width:15px;vertical-align:middle;accent-color:var(--accent);margin:0 5px 0 0}
+#preferences input[type=checkbox]{appearance:none;width:34px;height:20px;border-radius:20px;background:var(--border);padding:3px;cursor:pointer;border:0}
+#preferences input[type=checkbox]:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--fg)}
+#preferences input:checked[type=checkbox]{background:var(--accent)}
+#preferences input:checked[type=checkbox]:before{transform:translateX(14px);background:var(--accent-on)}
+.layoutChoices,.themes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.themes{grid-template-columns:repeat(3,1fr);margin-bottom:10px}
+.layoutChoices label,.themes label{padding:14px;border:1px solid var(--border);border-radius:8px;cursor:pointer}
+#preferences label:has(input[type=radio]:checked){border-color:var(--accent);background:var(--selected)}
+.themeTile{display:grid;grid-template-columns:24% 1fr;gap:6px;padding:8px;height:76px;border-radius:5px;margin-bottom:12px;background:#0e1511;border:1px solid var(--border)}
+.themeTile i{background:#334439;border-radius:3px}
+.themeTile i:first-child{grid-row:span 2;background:#93cb94}
+.themeTile.t1{background:#f3f6f1}
+.t1 i{background:#d3dfd4}
+.themeTile.t1 i:first-child{background:#23633a}
+.t2{background:linear-gradient(110deg,#0e1511 50%,#f3f6f1 50%)}
+#quietRange[hidden]{display:none}
+#quietRange{margin-top:12px}
+.prefNote{color:var(--fg-2);background:var(--bg);border-radius:6px;padding:12px}
+#prefError{color:var(--danger)}
+#prefToast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--surface-warm);padding:12px 20px;border-radius:8px;box-shadow:var(--elev-raised);z-index:4}
+#workDrawer{margin:0 0 0 auto;height:100%;max-height:100%;border-radius:0;width:min(420px,96vw)}
+#workRows td:first-child button,#inspector h2{overflow-wrap:anywhere}
+body[data-density=compact] #workRows td{height:52px}
+body[data-density=compact] #rows td{height:36px}
+body[data-density=compact] .workCard{padding:8px;gap:5px}
+body[data-density=relaxed] #workRows td{height:82px}
+body[data-density=relaxed] #rows td{height:56px}
+body[data-density=relaxed] .workCard{padding:16px;gap:14px}
+body[data-font] :is(button,input,select,td,.workCard b){font-size:var(--text-sm)}
+body[data-font] small{font-size:var(--text-xs)}
+@media(max-width:680px){
+#layoutForm{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto}
+.prefRail{display:flex;grid-row:auto;padding:8px;gap:4px}
+.prefRail h2{display:none}
+.prefRail button{width:auto;white-space:nowrap}
+.prefBody,#preferences footer{padding:14px}
+.themes{gap:5px}
+.themes label{padding:6px}
+#preferences footer small{width:100%}
+}
+#storageWarning{color:var(--warn)}
+body.projectPage header .search{display:none}
+body.projectPage #role{margin-left:auto}
+#layout{margin-top:18px}
+.projectList{padding:0}
+#metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--border)}
+#metrics button{height:auto;text-align:left;border:none;border-radius:0;border-right:1px solid var(--border-soft);padding:14px 18px;line-height:1.25}
+#metrics button:last-child{border-right:none}
+#metrics button[aria-pressed=true]{box-shadow:inset 0 -2px var(--accent)}
+#metrics b{display:block;font-size:26px;font-weight:600;margin-bottom:3px}
+#metrics button[aria-pressed=true] small{color:inherit}
+#metrics button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#metrics button[data-state="2"] b,.priorityHigh{color:var(--danger)}
+.projectTools,.resultLine,.projectList footer{padding:12px 16px;gap:10px}
+.projectTools{border-bottom:1px solid var(--border-soft)}
+.projectTools input{width:184px}
+.projectTools input::placeholder{color:var(--muted)}
+.projectTools label:focus-within{box-shadow:var(--focus-ring)}
+.projectTools input:focus-visible{box-shadow:none}
+#priorities{gap:5px}
+#priorities button{padding:0 11px;height:30px}
+#priorities button[aria-pressed=true]{border-color:var(--accent)}
+#resetFilters{color:var(--accent);padding:0}
+.resultLine{padding-block:10px}
+.resultLine h2{font-size:14px}
+.projectList .scroll{margin:0}
+.projectList th,.projectList td{padding-inline:10px}
+.projectList th:first-child,.projectList td:first-child{padding-left:16px}
+#rows td:nth-child(2){white-space:normal;min-width:140px}
+#rows td:nth-child(3){min-width:0}
+#rows td:nth-child(2) button{text-align:left;height:auto;line-height:1.5;padding:6px 0}
+#rows td:nth-child(5){white-space:nowrap}
+#rows .emptyResult{text-align:center;padding:24px}
+#rows .emptyResult button{color:var(--accent);margin-left:8px}
+@media(max-width:680px){#metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.projectTools label.search{order:0}.projectTools input{max-width:none;width:100%}}
+.shell.docked{grid-template-columns:var(--sidebar) minmax(0,1fr) clamp(360px,26vw,440px)}
+.compact .shell.docked{grid-template-columns:56px minmax(0,1fr) clamp(360px,26vw,440px)}
+.docked #layout{grid-template-columns:1fr}
+.docked #layout aside{display:none}
+#rows tr[data-project]{cursor:pointer}
+#rows tr[aria-selected=true]{background:var(--selected);box-shadow:inset 3px 0 var(--accent)}
+#workDrawer{padding:0}
+#inspector:not([hidden]){display:flex;flex-direction:column;min-width:0;height:100%;background:var(--surface);overflow:hidden}
+.shell>#inspector:not([hidden]){position:sticky;top:0;align-self:start;height:calc(100dvh - var(--header));border-left:1px solid var(--border)}
+#inspector .recordHeading{padding:16px 20px;border-bottom:1px solid var(--border)}
+#inspector .recordHeading .line{color:var(--muted);font-size:var(--text-xs)}
+#inspector h2{font-size:17px;line-height:1.4;margin:6px 0 10px}
+#workContent{overflow:auto;overscroll-behavior:contain;flex:1;padding:0 20px}
+#workContent section{padding:16px 0;border-bottom:1px solid var(--border-soft)}
+#workContent section:last-child{border:0}
+#workContent h3{font-size:var(--text-sm);margin:0 0 12px}
+#workContent dl{display:grid;grid-template-columns:30% minmax(0,1fr);gap:10px 8px;margin:0}
+#workContent dt{color:var(--muted)}
+#workContent dd{margin:0;overflow-wrap:anywhere}
+#workContent p{line-height:1.65;color:var(--fg-2);margin:10px 0 0}
+#workContent .events{display:grid;gap:12px;grid-template-columns:auto 1fr;align-items:baseline}
+#workContent .events small{white-space:nowrap}
+#detailActions{border-top:1px solid var(--border);padding:14px 20px 18px}
+#detailActions small{display:block;margin-bottom:10px}
+#detailActions .primary{flex:1;height:36px}
+#detailActions button{height:36px}
+#closeInspector{font-size:22px;padding:0;width:32px;color:var(--fg-2)}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+#workKinds>div{display:flex;border:1px solid var(--border);padding:2px;background:var(--surface);border-radius:var(--radius-md);margin-left:10px}
+#workKinds button{height:28px;border:0}
+#riskTabs button{height:38px}
+#riskTabs small{margin-left:8px}
+#riskPanel{padding:0;container-type:inline-size}
+.riskFilters,#riskPanel footer{padding:12px 16px;margin:0}
+.riskFilters{border-bottom:1px solid var(--border)}
+#riskPanel footer{border-top:1px solid var(--border)}
+#riskScroll{max-height:max(260px,calc(100dvh - 350px));overflow:auto;scroll-padding-top:40px}
+#riskTable thead{position:sticky;top:0;z-index:1}
+#riskTable td{height:58px}
+[data-density=compact] #riskTable td{height:48px}
+[data-density=relaxed] #riskTable td{height:68px}
+#riskTable tr[data-risk]{cursor:pointer}
+#riskTable tr[aria-selected=true]{box-shadow:inset 3px 0 var(--accent);background:var(--selected)}
+#riskTable td:nth-child(2){white-space:normal;width:46%;min-width:220px}
+#riskTable button{height:auto;text-align:left;font-weight:600}
+#riskTable small{display:block;margin-top:3px;overflow-wrap:anywhere}
+#riskBoard:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));align-items:start;gap:12px;padding:12px}
+#riskBoard h3{margin:0}
+#riskBoard .workCard{margin-top:8px}
+#noRisk{padding:40px;text-align:center}
+#riskNotice{color:var(--accent);margin:8px 0}
+@container(max-width:930px){.extraRisk{display:none}#riskTable :is(td,th){padding-inline:8px}}
+.sourceSample{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px 0;overflow:auto;font:13px/1.85 var(--font-mono);tab-size:2}
+.sourceSample span{display:block;min-width:max-content;white-space:pre;padding-right:16px}
+.sourceSample i{display:inline-block;font-style:normal;text-align:right;color:var(--muted);width:46px;padding-right:12px;user-select:none}
+.sourceSample .marked{background:var(--warn-soft);box-shadow:inset 3px 0 var(--warn)}
+#readEvidence{color:var(--accent);padding:0}
+#evidence{padding:0;width:min(1120px,96vw);max-height:92dvh}
+#evidence[open]{display:flex;flex-direction:column}
+#evidenceTop{padding:16px 24px;border-bottom:1px solid var(--border)}
+#evidenceBody{overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:24px;padding:0 24px 24px;overflow-wrap:anywhere}
+#evidenceBody section{min-width:0}
+#evidenceBody h3{font-size:14px;margin:22px 0 10px}
+#evidenceBody p{line-height:1.7;margin:6px 0}
+#evidenceBody dl{display:grid;grid-template-columns:78px 1fr;gap:12px 6px}
+#evidenceBody dt{color:var(--muted)}
+#evidenceBody dd{margin:0}
+#workContent .sourceSample span{white-space:pre-wrap;min-width:0;overflow-wrap:anywhere}
+#riskOwner{flex:1;min-width:0}
+#riskAdvance{margin-top:10px;width:100%}
+@media(max-width:820px){#evidenceBody{display:block}}
+</style></head><body data-density="normal" data-font="normal" style="--text-sm: 13px; --text-xs: 12px;">
+
+
+
+<header><strong class="brand"><svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor"><path d="M1 5h11l8 9-8 9H1l8-9zM16 5h5l7 9-7 9h-5l8-9z"></path></svg>DevPilot</strong>
+<span class="crumb">Atlas &nbsp; <small>/</small> &nbsp; <span id="crumb">我的工作</span></span>
+<label class="push search"><i data-icon="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"></path></svg></i><input type="search" id="query" autocomplete="off" aria-label="Search work" placeholder="搜索发现、编号、仓库或文件" style=""><kbd>Ctrl K</kbd></label>
+<select id="role" aria-label="Preview role"><option>开发人员</option><option>项目经理</option><option>测试工程师</option><option>运维工程师</option><option>管理员</option></select>
+<button id="theme" class="ghost" title="切换浅色" aria-label="Switch theme"><i data-icon="sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"></path></svg></i></button><button id="personal" class="avatar" aria-label="个人设置" title="Alex Chen · 个人设置" aria-haspopup="dialog">AC</button></header>
+<div class="shell"><nav aria-label="Workspace">
+<button id="collapse" title="Toggle sidebar"><i data-icon="panel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM9 4v16"></path></svg></i><span>工作区</span></button>
+<button data-view="queue" aria-pressed="true" title="我的工作"><i data-icon="inbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14l4-10h12l4 10v6H2zM2 14h6l2 3h4l2-3h6"></path></svg></i><span>我的工作</span><span class="count" id="pendingCount">453</span></button>
+<button data-view="overview" aria-pressed="false" title="项目概览"><i data-icon="grid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg></i><span>项目概览</span></button>
+<button data-view="delivery" aria-pressed="false" title="交付"><i data-icon="branch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m0 0a3 3 0 1 0 .1 0M18 9a3 3 0 1 0-.1 0M18 9q0 8-9 9"></path></svg></i><span>交付</span></button>
+<div class="bottom">
+<button id="keys" title="快捷操作"><i data-icon="command"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V9"></path></svg></i><span>快捷操作</span></button>
+<button data-view="kit" aria-pressed="false" title="组件示例"><i data-icon="layers"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg></i><span>组件示例</span></button>
+<button data-view="foundation" aria-pressed="false" title="样式规范"><i data-icon="palette"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h6v15a3 3 0 0 1-6 0zM10 10l6-6 4 4-11 12M14 15h7v6H7"></path></svg></i><span>样式规范</span></button></div>
+</nav>
+<main>
+<section id="queue" lang="zh-CN">
+<div class="line" id="workKinds"><h1>我的工作</h1><div><button id="riskMode" aria-pressed="true">安全发现</button><button id="dailyMode" aria-pressed="false">日常待办</button></div><small class="push">Atlas · 模拟数据</small></div>
+<section id="findings">
+<div id="riskTabs" class="line tabs" aria-label="发现范围"><button aria-pressed="true">待我处理<small>453</small></button><button aria-pressed="false">待分派<small>227</small></button><button aria-pressed="false">待复核<small>227</small></button><button aria-pressed="false">全部发现<small>1248</small></button></div>
+<div class="panel" id="riskPanel">
+<div class="line riskFilters">
+<select id="severity" aria-label="风险等级"><option value="">全部风险</option><option>严重</option><option>高危</option><option>中危</option><option>低危</option></select>
+<select id="repository" aria-label="代码仓库"><option value="">全部仓库</option><option value="atlas-api">atlas-api</option><option value="accounts">accounts</option><option value="workspace">workspace</option><option value="reports">reports</option><option value="billing">billing</option><option value="gateway">gateway</option><option value="notifications">notifications</option></select>
+<select id="phase" aria-label="处理状态"><option value="">全部状态</option><option value="待分派">待分派</option><option value="待核实">待核实</option><option value="处理中">处理中</option><option value="待复核">待复核</option><option value="已关闭">已关闭</option></select>
+<button class="ghost" id="riskReset" hidden="">清除筛选</button>
+<select class="push" id="riskOrder" aria-label="发现排序"><option>风险优先</option><option>时限优先</option><option>最近扫描</option></select>
+</div>
+<div id="riskScroll" tabindex="0"><table aria-label="安全发现列表" id="riskTable"><thead><tr><th>风险</th><th>发现 / 代码位置</th><th class="extraRisk">来源</th><th>状态</th><th>处理人</th><th>处理时限</th></tr></thead><tbody id="riskRows"><tr data-risk="SEC-7213" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">附件下载的权限校验待确认</button><small>SEC-7213 · gateway / Attachment.java:169</small></td><td class="extraRisk">Review Agent<small style="display:block">79 分钟前</small></td><td>处理中</td><td>我</td><td><span style="color:var(--danger)">逾期 11 小时</span></td></tr><tr data-risk="SEC-7642" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">临时文件保留时间待确认</button><small>SEC-7642 · reports / ArchiveJob.java:240</small></td><td class="extraRisk">Atlas Scan<small style="display:block">10 分钟前</small></td><td>处理中</td><td>我</td><td><span style="color:var(--danger)">逾期 7 小时</span></td></tr><tr data-risk="SEC-8071" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">成员资料展示范围待确认</button><small>SEC-8071 · accounts / MemberProfile.java:61</small></td><td class="extraRisk">Review Agent<small style="display:block">31 分钟前</small></td><td>处理中</td><td>我</td><td><span style="color:var(--danger)">逾期 3 小时</span></td></tr><tr data-risk="SEC-7252" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">临时文件保留时间待确认</button><small>SEC-7252 · accounts / ArchiveJob.java:130</small></td><td class="extraRisk">Atlas Scan<small style="display:block">40 分钟前</small></td><td>处理中</td><td>我</td><td><span style="color:var(--fg-2)">剩 7 小时</span></td></tr><tr data-risk="SEC-7681" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">成员资料展示范围待确认</button><small>SEC-7681 · notifications / MemberProfile.java:201</small></td><td class="extraRisk">Review Agent<small style="display:block">61 分钟前</small></td><td>处理中</td><td>我</td><td><span style="color:var(--fg-2)">剩 11 小时</span></td></tr><tr data-risk="SEC-7057" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">临时文件保留时间待确认</button><small>SEC-7057 · atlas-api / ArchiveJob.java:75</small></td><td class="extraRisk">Review Agent<small style="display:block">55 分钟前</small></td><td>待核实</td><td>我</td><td><span style="color:var(--fg-2)">剩 14 小时</span></td></tr><tr data-risk="SEC-7486" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">成员资料展示范围待确认</button><small>SEC-7486 · gateway / MemberProfile.java:146</small></td><td class="extraRisk">Atlas Scan<small style="display:block">76 分钟前</small></td><td>待核实</td><td>我</td><td><span style="color:var(--fg-2)">剩 18 小时</span></td></tr><tr data-risk="SEC-7070" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">导出记录的访问范围待核实</button><small>SEC-7070 · accounts / ExportReport.java:62</small></td><td class="extraRisk">Atlas Scan<small style="display:block">42 分钟前</small></td><td>处理中</td><td>我</td><td><span style="color:var(--fg-2)">剩 20 小时</span></td></tr><tr data-risk="SEC-6862" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">临时文件保留时间待确认</button><small>SEC-6862 · notifications / ArchiveJob.java:270</small></td><td class="extraRisk">Atlas Scan<small style="display:block">70 分钟前</small></td><td>待核实</td><td>我</td><td><span style="color:var(--fg-2)">剩 21 小时</span></td></tr><tr data-risk="SEC-7915" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">导出记录的访问范围待核实</button><small>SEC-7915 · reports / ExportReport.java:217</small></td><td class="extraRisk">Review Agent<small style="display:block">7 分钟前</small></td><td>待核实</td><td>我</td><td><span style="color:var(--fg-2)">剩 22 小时</span></td></tr><tr data-risk="SEC-7499" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">日志内容可能包含敏感字段</button><small>SEC-7499 · notifications / AuditEvent.java:133</small></td><td class="extraRisk">Review Agent<small style="display:block">63 分钟前</small></td><td>处理中</td><td>我</td><td><span style="color:var(--fg-2)">剩 24 小时</span></td></tr><tr data-risk="SEC-7291" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">成员资料展示范围待确认</button><small>SEC-7291 · billing / MemberProfile.java:91</small></td><td class="extraRisk">Review Agent<small style="display:block">91 分钟前</small></td><td>待核实</td><td>我</td><td><span style="color:var(--fg-2)">剩 25 小时</span></td></tr><tr data-risk="SEC-7928" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">附件下载的权限校验待确认</button><small>SEC-7928 · billing / Attachment.java:204</small></td><td class="extraRisk">Atlas Scan<small style="display:block">84 分钟前</small></td><td>处理中</td><td>我</td><td><span style="color:var(--fg-2)">剩 28 小时</span></td></tr><tr data-risk="SEC-7720" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">导出记录的访问范围待核实</button><small>SEC-7720 · workspace / ExportReport.java:162</small></td><td class="extraRisk">Atlas Scan<small style="display:block">22 分钟前</small></td><td>待核实</td><td>我</td><td><span style="color:var(--fg-2)">剩 29 小时</span></td></tr><tr data-risk="SEC-7096" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">成员资料展示范围待确认</button><small>SEC-7096 · reports / MemberProfile.java:36</small></td><td class="extraRisk">Atlas Scan<small style="display:block">16 分钟前</small></td><td>待核实</td><td>我</td><td><span style="color:var(--fg-2)">剩 32 小时</span></td></tr><tr data-risk="SEC-7525" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">导出记录的访问范围待核实</button><small>SEC-7525 · accounts / ExportReport.java:107</small></td><td class="extraRisk">Review Agent<small style="display:block">37 分钟前</small></td><td>待核实</td><td>我</td><td><span style="color:var(--fg-2)">剩 36 小时</span></td></tr><tr data-risk="SEC-7109" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">日志内容可能包含敏感字段</button><small>SEC-7109 · billing / AuditEvent.java:273</small></td><td class="extraRisk">Review Agent<small style="display:block">3 分钟前</small></td><td>处理中</td><td>我</td><td><span style="color:var(--fg-2)">剩 38 小时</span></td></tr><tr data-risk="SEC-6901" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">成员资料展示范围待确认</button><small>SEC-6901 · workspace / MemberProfile.java:231</small></td><td class="extraRisk">Review Agent<small style="display:block">31 分钟前</small></td><td>待核实</td><td>我</td><td><span style="color:var(--fg-2)">剩 39 小时</span></td></tr><tr data-risk="SEC-7954" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">日志内容可能包含敏感字段</button><small>SEC-7954 · notifications / AuditEvent.java:178</small></td><td class="extraRisk">Atlas Scan<small style="display:block">58 分钟前</small></td><td>待核实</td><td>我</td><td><span style="color:var(--fg-2)">剩 40 小时</span></td></tr><tr data-risk="SEC-7538" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">附件下载的权限校验待确认</button><small>SEC-7538 · workspace / Attachment.java:94</small></td><td class="extraRisk">Atlas Scan<small style="display:block">24 分钟前</small></td><td>处理中</td><td>我</td><td><span style="color:var(--fg-2)">剩 42 小时</span></td></tr><tr data-risk="SEC-7330" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">导出记录的访问范围待核实</button><small>SEC-7330 · atlas-api / ExportReport.java:52</small></td><td class="extraRisk">Atlas Scan<small style="display:block">52 分钟前</small></td><td>待核实</td><td>我</td><td><span style="color:var(--fg-2)">剩 43 小时</span></td></tr><tr data-risk="SEC-6914" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">日志内容可能包含敏感字段</button><small>SEC-6914 · reports / AuditEvent.java:218</small></td><td class="extraRisk">Atlas Scan<small style="display:block">18 分钟前</small></td><td>待核实</td><td>我</td><td><span style="color:var(--fg-2)">剩 45 小时</span></td></tr><tr data-risk="SEC-7967" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">临时文件保留时间待确认</button><small>SEC-7967 · atlas-api / ArchiveJob.java:165</small></td><td class="extraRisk">Review Agent<small style="display:block">45 分钟前</small></td><td>处理中</td><td>我</td><td><span style="color:var(--fg-2)">剩 46 小时</span></td></tr><tr data-risk="SEC-7759" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">日志内容可能包含敏感字段</button><small>SEC-7759 · gateway / AuditEvent.java:123</small></td><td class="extraRisk">Review Agent<small style="display:block">73 分钟前</small></td><td>待核实</td><td>我</td><td><span style="color:var(--fg-2)">剩 47 小时</span></td></tr><tr data-risk="SEC-7343" aria-selected="false"><td><span class="badge" style="color:var(--danger);background:var(--danger-soft)">严重</span></td><td><button class="ghost">附件下载的权限校验待确认</button><small>SEC-7343 · accounts / Attachment.java:39</small></td><td class="extraRisk">Review Agent<small style="display:block">39 分钟前</small></td><td>待核实</td><td>我</td><td><span style="color:var(--fg-2)">剩 49 小时</span></td></tr></tbody></table><div id="riskBoard" hidden=""></div><div id="noRisk" hidden="">当前范围没有匹配的发现。 <button id="riskClear">查看全部发现</button></div></div>
+<footer><small id="riskCount" role="status">1–25 / 453 条 · 范围内共 453 条</small><button id="riskPrev" class="push" disabled="">上一页</button><button id="riskNext">下一页</button></footer></div>
+<div id="riskNotice" role="status"></div></section>
+<div id="dailyWork" hidden="">
+<p id="summary"></p><p id="storageWarning" role="status" hidden="">浏览器不允许保存偏好，当前选择仅在本页有效。</p>
+<div class="line tabs" id="workTabs" aria-label="工作视图"></div>
+<div class="workGrid">
+<section class="panel">
+<div class="line"><strong id="scope"></strong><small id="matches"></small>
+<select id="ordering" aria-label="排序" class="push"><option>紧急优先</option><option>最近更新</option></select>
+</div>
+<div id="workBoard" hidden=""></div>
+<div class="scroll"><table aria-label="我的事项"><thead><tr><th>事项</th><th>需要关注</th><th>时限</th><th>操作</th></tr></thead><tbody id="workRows"></tbody></table></div>
+<footer><small id="feedback" role="status"></small><button class="push" id="undo" hidden="">撤销</button></footer>
+</section>
+
+</div></div></section>
+<section id="overview" lang="zh-CN" hidden="">
+<div class="line"><div><h1 id="title">项目概览</h1><p id="context"></p></div><button class="push primary" id="quick"><i data-icon="bolt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"></path></svg></i> 快捷操作</button></div>
+<div class="grid" id="layout">
+<section class="panel projectList">
+<div id="metrics" role="group" aria-label="按项目状态筛选"></div>
+<div class="line projectTools">
+<label class="search"><i data-icon="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"></path></svg></i><input type="search" id="projectQuery" autocomplete="off" aria-label="搜索项目事项" placeholder="搜索标题、编号或负责人" style=""><kbd id="projectKey">Ctrl K</kbd></label>
+<div class="line" id="priorities" role="group" aria-label="按优先级筛选">
+<button data-level="0" aria-pressed="true">全部优先级</button><button data-level="1">高</button><button data-level="2">中</button><button data-level="3">低</button>
+</div>
+<button class="ghost push" id="resetFilters" hidden="">清除筛选</button>
+</div>
+<div class="line resultLine"><h2 id="queueTitle"></h2><small id="matchCount" role="status"></small><small class="push" id="activeScope"></small></div>
+<div class="scroll"><table><thead><tr><th>编号</th><th>事项</th><th>状态</th><th>优先级</th><th>负责人</th><th id="sortHead" aria-sort="descending"><button class="ghost" id="sort">更新 ↓</button></th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer><small id="range"></small><button class="push" id="prev">上一页</button><button id="next">下一页</button></footer>
+</section>
+<aside><section class="panel"><div class="line"><h2>发布周期</h2><button class="push ghost" id="release" title="查看交付">v2.8 ↗</button></div>
+<div class="line" style="margin-top:12px"><strong>72%</strong><small>已完成 36 / 50</small><small class="push">剩余 4 天</small></div>
+<div class="track"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><small>第 24 期 · 12 月 4 日至 17 日</small></section>
+<section class="panel"><h2>项目动态</h2><div id="feed"></div></section></aside>
+</div></section>
+<section id="delivery" hidden=""><h1>Delivery</h1><p>Atlas / Release v2.8 · Cycle 24</p><div class="examples">
+<article><h2>Deployment frequency</h2><div class="chart" id="bars"><i title="4 deployments" style="height:40%;background:var(--accent);opacity:0.59"></i><i title="6 deployments" style="height:60%;background:var(--accent);opacity:0.71"></i><i title="7 deployments" style="height:70%;background:var(--accent);opacity:0.77"></i><i title="4 deployments" style="height:40%;background:var(--accent);opacity:0.59"></i><i title="5 deployments" style="height:50%;background:var(--accent);opacity:0.6499999999999999"></i><i title="8 deployments" style="height:80%;background:var(--accent);opacity:0.83"></i><i title="3 deployments" style="height:30%;background:var(--accent);opacity:0.53"></i><i title="5 deployments" style="height:50%;background:var(--accent);opacity:0.6499999999999999"></i><i title="7 deployments" style="height:70%;background:var(--accent);opacity:0.77"></i><i title="6 deployments" style="height:60%;background:var(--accent);opacity:0.71"></i><i title="8 deployments" style="height:80%;background:var(--accent);opacity:0.83"></i><i title="9 deployments" style="height:90%;background:var(--accent);opacity:0.89"></i><i title="7 deployments" style="height:70%;background:var(--accent);opacity:0.77"></i><i title="10 deployments" style="height:100%;background:var(--accent);opacity:0.95"></i></div><div class="line"><small>Nov 30</small><small class="push">Dec 13 · 14 days</small></div></article>
+<article><h2>Release readiness</h2><div class="track"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p>36 complete · 10 in progress · 4 need attention</p><p><button id="review">查看项目异常 ↗</button></p></article></div>
+<div class="panel" style="margin-top:16px"><h2>Latest pipeline · #1842</h2><div id="pipeline"><article class="line"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg>Compile<code class="push">44s</code><span class="badge" style="color:var(--success);background:var(--success-soft)">Passed</span></article><article class="line"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg>Unit tests<code class="push">2m 12s</code><span class="badge" style="color:var(--success);background:var(--success-soft)">Passed</span></article><article class="line"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg>Integration tests<code class="push">3m 05s</code><span class="badge" style="color:var(--success);background:var(--success-soft)">Passed</span></article><article class="line"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m0 0a3 3 0 1 0 .1 0M18 9a3 3 0 1 0-.1 0M18 9q0 8-9 9"></path></svg>Deploy staging<code class="push">48s</code><span class="badge" style="color:var(--info);background:var(--info-soft)">Running</span></article><article class="line"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m0 0a3 3 0 1 0 .1 0M18 9a3 3 0 1 0-.1 0M18 9q0 8-9 9"></path></svg>Promote to production<code class="push">—</code><span class="badge" style="color:var(--neutral);background:var(--neutral-soft)">Waiting</span></article></div></div></section>
+<section id="kit" hidden=""><h1>Components</h1><p>Interactive specimens · Atlas release settings</p>
+<div class="line tabs" id="componentTabs" aria-label="Component filter">
+<button aria-pressed="true">All components</button><button aria-pressed="false">Inputs &amp; actions</button><button aria-pressed="false">Feedback</button><button aria-pressed="false">Collaboration</button>
+</div>
+<div class="examples"><article><h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12m0 0a3 3 0 1 0 .1 0M18 9a3 3 0 1 0-.1 0M18 9q0 8-9 9"></path></svg>Fields</h2><p class="line"><label>Branch <input id="branch" required="" value="main" style=""></label><label>Target <select id="targetEnv"><option>Staging</option><option>Production</option></select></label></p></article>
+<article><h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"></path></svg>Actions</h2><p class="line"><button class="primary" id="save">Save changes</button><button id="open">Inspect</button><button class="ghost" id="reset">Reset</button><button class="danger" id="remove">Delete</button><button disabled="">Pending</button></p><p role="status" id="notice" style="color:var(--success)">Changes up to date</p></article>
+<article><h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Task states</h2><p class="line" id="statuses"><span class="badge" style="color:var(--info);background:var(--info-soft)">In progress</span><span class="badge" style="color:var(--warn);background:var(--warn-soft)">Review</span><span class="badge" style="color:var(--danger);background:var(--danger-soft)">Blocked</span><span class="badge" style="color:var(--success);background:var(--success-soft)">Complete</span><span class="badge" style="color:var(--neutral);background:var(--neutral-soft)">Queued</span></p></article>
+<article><h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg>Progress</h2><p class="line"><progress aria-label="Loading" value="72" max="100" style="accent-color:var(--accent)"></progress> 72% · Publishing artifacts</p></article>
+<article><h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V4q4-3 8 0t7 0v10q-4 3-7 0t-8 0"></path></svg>Validation</h2><p class="line"><label>Release tag<input aria-invalid="true" style="border-color: var(--danger);" value="v2.8"></label></p><p style="color:var(--danger)">This tag already exists. Choose a new version.</p></article>
+<article><h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14l4-10h12l4 10v6H2zM2 14h6l2 3h4l2-3h6"></path></svg>Empty queue</h2><p>No pending approvals in this view.</p><p><button id="return">Browse all tasks</button></p></article>
+<article><h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21q0-7 8-7t8 7"></path></svg>Reviewers</h2><p class="line"><span class="avatar">AC</span>Alex Chen <small class="push">Code owner</small></p>
+<p class="line"><span class="avatar">MP</span>Mira Patel <small class="push">Reviewer</small></p></article>
+<article><h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V9"></path></svg>Notifications</h2>
+<label class="preference">Build failures <input type="checkbox" checked="" role="switch" style=""></label>
+<label class="preference">Release approvals <input type="checkbox" role="switch" style=""></label></article>
+</div></section>
+<section id="foundation" hidden=""><h1>Foundations</h1><p>Modern Engineering Workspace / DevPilot</p><div id="samples"><article><h2>Surface &amp; ink</h2><p class="line"><span class="swatch"><i style="background:var(--bg)"></i><code>--bg</code></span><span class="swatch"><i style="background:var(--surface)"></i><code>--surface</code></span><span class="swatch"><i style="background:var(--surface-warm)"></i><code>--surface-warm</code></span><span class="swatch"><i style="background:var(--border)"></i><code>--border</code></span><span class="swatch"><i style="background:var(--muted)"></i><code>--muted</code></span><span class="swatch"><i style="background:var(--fg-2)"></i><code>--fg-2</code></span><span class="swatch"><i style="background:var(--fg)"></i><code>--fg</code></span></p></article><article><h2>Action &amp; status</h2><p class="line"><span class="swatch"><i style="background:var(--accent)"></i><code>--accent</code></span><span class="swatch"><i style="background:var(--accent-hover)"></i><code>--accent-hover</code></span><span class="swatch"><i style="background:var(--info)"></i><code>--info</code></span><span class="swatch"><i style="background:var(--success)"></i><code>--success</code></span><span class="swatch"><i style="background:var(--warn)"></i><code>--warn</code></span><span class="swatch"><i style="background:var(--danger)"></i><code>--danger</code></span><span class="swatch"><i style="background:var(--neutral)"></i><code>--neutral</code></span></p></article><article><h2>Type scale</h2><p class="line"><span style="width:100%;font-size:var(--text-2xl)">Atlas / Release 2.8 · 2xl</span><span style="width:100%;font-size:var(--text-xl)">Atlas / Release 2.8 · xl</span><span style="width:100%;font-size:var(--text-lg)">Atlas / Release 2.8 · lg</span><span style="width:100%;font-size:var(--text-base)">Atlas / Release 2.8 · base</span><span style="width:100%;font-size:var(--text-sm)">Atlas / Release 2.8 · sm</span><span style="width:100%;font-size:var(--text-xs)">Atlas / Release 2.8 · xs</span></p></article><article><h2>Spacing</h2><p class="line"><span style="width:80px"><i style="display:block;background:var(--accent);height:12px;width:4px"></i>4 px</span><span style="width:80px"><i style="display:block;background:var(--accent);height:12px;width:8px"></i>8 px</span><span style="width:80px"><i style="display:block;background:var(--accent);height:12px;width:12px"></i>12 px</span><span style="width:80px"><i style="display:block;background:var(--accent);height:12px;width:16px"></i>16 px</span><span style="width:80px"><i style="display:block;background:var(--accent);height:12px;width:20px"></i>20 px</span><span style="width:80px"><i style="display:block;background:var(--accent);height:12px;width:24px"></i>24 px</span><span style="width:80px"><i style="display:block;background:var(--accent);height:12px;width:32px"></i>32 px</span><span style="width:80px"><i style="display:block;background:var(--accent);height:12px;width:48px"></i>48 px</span></p></article></div></section>
+</main><section id="inspector" hidden="" aria-label="事项详情">
+<div class="recordHeading">
+<div class="line"><span id="detailType"></span> / <code id="detailKey"></code><button id="closeInspector" class="ghost push" aria-label="关闭详情" title="关闭详情 (Esc)">×</button></div>
+<h2 id="detailTitle" aria-live="polite"></h2><div class="line" id="detailStatus"></div></div>
+<div id="workContent" tabindex="0"></div>
+<div id="detailActions"></div>
+</section></div>
+<dialog id="preferences" lang="zh-CN" aria-labelledby="preferencesTitle">
+<form id="layoutForm" novalidate="">
+<div class="prefRail"><h2 id="preferencesTitle">个人设置</h2>
+<button type="button" data-pref="0" aria-pressed="true"><i data-icon="user"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21q0-7 8-7t8 7"></path></svg></i>基本信息</button>
+<button type="button" data-pref="1" aria-pressed="false"><i data-icon="sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"></path></svg></i>外观设置</button>
+<button type="button" data-pref="2" aria-pressed="false"><i data-icon="grid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg></i>工作台偏好</button>
+<button type="button" data-pref="3" aria-pressed="false"><i data-icon="layers"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg></i>数据展示</button>
+<button type="button" data-pref="4" aria-pressed="false"><i data-icon="panel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM9 4v16"></path></svg></i>交互偏好</button>
+<button type="button" data-pref="5" aria-pressed="false"><i data-icon="flag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V4q4-3 8 0t7 0v10q-4 3-7 0t-8 0"></path></svg></i>消息通知</button>
+<button type="button" data-pref="6" aria-pressed="false"><i data-icon="command"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V9"></path></svg></i>快捷键</button>
+<button type="button" data-pref="7" aria-pressed="false"><i data-icon="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"></path></svg></i>账号安全</button></div>
+<div class="prefBody">
+<section><h2>基本信息</h2><div class="identity"><span id="sampleAvatar">AC</span><div><strong id="sampleName">Alex Chen</strong><small>Atlas · 工程团队</small></div></div>
+<label class="prefRow"><span>显示名称<small>仅用于本地预览</small></span><input name="displayName" maxlength="28" autocomplete="off" style=""></label>
+<label class="prefRow"><span>头像缩写<small>最多两个字符</small></span><input name="initials" maxlength="2" autocomplete="off" style=""></label>
+<label class="prefRow"><span>职位</span><input name="job" maxlength="32" autocomplete="off" style=""></label>
+<div class="prefRow">邮箱 <code>alex.chen@example.com</code></div><small>团队与邮箱为示例账号资料，在正式系统中由组织管理。</small></section>
+<section hidden=""><h2>外观设置</h2><div class="themes"><label><span class="themeTile t0"><i></i><i></i><i></i></span><input type="radio" name="theme" value="dark" style=""> 深林绿</label><label><span class="themeTile t1"><i></i><i></i><i></i></span><input type="radio" name="theme" value="light" style=""> 晨雾白</label><label><span class="themeTile t2"><i></i><i></i><i></i></span><input type="radio" name="theme" value="system" style=""> 跟随系统</label></div>
+<label class="prefRow"><span>界面字号</span><select name="font"><option value="small">小 · 12 px</option><option value="normal">标准 · 13 px</option><option value="large">大 · 15 px</option></select></label>
+<label class="prefRow"><span>列表密度<small>调整任务行高和卡片间距</small></span><select name="density"><option value="compact">紧凑</option><option value="normal">标准</option><option value="relaxed">宽松</option></select></label></section>
+<section hidden=""><h2>工作台偏好</h2><label class="prefRow"><span>启动首页<small>下次打开时生效</small></span><select name="home"><option value="queue">我的工作</option><option value="overview">项目概览</option><option value="delivery">交付</option></select></label>
+<label class="prefRow"><span>默认项目<small>当前预览只有一个项目</small></span><select disabled=""><option>Atlas</option></select></label>
+<label class="prefRow"><span>我的工作 · 默认标签页</span><select name="startTab"><option value="0">待我处理</option><option value="1">紧急</option><option value="2">等他人</option><option value="3">已处理</option><option value="4">全部</option></select></label>
+<fieldset><legend>我的工作 · 展示方式</legend><div class="layoutChoices"><label><input type="radio" name="layout" value="table" style=""> 表格<small>逐项核对和比较数据</small></label><label><input type="radio" name="layout" value="board" style=""> 看板<small>按状态或时限分组</small></label></div></fieldset></section>
+<section hidden=""><h2>数据展示</h2><label class="prefRow"><span>项目概览 · 每页条数</span><select name="pageSize"><option value="5">5 条</option><option value="8">8 条</option><option value="10">10 条</option></select></label>
+<label class="prefRow"><span>我的工作 · 默认排序</span><select name="sort"><option value="0">紧急优先</option><option value="1">最近更新</option></select></label>
+<label class="prefRow"><span>日期格式</span><select name="date"><option value="iso">2026-12-13</option><option value="slash">2026/12/13</option><option value="cn">2026 年 12 月 13 日</option></select></label>
+<label class="prefRow"><span>更新时间<small>示例数据按 2026-12-13 14:30 计算</small></span><select name="time"><option value="relative">相对时间</option><option value="absolute">日期与时间</option></select></label></section>
+<section hidden=""><h2>交互偏好</h2>
+<label class="prefRow"><span>处理后自动选择下一项<small>关闭后由你手动选择下一项</small></span><input type="checkbox" role="switch" name="advance" style=""></label>
+<label class="prefRow"><span>默认收起侧边栏<small>保留图标与悬停提示</small></span><input type="checkbox" role="switch" name="collapsed" style=""></label></section>
+<section hidden=""><h2>消息通知</h2><div class="prefNote">仅保存通知偏好。此预览未接入消息服务，不会发送通知。</div>
+<label class="prefRow"><span>待办即将到期<small>提前一小时提醒</small></span><input type="checkbox" role="switch" name="todoAlerts" style=""></label><label class="prefRow"><span>收到审批请求</span><input type="checkbox" role="switch" name="approvalAlerts" style=""></label><label class="prefRow"><span>构建失败</span><input type="checkbox" role="switch" name="buildAlerts" style=""></label>
+<label class="prefRow"><span>免打扰时段<small>按本地时间，可跨午夜</small></span><input type="checkbox" role="switch" name="quiet" style=""></label><div id="quietRange" class="line"><label>从 <input type="time" name="quietFrom" style=""></label><label>到 <input type="time" name="quietTo" style=""></label></div></section>
+<section hidden=""><h2>快捷键</h2><label class="prefRow"><span>启用工作台快捷键<small>Windows 使用 Ctrl，macOS 使用 ⌘</small></span><input type="checkbox" role="switch" name="shortcuts" style=""></label>
+<label class="prefRow"><span>搜索事项</span><select name="searchKey"><option value="k">Ctrl / ⌘ + K</option><option value="j">Ctrl / ⌘ + J</option></select></label>
+<div class="prefRow">快速新建待办 <kbd>Alt + N</kbd></div>
+<div class="prefRow">快捷操作 <kbd>Alt + A</kbd></div>
+<div class="prefRow">打开个人设置 <kbd>Alt + S</kbd></div>
+<div class="prefRow">关闭当前窗口 <kbd>Esc</kbd></div>
+<small>新建待办只影响当前预览，不会创建真实业务记录。</small></section>
+<section hidden=""><h2>账号安全</h2><div class="prefNote">以下为示例数据。此预览没有连接身份服务，无法修改密码或管理实际会话。</div>
+<div class="prefRow">账号密码<button type="button" disabled="">修改密码</button></div>
+<div class="prefRow"><span>登录设备<small>Windows · Chrome（示例）</small></span><button disabled="" type="button">退出设备</button></div>
+<h3>登录记录 · 示例</h3><div class="prefRow">2026-12-13 09:12 <span class="badge">登录成功</span></div>
+<div class="prefRow">2026-12-12 18:40 <span class="badge">已退出</span></div></section>
+<p id="prefError" role="alert"></p></div>
+<footer><small id="storageScope">仅保存在当前浏览器</small><button type="button" id="cancelPrefs" class="push">取消</button><button type="submit" class="primary">保存设置</button></footer>
+</form></dialog>
+<dialog id="workDrawer" aria-label="事项详情"></dialog>
+<div id="prefToast" role="status" hidden=""></div>
+<dialog id="detail"><button class="ghost" style="float:right" onclick="this.closest('dialog').close()">关闭</button><h2>事项详情</h2><p id="record"></p></dialog>
+<dialog id="newWork" aria-labelledby="newTitle"><form id="newForm">
+<h2 id="newTitle">新建个人待办</h2><p><label>事项名称<input name="task" required="" maxlength="60" style="display: block; width: 100%; margin-top: 8px;" autocomplete="off"></label></p>
+<p><label>处理时限 <select name="deadline"><option value="30">30 分钟</option><option value="60">1 小时</option><option value="120">2 小时</option></select></label></p>
+<p><small>只添加到当前角色的模拟队列，刷新后清除。</small></p>
+<footer><button class="push" type="button" onclick="this.closest('dialog').close()">取消</button><button class="primary">新建待办</button></footer></form></dialog>
+<dialog id="actions"><h2>快捷操作</h2><p><button id="addTask">新建待办</button> <button id="focus">搜索事项</button> <button id="issues">查看紧急待办</button></p><button onclick="this.closest('dialog').close()">取消</button></dialog>
+<dialog id="confirm"><h2>Delete draft?</h2><p>This clears the example branch field.</p><button autofocus="" onclick="this.closest('dialog').close()">Cancel</button> <button class="danger" id="clear">Delete draft</button></dialog>
+
+
+<dialog id="evidence" aria-labelledby="evidenceTitle"><div class="line" id="evidenceTop"><h2 id="evidenceTitle"></h2><button id="closeEvidence" class="push">关闭</button></div><div id="evidenceBody"></div></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const roles=[
+ ['Pull requests','PR','Awaiting review|Failed builds|Ready to merge','18|3|12','Cache build dependencies|Normalize event payloads|Fix retry timeout|Refresh API schema|Update runtime image|Split search index|Add trace context|Reduce bundle size|Stream audit events|Refactor queue worker'],
+ ['Milestones','MS','In scope|Blocked|Delivery rate','84|4|91%','Search beta|API freeze|Billing rollout|Partner launch|Mobile release|Onboarding|Data migration|UI polish|SDK release|Team training'],
+ ['Test runs','QA','Coverage|Failures|Retries','94%|7|12','Checkout flow|Browser matrix|Session expiry|Login smoke|Webhook replay|Export CSV|Sync jobs|Upgrade path|Permission checks|Mobile Safari'],
+ ['Incidents','INC','Open alerts|P95 latency|Availability','12|182 ms|99.98%','Edge latency|Queue saturation|Database lag|Cache misses|Worker restart|Dropped spans|DNS delay|Storage quota|Webhook delay|Slow queries'],
+ ['Access requests','IAM','Approvals|Seats used|Audit exceptions','16|238|2','Registry write|Production access|Expired key|Team membership|Read logs|Billing viewer|Service identity|Deploy scope|Audit export|Runner access']
+]
+const states=['In progress','Review','Blocked','Complete','Queued']
+const tones=['info','warn','danger','success','neutral']
+const owners=['A. Chen','M. Patel','J. Kim','L. Ortiz','S. Ito']
+const paths={
+grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+panel:'M3 4h18v16H3zM9 4v16',inbox:'M2 14l4-10h12l4 10v6H2zM2 14h6l2 3h4l2-3h6',
+branch:'M6 3v12m0 0a3 3 0 1 0 .1 0M18 9a3 3 0 1 0-.1 0M18 9q0 8-9 9',
+search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+flag:'M5 22V4q4-3 8 0t7 0v10q-4 3-7 0t-8 0',user:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21q0-7 8-7t8 7',
+layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+palette:'M4 3h6v15a3 3 0 0 1-6 0zM10 10l6-6 4 4-11 12M14 15h7v6H7',
+bolt:'M14 2 4 14h7l-1 8 10-13h-7z',command:'M9 9V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V9',
+check:'M4 12l5 5L20 6'}
+const icon=k=>'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+document.querySelectorAll('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon))
+const specimens=document.querySelectorAll('#kit article')
+specimens.forEach((el,i)=>!el.querySelector('h2 svg')&&el.querySelector('h2').insertAdjacentHTML('afterbegin',icon(['branch','bolt','layers','grid','flag','inbox','user','command'][i])))
+const tabs=document.querySelectorAll('#componentTabs button')
+tabs.forEach((tab,i)=>tab.onclick=()=>{
+ tabs.forEach(b=>b.setAttribute('aria-pressed',b===tab))
+ specimens.forEach((el,j)=>el.hidden=i!==0&&[1,1,2,2,2,2,3,3][j]!==i)
+})
+const badge=(s,t)=>'<span class="badge" style="color:var(--'+t+');background:var(--'+t+'-soft)">'+s+'</span>'
+$('statuses').innerHTML=states.map((s,i)=>badge(s,tones[i])).join('')
+document.querySelectorAll('.track').forEach(e=>e.innerHTML=Array.from({length:25},(_,i)=>'<i class="'+(i<18?'done':'')+'"></i>').join(''))
+$('bars').innerHTML=[4,6,7,4,5,8,3,5,7,6,8,9,7,10].map(n=>'<i title="'+n+' deployments" style="height:'+n*10+'%;background:var(--accent);opacity:'+(.35+n*.06)+'"></i>').join('')
+$('pipeline').innerHTML=['Compile','Unit tests','Integration tests','Deploy staging','Promote to production'].map((x,i)=>'<article class="line">'+icon(i<3?'check':'branch')+x+'<code class="push">'+['44s','2m 12s','3m 05s','48s','—'][i]+'</code>'+badge(i<3?'Passed':i===3?'Running':'Waiting',i<3?'success':i===3?'info':'neutral')+'</article>').join('')
+const sample=(name,items)=>'<article><h2>'+name+'</h2><p class="line">'+items.join('')+'</p></article>'
+$('samples').innerHTML=sample('Surface & ink',['bg','surface','surface-warm','border','muted','fg-2','fg'].map(swatch))+sample('Action & status',['accent','accent-hover','info','success','warn','danger','neutral'].map(swatch))+sample('Type scale',['<span style="width:100%;font-size:var(--text-2xl)">Atlas / Release 2.8 · 2xl</span>',
+'<span style="width:100%;font-size:var(--text-xl)">Atlas / Release 2.8 · xl</span>',
+'<span style="width:100%;font-size:var(--text-lg)">Atlas / Release 2.8 · lg</span>',
+'<span style="width:100%;font-size:var(--text-base)">Atlas / Release 2.8 · base</span>',
+'<span style="width:100%;font-size:var(--text-sm)">Atlas / Release 2.8 · sm</span>',
+'<span style="width:100%;font-size:var(--text-xs)">Atlas / Release 2.8 · xs</span>'])+sample('Spacing',[1,2,3,4,5,6,8,12].map(n=>'<span style="width:80px"><i style="display:block;background:var(--accent);height:12px;width:'+4*n+'px"></i>'+4*n+' px</span>'))
+function swatch(k){return '<span class="swatch"><i style="background:var(--'+k+')"></i><code>--'+k+'</code></span>'}
+// Personal follow-ups are separate from project workflow states.
+const playbooks=[
+ ['代码评审','构建失败','查看失败检查，确认修复负责人并记录跟进结果。','核对变更范围和测试结果，向提交人反馈评审意见。'],
+ ['里程碑','进度延迟','确认依赖团队的交付时间，并更新延期风险。','核对验收范围和交付负责人，确认下一次检查时间。'],
+ ['测试任务','回归失败','核对失败用例和运行环境，将复现证据发给负责人。','核对最近一次测试报告，确认需要补测的范围。'],
+ ['运维事件','持续告警','确认当前影响范围和响应人，记录应急处理进度。','检查最新监控数据，确认值班交接情况。'],
+ ['权限申请','授权到期','核对有效期和业务负责人，将结果提交给授权人。','核对申请范围、有效期和审批依据，记录核查结果。']
+]
+const queues=roles.map(([,prefix,,,tasks],r)=>tasks.split('|').map((title,i)=>({
+ id:prefix+'-'+(2486-i),title,owner:owners[(i*3+1)%5],age:i*i+2,
+ status:[4,6].includes(i)?'waiting':[3,8].includes(i)?'done':'todo',
+ exception:[1,2,5].includes(i),due:[45,-32,75,0,0,-15,0,180,0,320][i]
+})))
+function escapedTitle(title){
+ const span=document.createElement('span')
+ span.textContent=title
+ return span.innerHTML
+}
+let serial=0
+$('addTask').onclick=()=>{
+ $('actions').close()
+ $('newForm').reset()
+ $('newWork').showModal()
+}
+$('newForm').onsubmit=e=>{
+ e.preventDefault()
+ const fields=e.target.elements
+ const title=fields.task.value.trim()
+ if(!title){fields.task.value='';fields.task.reportValidity();return}
+ const role=$('role').selectedIndex
+ security=false;riskId='';selected='LOCAL-'+(++serial)
+ queues[role].unshift({id:selected,title,owner:'我',age:0,status:'todo',exception:false,due:Number(fields.deadline.value)})
+ tab=0
+ $('query').value=''
+ $('newWork').close()
+ $('undo').hidden=true
+ lastChange=null
+ $('feedback').textContent=selected+' · 已添加到本次预览'
+ navigate('queue')
+}
+let tab=0,selected='',lastChange=null
+const workViews=['待我处理','紧急','等他人','已处理','全部']
+const dueText=r=>r.status==='done'?'已处理':r.status==='waiting'?'等回复':r.due<0?'逾期 '+(-r.due)+' 分钟':r.due<=60?'剩 '+r.due+' 分钟':'剩 '+Math.floor(r.due/60)+' 小时 '+r.due%60+' 分钟'
+
+function renderBoard(list,current,reason){
+ const groups=tab===4?
+   [['待我处理','accent',r=>r.status==='todo'],['等他人','warn',r=>r.status==='waiting'],['已处理','success',r=>r.status==='done']]:
+   tab<=1?[['已逾期','danger',r=>r.due<0],['1 小时内','warn',r=>r.due>=0&&r.due<=60],['稍后处理','accent',r=>r.due>60]].slice(0,tab===1?2:3):
+   [[workViews[tab],tab===2?'warn':'success',()=>true]]
+ const board=$('workBoard')
+ board.dataset.columns=groups.length
+ board.innerHTML=groups.map(([label,tone,accept])=>{
+  const cards=list.filter(accept)
+  return '<section class="lane"><h3><span class="dot" style="color:var(--'+tone+')"></span>'+label+'<small>'+cards.length+'</small></h3><div class="cards">'+
+   (cards.map(r=>'<button class="workCard" data-id="'+r.id+'" aria-pressed="'+(r===current)+'"><span class="line"><code>'+r.id+'</code><small class="push">'+updated(r.age)+'</small></span><b>'+escapedTitle(r.title)+'</b><span class="line">'+reason(r)+'</span><span class="line"><span class="avatar">'+r.owner[0]+r.owner[3]+'</span><small>'+r.owner+'</small>'+(r.status==='todo'?'<small class="push" style="color:var(--'+(r.due<0?'danger':r.due<=60?'warn':'muted')+')">'+dueText(r)+'</small>':'')+'</span></button>').join('')||'<small>暂无事项</small>')+'</div></section>'
+ }).join('')
+}
+
+const prefForm=$('layoutForm')
+const prefFields=prefForm.elements
+const defaultTheme=document.documentElement.dataset.theme==='light'?'light':'dark'
+const defaults={displayName:'Alex Chen',initials:'AC',job:'软件工程师',theme:defaultTheme,font:'normal',density:'normal',home:'queue',startTab:'0',layout:'table',pageSize:'8',sort:'0',date:'iso',time:'relative',advance:true,collapsed:false,todoAlerts:true,approvalAlerts:true,buildAlerts:true,quiet:false,quietFrom:'22:00',quietTo:'08:00',shortcuts:true,searchKey:'k'}
+const settingsKey='devpilot.preview.ac.preferences.v2'
+let prefs={...defaults},isBoard=false,toastTimer
+const systemTheme=matchMedia('(prefers-color-scheme: light)')
+function storageAvailable(ok){
+ $('storageWarning').hidden=ok
+ $('storageScope').textContent=ok?'仅保存在当前浏览器':'存储不可用，设置仅在本页有效'
+}
+function validPref(key,v){
+ const field=prefFields[key]
+ if(typeof v!==typeof defaults[key])return false
+ if(typeof v==='boolean')return true
+ if(!v.trim())return false
+ if(field instanceof RadioNodeList)return Array.from(field).some(x=>x.value===v)
+ if(field.options)return Array.from(field.options).some(x=>x.value===v)
+ if(field.type==='time')return /^([01]\d|2[0-3]):[0-5]\d$/.test(v)
+ return v.length<=field.maxLength
+}
+let stored
+try{stored=localStorage.getItem(settingsKey)||localStorage.getItem('devpilot.preview.ac.myWork.layout.v1')}catch{storageAvailable(false)}
+if(stored){
+ try{
+  const saved=JSON.parse(stored)
+  if(saved.preference)saved.layout=saved.preference==='last'?saved.lastLayout:saved.preference
+  for(const name of Object.keys(defaults))if(validPref(name,saved[name]))prefs[name]=saved[name]
+ }catch{ /* Malformed data leaves preview defaults intact. */ }
+}
+function savePreferences(){
+ let ok=true
+ try{localStorage.setItem(settingsKey,JSON.stringify(prefs))}catch{ok=false}
+ storageAvailable(ok)
+ $('prefToast').textContent=ok?'个人设置已保存':'存储不可用，设置仅在本页有效'
+ $('prefToast').hidden=false
+ clearTimeout(toastTimer)
+ toastTimer=setTimeout(()=>$('prefToast').hidden=true,2600)
+}
+function setTheme(){
+ const theme=prefs.theme==='system'?(systemTheme.matches?'light':'dark'):prefs.theme
+ document.documentElement.dataset.theme=theme
+ $('theme').title=theme==='light'?'切换深色':'切换浅色'
+}
+systemTheme.addEventListener('change',setTheme)
+function formatDate(){
+ return {iso:'2026-12-13',slash:'2026/12/13',cn:'2026 年 12 月 13 日'}[prefs.date]
+}
+function updated(age){
+ if(prefs.time==='relative')return age+' 分钟前'
+ const minutes=870-age
+ return formatDate()+' '+Math.floor(minutes/60)+':'+String(minutes%60).padStart(2,'0')
+}
+function applyPreferences(old={}){
+ setTheme()
+ const body=document.body
+ body.dataset.density=prefs.density
+ body.dataset.font=prefs.font
+ const size={small:12,normal:13,large:15}[prefs.font]
+ body.style.setProperty('--text-sm',size+'px')
+ body.style.setProperty('--text-xs',Math.max(11,size-1)+'px')
+ if(old.collapsed!==prefs.collapsed)body.classList.toggle('compact',prefs.collapsed)
+ if(old.sort!==prefs.sort)$('ordering').selectedIndex=Number(prefs.sort)
+ if(old.startTab!==prefs.startTab){tab=Number(prefs.startTab);selected=''}
+ if(old.pageSize!==prefs.pageSize)page=0
+ $('personal').textContent=prefs.initials
+ $('personal').title=prefs.displayName+' · 个人设置'
+ $('query').nextElementSibling.textContent=prefs.shortcuts?'Ctrl '+prefs.searchKey.toUpperCase():''
+ $('query').nextElementSibling.hidden=!prefs.shortcuts
+ isBoard=prefs.layout==='board'
+ $('queue').classList.toggle('boardMode',isBoard)
+ navigate(old.home?view:prefs.home)
+}
+const prefButtons=Array.from(prefForm.querySelectorAll('[data-pref]'))
+function prefSection(i){
+ prefButtons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ prefForm.querySelectorAll('.prefBody section').forEach((s,j)=>s.hidden=i!==j)
+ prefForm.querySelector('.prefBody').scrollTop=0
+ $('prefError').textContent=''
+}
+prefButtons.forEach((b,i)=>b.onclick=()=>prefSection(i))
+function previewProfile(){
+ $('sampleName').textContent=prefFields.displayName.value
+ $('sampleAvatar').textContent=prefFields.initials.value
+ $('quietRange').hidden=!prefFields.quiet.checked
+ prefFields.searchKey.disabled=!prefFields.shortcuts.checked
+}
+prefForm.oninput=previewProfile
+$('personal').onclick=()=>{
+ for(const [name,value] of Object.entries(prefs)){
+  const field=prefFields[name]
+  if(typeof value==='boolean')field.checked=value
+  else field.value=value
+ }
+ previewProfile()
+ prefSection(0)
+ $('preferences').showModal()
+ prefButtons[0].focus()
+}
+$('cancelPrefs').onclick=()=>$('preferences').close()
+prefForm.onsubmit=e=>{
+ e.preventDefault()
+ const draft={}
+ for(const name of Object.keys(defaults)){
+  const field=prefFields[name]
+  const v=typeof defaults[name]==='boolean'?field.checked:field.value.trim()
+  if(!validPref(name,v)&&!(name.startsWith("quiet")&&!prefFields.quiet.checked)){
+   prefSection(name.startsWith('quiet')?5:0)
+   $('prefError').textContent='请填写有效内容后再保存。'
+   field.focus()
+   return
+  }
+  draft[name]=v===''?defaults[name]:v
+ }
+ if(draft.quiet&&draft.quietFrom===draft.quietTo){
+  prefSection(5)
+  $('prefError').textContent='免打扰的开始和结束时间不能相同。'
+  return
+ }
+ const old=prefs
+ prefs=draft
+ $('preferences').close()
+ applyPreferences(old)
+ savePreferences()
+}
+
+const shell=document.querySelector('.shell')
+const drawer=$('workDrawer')
+const inspector=$('inspector')
+let projectId=''
+let security=true,riskTab=0,riskPage=0,riskId='',riskQuery=''
+const phases=['待分派','待核实','处理中','待复核','已关闭']
+const levels=['严重','高危','中危','低危']
+const repos=['atlas-api','accounts','workspace','reports','billing','gateway','notifications']
+const examples=[
+ ['导出记录的访问范围待核实','ExportReport','导出','报告可能包含超出当前工作区范围的记录。请核对数据归属与授权记录。'],
+ ['日志内容可能包含敏感字段','AuditEvent','审计','扫描报告提示日志字段可能包含隐私信息。请核对字段清单及脱敏要求。'],
+ ['附件下载的权限校验待确认','Attachment','附件','附件可见范围需要人工复核。请对照资源归属和下载权限。'],
+ ['临时文件保留时间待确认','ArchiveJob','归档','报告提示归档文件保留时间可能与项目规则不符。请核对清理策略。'],
+ ['成员资料展示范围待确认','MemberProfile','成员','部分资料字段的可见范围需要与当前角色权限核对。请记录核实依据。']
+]
+const people=['我',...owners.slice(1)]
+const findings=Array.from({length:1248},(_,i)=>{
+ const [title,file,area,summary]=examples[i%examples.length]
+ const repo=repos[i%repos.length],line=32+i%250
+ const stage=[1,2,0,1,3,4,1,2,3,1,0][i%11]
+ const owner=stage?(i%3===0?people[1+i%4]:'我'):''
+ const severity=[1,2,1,0,2,3,1,2,3,1,2,2,1][i%13]
+ const path='src/main/java/atlas/'+repo.replace('-','')+'/'+file+'.java'
+ const agent=['Atlas Scan','Review Agent'][i%2]
+ return {id:'SEC-'+(8100-i),title,summary,area,repo,line,path,agent,stage,owner,severity,
+  file:file+'.java',commit:(0xa23fef0-i*193).toString(16),batch:'SCAN-'+(642-Math.floor(i/32)),age:i%90+2,
+  initialOwner:owner,hours:(i*7%97)-12,events:[]}
+})
+for(const repo of repos)$('repository').add(new Option(repo,repo))
+for(const phase of phases)$('phase').add(new Option(phase,phase))
+const riskBadge=r=>badge(levels[r.severity],['danger','danger','warn','neutral'][r.severity])
+const riskTime=r=>r.stage===4?'已关闭':r.hours<0?'逾期 '+(-r.hours)+' 小时':r.hours===0?'即将到期':'剩 '+r.hours+' 小时'
+const fields=rows=>'<dl>'+rows.map(([k,v])=>'<dt>'+k+'</dt><dd>'+escapedTitle(String(v))+'</dd>').join('')+'</dl>'
+function sourceSample(r,full){
+ const lines=['// '+r.area+'模块 · 脱敏示例','final class '+r.file.split('.')[0]+' {','  private final String module = "'+r.repo+'";','','  String displayLabel() {','    String area = "'+r.area+'";','    return module + " / " + area;','  }','}']
+ return '<div class="sourceSample" tabindex="0" aria-label="代码上下文">'+lines.map((line,i)=>!full&&(i<4||i>6)?'':'<span class="'+(i===5?'marked':'')+'"><i>'+(r.line+i-5)+'</i>'+escapedTitle(line)+'</span>').join('')+'</div>'
+}
+function historyFor(r){
+ return [...r.events,...(r.initialOwner?['初始分派给 '+r.initialOwner]:[]),r.agent+' 上报 · '+updated(r.age)].map(item=>'<p>'+escapedTitle(item)+'</p>').join('')
+}
+function evidence(r){
+ $('evidenceTitle').textContent=r.id+' · '+r.title
+ $('evidenceBody').innerHTML='<section><h3>扫描摘要</h3><p>'+escapedTitle(r.summary)+'</p><h3>代码上下文</h3><code>'+escapedTitle(r.repo+' / '+r.path+':'+r.line)+'</code>'+sourceSample(r,true)+
+ '<small>高亮行用于演示定位。代码是虚构的展示样例，不代表实际漏洞。</small><h3>复核说明</h3><p>请对照扫描时的提交和当前版本，记录核实结论及相关变更。AI 报告仅作为线索。</p></section>'+
+ '<section><h3>扫描信息</h3>'+fields([['来源',r.agent],['批次',r.batch],['分支','main'],['提交',r.commit],['风险',levels[r.severity]],['处理人',r.owner||'未分派'],['状态',phases[r.stage]],['时限',riskTime(r)]])+'<h3>处理记录</h3>'+historyFor(r)+'</section>'
+ $('evidence').showModal()
+ $('evidenceBody').scrollTop=0
+}
+function inspectRisk(r){
+ $('detailType').textContent='安全发现'
+ $('detailKey').textContent=r.id
+ $('detailTitle').textContent=r.title
+ $('detailStatus').innerHTML=riskBadge(r)+badge(phases[r.stage],'neutral')+'<small>'+riskTime(r)+'</small>'
+ $('workContent').innerHTML='<section><h3>AI 扫描摘要 · 需人工核实</h3><p>'+escapedTitle(r.summary)+'</p></section>'+
+ '<section><h3>代码位置</h3>'+fields([['仓库',r.repo+' / main'],['文件',r.file+':'+r.line],['提交',r.commit]])+sourceSample(r,false)+
+ '<button class="ghost" id="readEvidence">查看完整报告与代码 ↗</button></section><section><h3>扫描来源</h3>'+fields([['Agent',r.agent],['扫描批次',r.batch]])+'</section><section><h3>处理记录</h3>'+historyFor(r)+'</section>'
+ if(inspector.hidden||inspector.dataset.record!==r.id)$('workContent').scrollTop=0
+ inspector.dataset.record=r.id
+ $('readEvidence').onclick=()=>evidence(r)
+ const editable=r.stage!==4
+ $('detailActions').innerHTML=editable?'<small>处理人 · 仅本次预览生效</small><div class="line"><select id="riskOwner" aria-label="选择处理人"><option value="">选择处理人</option></select><button id="assignRisk" disabled>确认分派</button></div>'+
+ (r.owner==='我'&&[1,2].includes(r.stage)?'<button class="primary" id="riskAdvance">'+(r.stage===1?'开始处理':'提交复核')+'</button>':''):'<small>已关闭 · '+escapedTitle(r.owner)+'</small>'
+ if(!editable)return
+ const select=$('riskOwner')
+ for(const person of people)select.add(new Option(person,person))
+ select.value=r.owner
+ select.onchange=()=>$('assignRisk').disabled=!select.value||select.value===r.owner
+ function update(stage,msg){
+  r.stage=stage
+  r.events.unshift(msg+' · 刚刚')
+  $('riskNotice').textContent=r.id+' · '+msg+'（模拟）'
+  drawRisks()
+  if(!riskId)$('riskTabs').children[riskTab].focus({preventScroll:true})
+  else $('closeInspector').focus({preventScroll:true})
+ }
+ $('assignRisk').onclick=()=>{r.owner=select.value;update(r.stage||1,'已分派给 '+r.owner)}
+ if($('riskAdvance'))$('riskAdvance').onclick=()=>update(r.stage+1,r.stage===1?'已开始处理':'已提交复核')
+}
+function drawRisks(){
+ const groups=[findings.filter(r=>r.owner==='我'&&r.stage<3),findings.filter(r=>!r.owner),findings.filter(r=>r.stage===3),findings]
+ $('pendingCount').textContent=groups[0].length
+ $('riskTabs').innerHTML=['待我处理','待分派','待复核','全部发现'].map((s,i)=>'<button aria-pressed="'+(riskTab===i)+'">'+s+'<small>'+groups[i].length+'</small></button>').join('')
+ const q=riskQuery.trim().toLowerCase()
+ const [sev,repo,phase]=['severity','repository','phase'].map(id=>$(id).value)
+ $('riskReset').hidden=!(q||sev||repo||phase)
+ const list=groups[riskTab].filter(r=>(!sev||levels[r.severity]===sev)&&(!phase||phases[r.stage]===phase)&&(!repo||r.repo===repo)&&
+ (!q||[r.id,r.title,r.path,r.repo,r.commit,r.owner,r.agent,r.batch].join(' ').toLowerCase().includes(q)))
+ const order=$('riskOrder').selectedIndex
+ list.sort((a,b)=>order===2?a.age-b.age:(a.stage===4)-(b.stage===4)||(order===1?a.hours-b.hours:a.severity-b.severity||a.hours-b.hours)||a.age-b.age)
+ const size=25
+ riskPage=Math.min(riskPage,Math.max(0,Math.ceil(list.length/size)-1))
+ const start=riskPage*size,rows=list.slice(start,start+size)
+ $('riskPrev').disabled=!start
+ $('riskNext').disabled=start+size>=list.length
+ $('riskCount').textContent=(isBoard?'本页按状态分组 · ':'')+(rows.length?(start+1)+'–'+(start+rows.length)+' / ':'')+list.length+' 条 · 范围内共 '+groups[riskTab].length+' 条'
+ $('noRisk').hidden=!!rows.length
+ $('riskTable').hidden=isBoard||!rows.length
+ $('riskBoard').hidden=!isBoard||!rows.length
+ const location=r=>escapedTitle(r.id+' · '+r.repo+' / '+r.file+':'+r.line)
+ const deadline=r=>'<span style="color:var(--'+(r.hours<0&&r.stage!==4?'danger':'fg-2')+')">'+riskTime(r)+'</span>'
+ $('riskRows').innerHTML=isBoard?'':rows.map(r=>'<tr data-risk="'+r.id+'" aria-selected="'+(r.id===riskId)+'"><td>'+riskBadge(r)+'</td><td><button class="ghost">'+escapedTitle(r.title)+'</button><small>'+location(r)+'</small></td><td class="extraRisk">'+escapedTitle(r.agent)+'<small style="display:block">'+updated(r.age)+'</small></td><td>'+phases[r.stage]+'</td><td>'+escapedTitle(r.owner||'未分派')+'</td><td>'+deadline(r)+'</td></tr>').join('')
+ $('riskBoard').innerHTML=!isBoard?'':phases.map((s,i)=>{
+  const subset=rows.filter(r=>r.stage===i)
+  return !subset.length?'':'<div><h3>'+s+' · '+subset.length+'</h3>'+subset.map(r=>'<button class="workCard" data-risk="'+r.id+'" aria-pressed="'+(r.id===riskId)+'"><span class="line">'+riskBadge(r)+deadline(r)+'</span><b>'+escapedTitle(r.title)+'</b><small>'+location(r)+'</small><span>'+escapedTitle(r.owner||'未分派')+'</span></button>').join('')+'</div>'
+ }).join('')
+ const r=rows.find(r=>r.id===riskId)
+ if(r)inspectRisk(r)
+ else riskId=''
+ placeInspector()
+}
+function resetRiskPage(){
+ riskPage=0;riskId=''
+ $('riskScroll').scrollTop=0
+ $('riskNotice').textContent=''
+ drawRisks()
+}
+function switchWork(flag){
+ security=flag;selected='';riskId=''
+ $('query').value=flag?riskQuery:''
+ drawWork()
+}
+$('dailyMode').onclick=()=>switchWork(false)
+$('riskMode').onclick=()=>switchWork(true)
+$('riskTabs').onclick=e=>{
+ const button=e.target.closest('button')
+ if(!button)return
+ riskTab=Array.from($('riskTabs').children).indexOf(button)
+ resetRiskPage()
+ $('riskTabs').children[riskTab].focus()
+}
+for(const id of ['severity','repository','phase','riskOrder'])$(id).onchange=resetRiskPage
+$('riskReset').onclick=()=>{
+ for(const id of ['severity','repository','phase'])$(id).value=''
+ riskQuery=$('query').value=''
+ resetRiskPage()
+}
+$('riskClear').onclick=()=>{riskTab=3;$('riskReset').click()}
+$('riskPrev').onclick=()=>turnPage(-1)
+$('riskNext').onclick=()=>turnPage(1)
+function turnPage(delta){
+ riskPage+=delta
+ riskId=''
+ $('riskScroll').scrollTop=0
+ drawRisks()
+}
+$('riskScroll').onclick=e=>{
+ const row=e.target.closest('[data-risk]')
+ if(!row)return
+ riskId=row.dataset.risk
+ drawRisks()
+ if(!drawer.open)$('riskScroll').querySelector('[data-risk="'+riskId+'"]').scrollIntoView({block:'nearest'})
+ $('closeInspector').focus({preventScroll:true})
+}
+$('closeEvidence').onclick=()=>$('evidence').close()
+
+function placeInspector(){
+ const visible=view==='overview'?!!projectId:view==='queue'&&!!(security?riskId:selected)
+ const available=shell.clientWidth-shell.querySelector('nav').offsetWidth
+ const overlay=visible&&available<(view==='overview'?1150:isBoard?1160:1050)
+ if(!overlay&&drawer.open)drawer.close()
+ shell.classList.toggle('docked',visible&&!overlay)
+ inspector.hidden=!visible
+ const host=overlay?drawer:shell
+ if(inspector.parentElement!==host)host.append(inspector)
+ if(overlay&&!drawer.open)drawer.showModal()
+}
+new ResizeObserver(placeInspector).observe(shell.querySelector('nav'))
+window.addEventListener('resize',placeInspector)
+function closeInspector(){
+ if(view==='queue'&&security){
+  const previous=riskId
+  riskId=''
+  drawRisks()
+  const row=$('riskScroll').querySelector('[data-risk="'+previous+'"]')
+  ;(isBoard?row:row?.querySelector('button'))?.focus({preventScroll:true})
+  return
+ }
+ if(view==='overview'){
+  const previous=projectId
+  projectId=''
+  render()
+  $('rows').querySelector('[data-project="'+previous+'"] button')?.focus({preventScroll:true})
+  return
+ }
+ const previous=selected
+ selected=''
+ drawWork()
+ const source=$(isBoard?'workBoard':'workRows').querySelector('[data-id="'+previous+'"]')
+ const trigger=isBoard?source:source?.querySelector('button')
+ trigger?.focus({preventScroll:true})
+}
+function showRecord(r,role,status,step,actions,project=false){
+ const i=projectRecords[role].findIndex(item=>item.id===r.id)
+ const blocked=project?r.state===2:r.exception
+ const complete=project?r.state===3:projectRecords[role][i]?.state===3
+ const [group,fields,latest,initial]=[
+  ['变更与检查',[['目标分支','main'],['变更范围',(i+3)+' 个文件 · +'+(32+i*9)+' / −'+(8+i*3)],['自动检查',blocked?'5 / 6 通过 · 集成测试失败':complete?'6 / 6 通过':'5 / 6 通过 · 1 项运行中'],['评审意见',complete?'全部已解决':(1+i%3)+' 条未解决']],blocked?'集成测试未通过，合并受阻':complete?'所有检查通过':'开始运行自动检查','提交了新版本'],
+  ['交付进度',[['目标版本','v2.8'],['验收项',(complete?12:5+i%6)+' / 12 完成'],['依赖团队',['平台组','客户端组','服务端组'][i%3]],['依赖状态',blocked?'联调环境未就绪':complete?'已验收':'联调中']],blocked?'联调环境延期，已记录风险':complete?'验收完成':'更新了验收进度','调整了交付计划'],
+  ['测试执行',[['环境','预发布 · Linux'],['测试集','Regression #'+(320-i)],['用例总数',40+i],['执行结果',blocked?(38+i)+' 通过 · 2 失败':complete?'全部通过':'等待执行']],blocked?'回归测试出现 2 个失败用例':complete?'回归测试全部通过':'测试集已就绪','更新了测试集'],
+  ['事件影响',[['环境','生产 · 华东'],['服务',['gateway','worker','storage'][i%3]],['受影响实例',complete?'0 / 12':(1+i%4)+' / 12'],['监控状态',complete?'已恢复':blocked?'连续 3 次超出阈值':'持续观察中']],complete?'监控指标恢复正常':blocked?'告警升级，等待响应':'更新了影响范围','开始记录事件'],
+  ['申请范围',[['目标环境',i%2?'生产':'预发布'],['授权方式','临时授权'],['申请时长',(i+1)*4+' 小时'],['审批材料',blocked?'需复核有效期':'已提交']],complete?'审批已通过':blocked?'申请进入复核流程':'审批材料已更新','提交了访问申请']
+ ][role]
+ const fieldsHtml=entries=>'<dl>'+entries.map(([key,value])=>'<dt>'+key+'</dt><dd>'+value+'</dd>').join('')+'</dl>'
+ $('detailKey').textContent=r.id
+ $('detailType').textContent=playbooks[role][0]
+ $('detailTitle').textContent=r.title
+ $('detailStatus').innerHTML=status+'<small>'+(project?priorityNames[r.level]+'优先级':dueText(r))+'</small>'
+ $('workContent').innerHTML='<section><h3>基本信息</h3>'+fieldsHtml([['所属项目','Atlas · 第 24 期'],[project?'负责人':'协作人',r.owner],['最近更新',updated(r.age)]])+'</section>'+
+ (i<0?'':'<section><h3>'+group+'</h3>'+fieldsHtml(fields)+'</section>')+
+ (i<0?'':'<section><h3>最近动态</h3><div class="events"><small>'+updated(r.age)+'</small><span>'+latest+'</span><small>'+updated(r.age+15)+'</small><span>'+r.owner+' '+initial+'</span></div></section>')+
+ '<section><h3>'+(project&&complete?'处理结果':'下一步')+'</h3><p>'+step+'</p></section>'
+ if(inspector.hidden||inspector.dataset.record!==view+r.id)$('workContent').scrollTop=0
+ inspector.dataset.record=view+r.id
+ $('detailActions').innerHTML=actions
+ placeInspector()
+}
+
+$('closeInspector').onclick=closeInspector
+drawer.oncancel=e=>{e.preventDefault();closeInspector()}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!inspector.hidden&&!document.querySelector('dialog[open]')){
+  e.preventDefault()
+  closeInspector()
+ }
+})
+function drawWork(){
+ $('dailyWork').hidden=security
+ $('findings').hidden=!security
+ $('dailyMode').setAttribute('aria-pressed',!security)
+ $('riskMode').setAttribute('aria-pressed',security)
+ $('query').placeholder=security?'搜索发现、编号、仓库或文件':'搜索事项、编号或协作人'
+ if(security){
+  if(view==='queue')drawRisks()
+  else if(view!=='overview')placeInspector()
+  return
+ }
+ const role=$('role').selectedIndex
+ const [type,issue,urgentStep,regularStep]=playbooks[role]
+ const data=queues[role]
+ const matches=r=>[r.id,r.title,r.owner,type].join(' ').toLowerCase().includes($('query').value.trim().toLowerCase())
+ const scoped=data.filter(matches)
+ const todo=scoped.filter(r=>r.status==='todo')
+ const urgent=todo.filter(r=>r.due<=60)
+ const sets=[todo,urgent,scoped.filter(r=>r.status==='waiting'),scoped.filter(r=>r.status==='done'),scoped]
+ const list=sets[tab].slice().sort((a,b)=>$('ordering').selectedIndex?a.age-b.age:
+   ['todo','waiting','done'].indexOf(a.status)-['todo','waiting','done'].indexOf(b.status)||a.due-b.due||a.age-b.age)
+ $('pendingCount').textContent=data.filter(r=>r.status==='todo').length
+ $('summary').innerHTML=($('query').value?'搜索结果中有 ':'当前有 ')+todo.length+' 项待处理，其中 <b>'+urgent.length+' 项已逾期或将在 1 小时内到期</b>。'
+ $('workTabs').innerHTML=workViews.map((name,i)=>'<button data-tab="'+i+'" aria-pressed="'+(tab===i)+'">'+name+'<small>'+sets[i].length+'</small></button>').join('')
+ $('scope').textContent=type
+ $('matches').textContent=list.length+' 项'
+ const current=list.find(r=>r.id===selected)
+ selected=current?.id||''
+ const reason=r=>r.status==='done'?badge('已跟进','success'):r.status==='waiting'?badge('等待反馈','neutral'):r.exception?badge(issue,'danger'):badge('待核对','warn')
+ $('workRows').innerHTML=list.map(r=>'<tr data-id="'+r.id+'" aria-selected="'+(r===current)+'"><td><button class="ghost">'+escapedTitle(r.title)+'</button><small>'+r.id+' · '+r.owner+' · '+updated(r.age)+'</small></td><td>'+reason(r)+'</td><td style="color:var(--'+(r.status==='todo'&&r.due<0?'danger':'fg-2')+')">'+dueText(r)+'</td><td><button>'+(r.status==='todo'?'处理':'查看')+' →</button></td></tr>').join('')||
+ '<tr><td colspan="4">'+($('query').value?'没有匹配事项 <button id="clearQuery">清除搜索</button>':'当前视图暂无事项 <button id="showAll">查看全部</button>')+'</td></tr>'
+ const showCards=isBoard&&list.length>0
+ $('workRows').closest('.scroll').hidden=showCards
+ $('workBoard').hidden=!showCards
+ if(showCards)renderBoard(list,current,reason)
+ else $('workBoard').replaceChildren()
+ const r=current
+ if(view==='queue'&&r){
+  const step=r.status==='waiting'?'等待 '+r.owner+' 回复，收到反馈后可重新放回待办。':r.status==='done'?'个人跟进已完成。项目状态保持不变。':r.exception?urgentStep:regularStep
+  showRecord(r,role,reason(r),step,'<small>仅更新个人待办，不修改项目或发送消息。</small><div class="line">'+
+   (r.status==='todo'?'<button id="defer">移至等他人</button><button id="finish" class="primary">标记已跟进'+(prefs.advance?'，继续下一项':'')+'</button>':'<button id="reopen" class="primary">重新放回待办</button>')+'</div>')
+ }else if(view!=='overview')placeInspector()
+ $('workBoard').onclick=$('workRows').onclick=e=>{
+  if(e.target.id==='showAll'){tab=4;drawWork();return}
+  if(e.target.id==='clearQuery'){$('query').value='';drawWork();return}
+  const row=e.target.closest('[data-id]')
+  if(!row)return
+  selected=row.dataset.id
+  drawWork()
+  $('closeInspector').focus({preventScroll:true})
+ }
+ function change(status){
+  lastChange={r,status:r.status,tab}
+  const index=list.indexOf(r)
+  selected=(list.slice(index+1).find(x=>x.status===r.status)||list.slice(0,index).reverse().find(x=>x.status===r.status))?.id||''
+  if(!prefs.advance)selected=''
+  r.status=status
+  $('feedback').textContent=r.id+' · '+({done:'已跟进',waiting:'已移至等他人',todo:'已恢复待办'})[status]
+  $('undo').hidden=false
+  drawWork()
+  $(selected?'closeInspector':'undo').focus({preventScroll:true})
+ }
+ if($('finish'))$('finish').onclick=()=>change('done')
+ if($('defer'))$('defer').onclick=()=>change('waiting')
+ if($('reopen'))$('reopen').onclick=()=>change('todo')
+}
+$('undo').onclick=()=>{
+ if(!lastChange)return
+ const {r,status,tab:previous}=lastChange
+ r.status=status;selected=r.id;tab=previous;lastChange=null
+ $('feedback').textContent=r.id+' · 已撤销'
+ $('undo').hidden=true
+ drawWork()
+}
+$('workTabs').onclick=e=>{
+ const b=e.target.closest('[data-tab]')
+ if(!b)return
+ tab=Number(b.dataset.tab);selected='';drawWork()
+ $('workTabs').children[tab].focus()
+}
+$('ordering').onchange=drawWork
+let page=0,reverse=false,view='overview'
+function navigate(v){if(security&&v==='queue')$('query').value=riskQuery
+ if(v!=='overview')projectId=''
+ if(v!=='queue'){selected='';riskId=''}
+ view=v
+ document.body.classList.toggle('projectPage',v==='overview')
+ for(const key of ['queue','overview','delivery','kit','foundation'])$(key).hidden=key!==v
+ document.querySelectorAll('[data-view]').forEach(b=>{
+ b.setAttribute('aria-pressed',b.dataset.view===v)
+ if(b.dataset.view===v)$('crumb').textContent=b.title
+ })
+ drawWork()
+ if(v==='overview')render()
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{navigate(b.dataset.view)})
+const stateNames=[
+ ['全部评审','待评审','构建失败','可合并'],
+ ['全部里程碑','进行中','已阻塞','已交付'],
+ ['全部测试','待执行','未通过','已通过'],
+ ['全部事件','跟进中','待响应','已恢复'],
+ ['全部申请','待审批','需补件','已批准']
+]
+const priorityNames=['全部优先级','高','中','低']
+const projectActivity=['合并 feature/auth 至 main','预发布部署完成','标记结算测试波动','更新发布说明','开启第 24 期']
+// Project totals are independent of personal follow-ups and local filters.
+const projectRecords=roles.map(([,prefix,,,tasks],role)=>tasks.split('|').map((title,i)=>({
+ id:prefix+'-'+(2486-i),title,owner:owners[(i*3+1)%5],age:i*i+2,
+ state:[1,2,5].includes(i)?2:[3,6,8].includes(i)?3:1,
+ level:[2,1,2,2,3,2,1,2,3,3][i]
+})))
+let stateFilter=0,priorityFilter=0
+function clearProjectFilters(){
+ projectId=''
+ stateFilter=0
+ priorityFilter=0
+ $('projectQuery').value=''
+ page=0
+}
+function projectSearch(){return view==='overview'?$('projectQuery'):$('query')}
+function render(){
+ const role=$('role').selectedIndex
+ const names=stateNames[role],data=projectRecords[role]
+ $('context').textContent='Atlas · '+$('role').value+' · '+formatDate()+' · 模拟数据'
+ $('queueTitle').textContent=playbooks[role][0]
+ $('projectKey').hidden=!prefs.shortcuts
+ $('projectKey').textContent=$('query').nextElementSibling.textContent
+ const metrics=$('metrics')
+ if(metrics.dataset.role!==String(role)){
+  metrics.dataset.role=role
+  metrics.innerHTML=names.map((name,i)=>'<button data-state="'+i+'"><b>'+data.filter(r=>!i||r.state===i).length+'</b><small>'+name+'</small></button>').join('')
+ }
+ for(const b of metrics.children)b.setAttribute('aria-pressed',Number(b.dataset.state)===stateFilter)
+ for(const b of $('priorities').children)b.setAttribute('aria-pressed',Number(b.dataset.level)===priorityFilter)
+ const query=$('projectQuery').value.trim().toLowerCase()
+ const list=data.filter(r=>(!stateFilter||r.state===stateFilter)&&(!priorityFilter||r.level===priorityFilter)&&
+  [r.title,r.id,r.owner].some(value=>value.toLowerCase().includes(query)))
+ $('resetFilters').hidden=!(query||stateFilter||priorityFilter)
+ $('matchCount').textContent='显示 '+list.length+' / '+data.length+' 项'
+ $('activeScope').textContent=names[stateFilter]+' · '+(priorityFilter?priorityNames[priorityFilter]+'优先级':priorityNames[0])
+ $('feed').innerHTML=projectActivity.map((t,i)=>'<article>'+icon(['branch','check','flag','layers','grid'][i])+t+'<small>'+owners[i]+' · '+updated([3,12,19,32,52][i])+'</small></article>').join('')
+ if(reverse)list.reverse()
+ const size=Number(prefs.pageSize)
+ page=Math.min(page,Math.max(0,Math.ceil(list.length/size)-1))
+ const start=page*size
+ $('rows').innerHTML=list.slice(start,start+size).map(({id,title,state,owner,age,level})=>
+  '<tr data-project="'+id+'" aria-selected="'+(id===projectId)+'"><td><code>'+id+'</code></td><td><button class="ghost">'+icon(['branch','flag','check','bolt','user'][role])+title+'</button></td><td>'+
+  badge(names[state],['','info','danger','success'][state])+'</td><td class="'+(level===1?'priorityHigh':'')+'">'+priorityNames[level]+'</td><td><span class="avatar">'+owner[0]+owner[3]+'</span>'+owner+'</td><td><small>'+updated(age)+'</small></td></tr>'
+ ).join('')||'<tr><td class="emptyResult" colspan="6">没有符合条件的事项<button class="ghost" id="empty">清除筛选</button></td></tr>'
+ $('range').textContent=list.length?'第 '+(start+1)+'–'+Math.min(start+size,list.length)+' 项，共 '+list.length+' 项':'0 项'
+ $('prev').disabled=!page
+ $('next').disabled=start+size>=list.length
+ if(view!=='overview')return
+ const current=list.slice(start,start+size).find(r=>r.id===projectId)
+ if(!current){projectId='';placeInspector();return}
+ const i=list.indexOf(current)
+ const result=['变更已满足合并条件。','里程碑已交付。','全部用例通过。','事件已恢复。','申请已批准。'][role]
+ showRecord(current,role,badge(names[current.state],['','info','danger','success'][current.state]),current.state===3?result:playbooks[role][current.state===2?2:3],
+  '<div class="line"><small style="margin:0">'+(i+1)+' / '+list.length+' 项</small><button class="push" id="previousRecord" '+(i?'':'disabled')+'>上一项</button><button id="nextRecord" '+(i+1===list.length?'disabled':'')+'>下一项</button></div>',true)
+ function move(offset){
+  projectId=list[i+offset].id
+  page=Math.floor((i+offset)/size)
+  render()
+  const target=$(offset===1?'nextRecord':'previousRecord')
+  ;(target.disabled?$('closeInspector'):target).focus({preventScroll:true})
+ }
+ $('previousRecord').onclick=()=>move(-1)
+ $('nextRecord').onclick=()=>move(1)
+}
+$('metrics').onclick=e=>{
+ const button=e.target.closest('[data-state]')
+ if(!button)return
+ stateFilter=Number(button.dataset.state)
+ page=0
+ render()
+}
+$('priorities').onclick=e=>{
+ const button=e.target.closest('[data-level]')
+ if(!button)return
+ priorityFilter=Number(button.dataset.level)
+ page=0
+ render()
+}
+$('projectQuery').oninput=()=>{page=0;render()}
+$('resetFilters').onclick=()=>{clearProjectFilters();render();$('projectQuery').focus()}
+$('collapse').onclick=()=>document.body.classList.toggle('compact')
+$('theme').onclick=()=>{prefs.theme=document.documentElement.dataset.theme==='light'?'dark':'light';setTheme();savePreferences()}
+function refresh(){page=0;navigate(view==='overview'?'overview':'queue')}
+$('query').oninput=()=>{
+ if(security&&view==='queue'){riskQuery=$('query').value;resetRiskPage()}
+ else refresh()
+}
+$('role').onchange=()=>{riskQuery='';riskId='';riskPage=0;$('query').value='';clearProjectFilters();tab=Number(prefs.startTab);selected='';lastChange=null;$('feedback').textContent='';$('undo').hidden=true;refresh()}
+$('next').onclick=()=>{page++;render()}
+$('prev').onclick=()=>{page--;render()}
+function inspect(value){$('record').textContent=value;$('detail').showModal()}
+$('rows').onclick=e=>{
+ if(e.target.id==='empty')return $('resetFilters').click()
+ const row=e.target.closest('[data-project]')
+ if(!row)return
+ projectId=row.dataset.project
+ render()
+ $('closeInspector').focus({preventScroll:true})
+}
+$('quick').onclick=()=>$('actions').showModal()
+$('focus').onclick=()=>{$('actions').close();projectSearch().focus()}
+$('issues').onclick=()=>{$('actions').close();security=false;riskId='';tab=1;$('query').value='';navigate('queue')}
+document.onkeydown=e=>{
+ if(!prefs.shortcuts||document.querySelector('dialog[open]'))return
+ const k=e.key.toLowerCase()
+ if((e.ctrlKey||e.metaKey)&&k===prefs.searchKey){e.preventDefault();projectSearch().focus()}
+ else if(e.altKey&&!e.ctrlKey&&['a','s','n'].includes(k)){e.preventDefault();$({a:'keys',s:'personal',n:'addTask'}[k]).click()}
+}
+const draft=()=>$('branch').value+' → '+$('targetEnv').value
+$('save').onclick=()=>{if($('branch').reportValidity())$('notice').textContent='Saved in preview · '+draft()}
+$('open').onclick=()=>inspect(draft())
+$('reset').onclick=()=>{$('branch').value='main';$('targetEnv').selectedIndex=0;$('notice').textContent='Draft reset'}
+$('remove').onclick=()=>$('confirm').showModal()
+$('clear').onclick=()=>{$('branch').value='';$('confirm').close();$('notice').textContent='Draft deleted'}
+$('keys').onclick=()=>$('quick').click()
+$('release').onclick=()=>navigate('delivery')
+$('review').onclick=()=>{clearProjectFilters();stateFilter=2;navigate('overview')}
+
+$('return').onclick=()=>document.querySelector('[data-view=queue]').click()
+$('sort').onclick=()=>{reverse=!reverse;$('sort').textContent=reverse?'更新 ↑':'更新 ↓';$('sortHead').setAttribute('aria-sort',reverse?'ascending':'descending');page=0;render()}
+applyPreferences()
+</script>
+
+
+</body></html>
