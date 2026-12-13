@@ -110,7 +110,7 @@ A wide settings dialog may use an 840px frame with a 194px category rail, a scro
 
 ## Summary strip and list toolbar
 
-Use one shared surface for the summary, controls and list, flush with the workspace edges rather than inset as a card with a border and radius. Align tabular values above subdued labels in equal cells with 1px separators. Keep values at 26px semibold. Give selected cells a light accent wash and a 2px underline with a visible inset keyboard outline. Reserve danger for actionable exceptions. Use compact text buttons with a border and selected fill for fast filters. Show every active filter and search term as a removable chip naming its dimension and value, announce the removal by name, and return focus to the control the chip replaced. Align the search field and choices on one baseline. Wrap on narrow screens and keep labels legible. Keep the result count and those chips in the list footer beside the page range, never on a row of their own.
+Use one shared surface for the summary, controls and list, flush with the workspace edges rather than inset as a card with a border and radius. Align tabular values above subdued labels in equal cells with 1px separators. Keep values at 26px semibold. Give selected cells a light accent wash and a 2px underline with a visible inset keyboard outline. Reserve danger for actionable exceptions. Use compact text buttons with a border and selected fill for fast filters. Show every active filter and search term as a removable chip naming its dimension and value, announce the removal by name, and return focus to the control the chip replaced. Align the search field and choices on one baseline. When the row must wrap, wrap whole groups and never leave a single control alone on a second line; keep labels legible. Keep the result count and those chips in the list footer beside the page range, never on a row of their own.
 
 ## Engineering data visualization
 
@@ -120,7 +120,7 @@ Draw sparklines with a 2px stroke and no ornamental glow. Place the value and un
 
 Use a two-line identification cell. Pair the primary title with a smaller stable ID and location. Keep the risk label, lifecycle state, owner and deadline readable at the same time. Use a sticky header inside the scroll region. When the inspector opens, hide lower-priority metadata first and expose the same values in detail.
 
-Show a short monospace excerpt inside the inspector with a separate line-number gutter and an inset marker plus subdued highlight on the referenced line. Wrap preview text within the rail. Give the expanded reader a wide code column, a narrower context column and one column at compact widths. Keep original spacing in the expanded sample and contain horizontal scrolling inside the code block. Use a visible close action and a stable record title.
+Show a short monospace excerpt inside the inspector with a separate line-number gutter and an inset marker plus subdued highlight on the referenced line. Wrap preview text within the rail. Give the expanded reader a wide code column, a narrower context column and one column at compact widths. Never break a code line mid-token: keep original spacing, scroll horizontally inside the block, and pin the line-number gutter while it scrolls. Use a visible close action and a stable record title.
 
 ## Visual checks
 

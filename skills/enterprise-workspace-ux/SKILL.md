@@ -29,7 +29,7 @@ Use this workflow for the requested page or review. Keep the user's output forma
 
 ## 1. Establish the work
 
-Read the project instructions and the project-root PRODUCT.md when available. Confirm the current actor, authorized scope, most frequent decision, next permitted action and what counts as success. Use actual domain definitions for deadlines, states, actions and permissions. Mark unknowns and label simulated records. If an unknown changes a consequential action, leave that action unavailable until resolved. Use the active design system for appearance and component states. Treat its sample data and navigation as examples.
+Read the project instructions and the project-root PRODUCT.md when available. The specification is an input, never an output: read it, do not edit it, and do not copy its business rules into what you build. Never restate design dimensions or appearance rules there, because those belong to the active design system. When the specification is silent, self-contradictory, or out of step with the request, implement the request and report the discrepancy rather than rewriting the specification to match your implementation. The same holds for the project readme and for any document that states requirements rather than results. Confirm the current actor, authorized scope, most frequent decision, next permitted action and what counts as success. Use actual domain definitions for deadlines, states, actions and permissions. Mark unknowns and label simulated records. If an unknown changes a consequential action, leave that action unavailable until resolved. Use the active design system for appearance and component states. Treat its sample data and navigation as examples.
 
 ## 2. Organize destinations by task
 
