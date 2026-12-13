@@ -35,6 +35,8 @@ Read the project instructions and the project-root PRODUCT.md when available. Th
 
 Keep one primary destination per independent work area. Put related subsets of the same records in counted tabs. Put fields such as owner, date and tag in filters. Offer saved views for recurring combinations. Reserve a dedicated page for multi-step tasks or resources that need a durable link. Keep personal preferences in the account menu and administration in a separately authorized area. Reuse the existing shell on incremental edits.
 
+Give the workspace a command entry point instead of a search box that only finds records. Resolve destination, action, scope switch and record in one ranked list, label every row with the kind it belongs to, and make Enter actually perform it: navigate, run, switch the scope, or open the record. Keep it keyboard first — up and down to move, Enter to run, Escape to close, one line of key hints at the foot — and show useful defaults before the reader types, ordered destinations, then actions, then scope switches, then records, capped at a screenful. A palette that lists an item it cannot perform is worse than one that lists fewer.
+
 ## 3. Choose the representation
 
 | User decision | Default view | Required context |
