@@ -48,7 +48,7 @@ Keep one primary destination per independent work area. Put related subsets of t
 | What changed over time? | Line chart | Interval, unit, baseline and missing observations |
 | Which groups differ in size? | Bar chart | Equal periods, zero baseline and exact values |
 
-Choose the simplest view that answers the question. Keep audit trails tabular when grouping would obscure chronology. Show a board only where each record has a meaningful lane. For compatible views use one personal preference in account settings. Keep list toolbars focused on filtering, sorting and actions. Preserve the current query, selected record and ordering across layout changes.
+Choose the simplest view that answers the question. Keep audit trails tabular when grouping would obscure chronology. Show a board only where each record has a meaningful lane. For compatible views use one personal preference in account settings. Keep list toolbars focused on filtering, sorting and actions. Let a text query reach every identifier the reader may already hold — the stable ID, the title, the path, and the actor or batch that produced the record — and treat space-separated terms as one conjunction, so narrowing never needs a second filter. Preserve the current query, selected record and ordering across layout changes.
 
 ## 4. Define the worklist before rendering
 

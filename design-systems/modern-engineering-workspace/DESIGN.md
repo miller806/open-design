@@ -68,7 +68,7 @@ Use a 52px header and 208px sidebar collapsing to a 56px labeled-by-tooltip rail
 At 1440 use 24px gutters, a fluid queue and 310px activity column with a 16px gap. At 1920 expand the activity column to 336px and reveal additional operational columns. At 1250px and below move activity below the queue. Below 900 collapse navigation, wrap filters and scroll the table locally. Preserve row height at every width.
 
 ## Controls and selection
-Use 32px controls with 12px horizontal padding and 16px icons. Allow 28px compact actions and 44px touch targets. One filled primary per region. Outline secondary actions, leave tertiary actions transparent and tint destructive actions danger with explicit verbs. Hover uses hover, press uses selected, keyboard focus uses focus-ring. Disable unavailable controls natively and explain the prerequisite. Keep labels stable during pending work.
+Use 32px controls with 12px horizontal padding and 16px icons. Allow 28px compact actions and 44px touch targets. One filled primary per region. Outline secondary actions, leave tertiary actions transparent and tint destructive actions danger with explicit verbs. When a destructive action shares a region with the primary action, outline it in danger rather than filling it, so the region keeps exactly one filled control. Hover uses hover, press uses selected, keyboard focus uses focus-ring. Disable unavailable controls natively and explain the prerequisite. Keep labels stable during pending work.
 Label inputs externally. Place search shortcuts at the trailing edge. Show validation below the field with aria-describedby and aria-invalid. Use a native select for short sets. For longer sets use a filterable listbox with arrow navigation, Enter and Escape. Tabs change sections with a 2px underline. Segments filter one dataset using a selected fill and aria-pressed.
 
 ## Operational tables
@@ -104,7 +104,7 @@ A wide settings dialog may use an 840px frame with a 194px category rail, a scro
 
 ## Summary strip and list toolbar
 
-Use one shared surface for the summary, controls and list. Align tabular values above subdued labels in equal cells with 1px separators. Keep values at 26px semibold. Give selected cells a light accent wash and a 2px underline with a visible inset keyboard outline. Reserve danger for actionable exceptions. Use compact text buttons with a border and selected fill for fast filters. Align the search field and choices on one baseline. Wrap on narrow screens and keep labels legible. Place the result count beside the list title.
+Use one shared surface for the summary, controls and list. Align tabular values above subdued labels in equal cells with 1px separators. Keep values at 26px semibold. Give selected cells a light accent wash and a 2px underline with a visible inset keyboard outline. Reserve danger for actionable exceptions. Use compact text buttons with a border and selected fill for fast filters. Show every active filter and search term as a removable chip naming its dimension and value, announce the removal by name, and return focus to the control the chip replaced. Align the search field and choices on one baseline. Wrap on narrow screens and keep labels legible. Keep the result count and those chips in the list footer beside the page range, never on a row of their own.
 
 ## Engineering data visualization
 
