@@ -1,7 +1,7 @@
 {
   "schemaVersion": "od-design-system-project/v1",
   "id": "modern-engineering-workspace",
-  "name": "Modern Engineering Workspace",
+  "name": "Forest Grid",
   "category": "Developer Tools",
   "description": "Compact engineering interfaces with forest green actions, aligned data, dual themes and precise component states.",
   "source": {

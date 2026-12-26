@@ -1,11 +1,12 @@
 ---
 name: enterprise-workspace-ux
-en_name: Enterprise Workspace UX
-zh_name: 企业工作台交互设计
+en_name: Workspace UX Design and Review
+zh_name: 工作台交互设计与评审
 description: |
-  Enterprise Workspace UX · 企业工作台交互设计。为企业应用规划导航、角色待办、数据视图和连续操作，检查现有页面的交互与数据一致性。适用于新建、改版与评审。
+  Workspace UX Design and Review · 工作台交互设计与评审。为企业应用规划导航、角色待办、数据视图和连续操作，检查现有页面的交互与数据一致性。适用于新建、改版与评审。
 triggers:
-  - "Enterprise Workspace UX"
+  - "Workspace UX Design and Review"
+  - "工作台交互设计与评审"
   - "企业工作台"
   - "待办队列"
   - "工作台交互"
@@ -23,7 +24,7 @@ od:
       - state-coverage
 ---
 
-# Enterprise Workspace UX
+# Workspace UX Design and Review
 
 Use this workflow for the requested page or review. Keep the user's output format and language. For implementation tasks, deliver working controls and verify them. For reviews, report the specific user consequence, evidence and smallest improvement.
 
