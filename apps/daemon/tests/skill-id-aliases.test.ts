@@ -86,6 +86,19 @@ describe('resolveSkillId', () => {
 });
 
 describe('findSkillById', () => {
+  it('keeps saved workbenches bound to one reusable skill without requiring a design system', async () => {
+    const skills = await listSkills(path.resolve(import.meta.dirname, '../../../skills'));
+    const current = findSkillById(skills, 'live-workspace-ux');
+    expect(current).toMatchObject({
+      id: 'live-workspace-ux',
+      mode: 'utility',
+      designSystemRequired: false,
+      displayName: { 'zh-CN': '动态工作台交互设计' },
+    });
+    expect(findSkillById(skills, 'software-factory-workspace')).toBe(current);
+    expect(skills.some((item) => item.id === 'software-factory-workspace')).toBe(false);
+  });
+
   it('resolves a project saved with the old editorial-collage id to the renamed skill', async () => {
     const skills = await listSkills(skillsRoot);
     const skill = findSkillById(skills, 'editorial-collage');

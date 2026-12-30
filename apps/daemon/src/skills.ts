@@ -28,6 +28,7 @@ type SqliteDb = Database.Database;
 export const SKILL_ID_ALIASES = Object.freeze({
   "editorial-collage": "open-design-landing",
   "editorial-collage-deck": "open-design-landing-deck",
+  "software-factory-workspace": "live-workspace-ux",
   "taste-skill": "design-taste-frontend",
 });
 
