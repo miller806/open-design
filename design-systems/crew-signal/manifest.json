@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "crew-signal",
+  "name": "Crew Signal",
+  "category": "Productivity & SaaS",
+  "description": "Clear white by day, graphite by night. Compact cards in softly separated columns, colorful identity marks, progress rings and animated handoffs for dense workspaces.",
+  "source": {
+    "type": "bundled",
+    "origin": "Original Open Design design system"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  },
+  "assetsDir": "assets",
+  "usage": "USAGE.md",
+  "componentsManifest": "components.manifest.json",
+  "craft": {
+    "applies": [
+      "color",
+      "typography"
+    ],
+    "suggested": [
+      "accessibility-baseline",
+      "state-coverage",
+      "animation-discipline"
+    ],
+    "exemptions": []
+  },
+  "preview": {
+    "dir": "preview",
+    "pages": [
+      {
+        "role": "colors",
+        "path": "preview/colors.html",
+        "title": "Colors"
+      },
+      {
+        "role": "typography",
+        "path": "preview/typography.html",
+        "title": "Typography"
+      },
+      {
+        "role": "spacing",
+        "path": "preview/spacing.html",
+        "title": "Spacing"
+      }
+    ]
+  }
+}

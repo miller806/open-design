@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <title>Crew Signal identity marks</title>
+  <desc>Twelve original round-edged symbols, in currentColor with soft fibers and raised ivory eyes.</desc>
+  <defs>
+    <radialGradient id="crew-glaze" cx=".34" cy=".14" r=".94" fx=".29" fy=".12">
+      <stop stop-color="#FFFFFF" stop-opacity=".35"/>
+      <stop offset=".34" stop-color="#FFFFFF" stop-opacity=".08"/>
+      <stop offset=".56" stop-color="#0A0B0C" stop-opacity=".015"/>
+      <stop offset=".83" stop-color="#0A0B0C" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#0A0B0C" stop-opacity=".29"/>
+    </radialGradient>
+    <linearGradient id="crew-rim" x2=".2" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity=".45"/>
+      <stop offset=".43" stop-color="#FFFFFF" stop-opacity=".06"/>
+      <stop offset=".72" stop-color="#0A0B0C" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#0A0B0C" stop-opacity=".22"/>
+    </linearGradient>
+    <radialGradient id="crew-ivory" cx=".31" cy=".21" r=".89">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".61" stop-color="#FFF9EA"/>
+      <stop offset=".85" stop-color="#F2E7D5"/>
+      <stop offset="1" stop-color="#D4C9B9"/>
+    </radialGradient>
+    <pattern id="crew-fleece" patternUnits="userSpaceOnUse" width="14" height="14">
+      <g fill="none" stroke-linecap="round" stroke-width=".72">
+        <path stroke="#FFFFFF" opacity=".23" d="M0.0 4.0l0.2 0.7M4.2 10.6l-0.2 0.7M3.3 6.2l0.3 1.9M1.1 1.7l-0.1 1.6M11.1 5.1l0.3 1.7M12.5 7.8l-0.3 1.5M10.8 3.7l-0.3 1.6M8.8 1.6l-0.4 1.8M6.4 5.6l-0.3 0.6M13.7 12.4l-0.1 1.4M10.2 12.8l0.4 1.0M4.5 12.1l0.2 1.3M3.8 3.4l0.1 1.3M1.2 9.2l0.0 1.2M1.6 12.4l0.4 1.5M1.7 4.2l-0.2 1.2M8.9 6.1l-0.4 0.5M10.6 0.8l0.1 1.9M0.6 10.4l0.2 0.8M7.7 12.1l0.2 0.9M7.3 2.7l0.3 1.7M9.5 6.0l-0.2 1.0M12.7 3.9l-0.3 0.8M1.8 11.9l0.1 1.6M13.1 13.3l0.1 1.2M1.4 11.5l0.3 1.3M2.9 2.6l-0.5 1.7M8.4 3.2l-0.5 1.1M2.3 9.2l0.0 0.5M3.9 9.2l-0.0 0.6M1.5 8.4l-0.0 0.9M10.6 8.9l-0.5 1.1M0.3 2.9l0.4 1.1M8.5 8.4l-0.3 1.4M6.4 1.6l0.4 1.5M6.3 1.5l-0.1 0.8M0.6 4.9l-0.4 1.9M8.8 6.5l-0.4 0.6M4.3 5.0l-0.0 1.0M6.0 3.8l-0.5 0.7M12.2 4.6l0.4 1.9M0.3 8.3l-0.1 0.7M9.9 8.8l-0.3 1.6M4.4 9.9l0.0 1.4M11.1 12.8l0.1 1.3M12.1 0.8l-0.4 1.8M4.8 1.4l-0.3 1.8M3.8 5.2l-0.1 1.3"/>
+        <path stroke="#0A0B0C" opacity=".14" d="M3.8 9.9l0.2 1.7M5.5 13.9l0.2 1.9M13.3 4.1l0.2 1.8M9.4 2.9l-0.4 0.5M4.3 4.0l-0.5 0.7M12.4 2.3l0.3 1.5M10.2 0.8l-0.3 1.0M11.6 12.9l-0.5 1.3M3.9 7.6l-0.4 1.5M4.5 3.4l-0.3 1.2M3.9 8.9l0.2 0.6M2.1 13.2l0.3 0.6M0.4 11.6l0.2 1.6M8.9 6.1l0.3 0.7M8.3 1.3l-0.4 0.7M12.4 10.3l-0.1 1.9M11.2 6.4l-0.2 0.5M6.7 9.5l0.2 1.2M3.2 6.1l0.3 1.6M4.9 11.5l-0.0 1.5M0.1 9.1l-0.0 0.9M7.1 10.4l0.2 1.9M4.7 0.0l0.4 0.5M2.8 1.3l-0.4 1.2M5.3 4.3l0.1 1.8M12.1 7.3l-0.2 1.9M11.7 4.8l-0.4 1.5M3.3 3.8l-0.0 0.6M13.9 12.4l-0.4 1.1M12.2 11.0l0.4 0.6M0.6 1.0l-0.2 1.1M4.5 8.7l0.4 0.8M13.3 7.8l0.3 1.8M13.4 7.7l-0.5 0.6M9.8 3.6l0.3 1.2M7.9 1.3l-0.3 1.4M6.1 11.9l-0.1 1.9M12.7 9.7l0.4 1.9M8.1 3.1l-0.0 1.1M12.8 7.0l-0.0 0.5M1.7 2.8l0.1 1.4M8.5 12.0l0.3 1.3M10.9 9.0l-0.0 1.7M9.3 6.4l-0.4 1.5M9.4 5.4l0.3 1.5M8.8 12.7l-0.1 0.6M4.0 4.0l-0.5 0.5M7.0 1.9l-0.1 1.1"/>
+      </g>
+    </pattern>
+    <g id="crew-eye">
+      <circle cx=".05" cy=".31" r="1.22" fill="#0A0B0C" opacity=".11"/>
+      <circle cx=".07" cy=".25" r="1.08" fill="#0A0B0C" opacity=".22"/>
+      <circle r="1" fill="url(#crew-ivory)"/>
+    </g>
+    <symbol id="mark-prism" viewBox="0 0 48 48">
+      <g transform="rotate(4 24 24)">
+        <path id="crew-shape-prism" d="M17 9Q24 -1 31 9L44 32C48 40 44 44 36 44H12Q-1 44 5 31Z" fill="currentColor"/>
+        <use href="#crew-shape-prism" stroke="currentColor" stroke-opacity=".55" stroke-width="1.35" stroke-dasharray=".5 .65 1 .4 .7 .46"/>
+        <path d="M17 9Q24 -1 31 9L44 32C48 40 44 44 36 44H12Q-1 44 5 31Z" fill="url(#crew-glaze)" stroke="url(#crew-rim)" stroke-width="1.35"/>
+        <path d="M17 9Q24 -1 31 9L44 32C48 40 44 44 36 44H12Q-1 44 5 31Z" fill="url(#crew-fleece)"/>
+        <use href="#crew-eye" transform="translate(17.8 29) rotate(-5) scale(2.7 4.7)"/>
+        <use href="#crew-eye" transform="translate(30.2 29) rotate(-4) scale(2.7 4.7)"/>
+      </g>
+    </symbol>
+    <symbol id="mark-orb" viewBox="0 0 48 48">
+      <g transform="rotate(-7 24 24)">
+        <path id="crew-shape-orb" d="M3 24C3 -4 45 -4 45 24C45 52 3 52 3 24Z" fill="currentColor"/>
+        <use href="#crew-shape-orb" stroke="currentColor" stroke-opacity=".55" stroke-width="1.35" stroke-dasharray=".5 .65 1 .4 .7 .46"/>
+        <path d="M3 24C3 -4 45 -4 45 24C45 52 3 52 3 24Z" fill="url(#crew-glaze)" stroke="url(#crew-rim)" stroke-width="1.35"/>
+        <path d="M3 24C3 -4 45 -4 45 24C45 52 3 52 3 24Z" fill="url(#crew-fleece)"/>
+        <use href="#crew-eye" transform="translate(17.6 24) rotate(-5) scale(3.3 4.5)"/>
+        <use href="#crew-eye" transform="translate(30.4 24) rotate(-4) scale(3.3 4.5)"/>
+      </g>
+    </symbol>
+    <symbol id="mark-cloud" viewBox="0 0 48 48">
+      <g transform="rotate(-6 24 24)">
+        <path id="crew-shape-cloud" d="M4 24C2 17 7 12 14 12C18 3 32 4 34 13C42 12 46 19 44 25C50 33 41 42 34 40C30 46 20 46 16 41C7 43 -2 34 4 24Z" fill="currentColor"/>
+        <use href="#crew-shape-cloud" stroke="currentColor" stroke-opacity=".55" stroke-width="1.35" stroke-dasharray=".5 .65 1 .4 .7 .46"/>
+        <path d="M4 24C2 17 7 12 14 12C18 3 32 4 34 13C42 12 46 19 44 25C50 33 41 42 34 40C30 46 20 46 16 41C7 43 -2 34 4 24Z" fill="url(#crew-glaze)" stroke="url(#crew-rim)" stroke-width="1.35"/>
+        <path d="M4 24C2 17 7 12 14 12C18 3 32 4 34 13C42 12 46 19 44 25C50 33 41 42 34 40C30 46 20 46 16 41C7 43 -2 34 4 24Z" fill="url(#crew-fleece)"/>
+        <use href="#crew-eye" transform="translate(17 27) rotate(-5) scale(4.1 5.65)"/>
+        <use href="#crew-eye" transform="translate(31 27) rotate(-4) scale(4.1 5.65)"/>
+      </g>
+    </symbol>
+    <symbol id="mark-cube" viewBox="0 0 48 48">
+      <g transform="rotate(-4 24 24)">
+        <path id="crew-shape-cube" d="M4 15Q4 4 16 4L32 4Q44 4 44 16V32Q44 44 32 44H16Q4 44 4 32Z" fill="currentColor"/>
+        <use href="#crew-shape-cube" stroke="currentColor" stroke-opacity=".55" stroke-width="1.35" stroke-dasharray=".5 .65 1 .4 .7 .46"/>
+        <path d="M4 15Q4 4 16 4L32 4Q44 4 44 16V32Q44 44 32 44H16Q4 44 4 32Z" fill="url(#crew-glaze)" stroke="url(#crew-rim)" stroke-width="1.35"/>
+        <path d="M4 15Q4 4 16 4L32 4Q44 4 44 16V32Q44 44 32 44H16Q4 44 4 32Z" fill="url(#crew-fleece)"/>
+        <use href="#crew-eye" transform="translate(17 26) rotate(-5) scale(3.4 4.15)"/>
+        <use href="#crew-eye" transform="translate(31 26) rotate(-4) scale(3.4 4.15)"/>
+      </g>
+    </symbol>
+    <symbol id="mark-hex" viewBox="0 0 48 48">
+      <g transform="rotate(4 24 24)">
+        <path id="crew-shape-hex" d="M16 4Q24 2 32 4Q36 5 39 11L45 22Q46 26 43 31L37 41Q34 45 28 45H18Q12 45 10 41L3 29Q1 24 4 18L10 8Q12 4 16 4Z" fill="currentColor"/>
+        <use href="#crew-shape-hex" stroke="currentColor" stroke-opacity=".55" stroke-width="1.35" stroke-dasharray=".5 .65 1 .4 .7 .46"/>
+        <path d="M16 4Q24 2 32 4Q36 5 39 11L45 22Q46 26 43 31L37 41Q34 45 28 45H18Q12 45 10 41L3 29Q1 24 4 18L10 8Q12 4 16 4Z" fill="url(#crew-glaze)" stroke="url(#crew-rim)" stroke-width="1.35"/>
+        <path d="M16 4Q24 2 32 4Q36 5 39 11L45 22Q46 26 43 31L37 41Q34 45 28 45H18Q12 45 10 41L3 29Q1 24 4 18L10 8Q12 4 16 4Z" fill="url(#crew-fleece)"/>
+        <use href="#crew-eye" transform="translate(17.4 25) rotate(-5) scale(2.7 5.1)"/>
+        <use href="#crew-eye" transform="translate(30.6 25) rotate(-4) scale(2.7 5.1)"/>
+      </g>
+    </symbol>
+    <symbol id="mark-capsule" viewBox="0 0 48 48">
+      <g transform="rotate(-5 24 24)">
+        <path id="crew-shape-capsule" d="M2 24Q2 10 17 10H31C51 10 51 38 31 38H17Q2 38 2 24Z" fill="currentColor"/>
+        <use href="#crew-shape-capsule" stroke="currentColor" stroke-opacity=".55" stroke-width="1.35" stroke-dasharray=".5 .65 1 .4 .7 .46"/>
+        <path d="M2 24Q2 10 17 10H31C51 10 51 38 31 38H17Q2 38 2 24Z" fill="url(#crew-glaze)" stroke="url(#crew-rim)" stroke-width="1.35"/>
+        <path d="M2 24Q2 10 17 10H31C51 10 51 38 31 38H17Q2 38 2 24Z" fill="url(#crew-fleece)"/>
+        <use href="#crew-eye" transform="translate(17.5 25) rotate(-5) scale(3.15 4.7)"/>
+        <use href="#crew-eye" transform="translate(30.5 25) rotate(-4) scale(3.15 4.7)"/>
+      </g>
+    </symbol>
+    <symbol id="mark-ghost" viewBox="0 0 48 48">
+      <g transform="rotate(5 24 24)">
+        <path id="crew-shape-ghost" d="M9 29Q7 8 24 7Q41 7 39 29C52 40 40 47 34 39C32 46 26 45 24 40C20 46 15 45 14 39C6 47 -3 38 9 29Z" fill="currentColor"/>
+        <use href="#crew-shape-ghost" stroke="currentColor" stroke-opacity=".55" stroke-width="1.35" stroke-dasharray=".5 .65 1 .4 .7 .46"/>
+        <path d="M9 29Q7 8 24 7Q41 7 39 29C52 40 40 47 34 39C32 46 26 45 24 40C20 46 15 45 14 39C6 47 -3 38 9 29Z" fill="url(#crew-glaze)" stroke="url(#crew-rim)" stroke-width="1.35"/>
+        <path d="M9 29Q7 8 24 7Q41 7 39 29C52 40 40 47 34 39C32 46 26 45 24 40C20 46 15 45 14 39C6 47 -3 38 9 29Z" fill="url(#crew-fleece)"/>
+        <use href="#crew-eye" transform="translate(18 26) rotate(-5) scale(3.1 4.2)"/>
+        <use href="#crew-eye" transform="translate(30 26) rotate(-4) scale(3.1 4.2)"/>
+      </g>
+    </symbol>
+    <symbol id="mark-block" viewBox="0 0 48 48">
+      <g transform="rotate(-7 24 24)">
+        <path id="crew-shape-block" d="M4 13Q4 6 13 6L35 7Q44 7 44 16L43 34Q42 42 34 42H13Q4 42 4 33Z" fill="currentColor"/>
+        <use href="#crew-shape-block" stroke="currentColor" stroke-opacity=".55" stroke-width="1.35" stroke-dasharray=".5 .65 1 .4 .7 .46"/>
+        <path d="M4 13Q4 6 13 6L35 7Q44 7 44 16L43 34Q42 42 34 42H13Q4 42 4 33Z" fill="url(#crew-glaze)" stroke="url(#crew-rim)" stroke-width="1.35"/>
+        <path d="M4 13Q4 6 13 6L35 7Q44 7 44 16L43 34Q42 42 34 42H13Q4 42 4 33Z" fill="url(#crew-fleece)"/>
+        <use href="#crew-eye" transform="translate(17.5 25) rotate(-5) scale(2.4 5.5)"/>
+        <use href="#crew-eye" transform="translate(30.5 25) rotate(-4) scale(2.4 5.5)"/>
+      </g>
+    </symbol>
+    <symbol id="mark-star" viewBox="0 0 48 48">
+      <g transform="rotate(2 24 24)">
+        <path id="crew-shape-star" d="M19 6Q24 1 30 7L36 12Q48 15 43 26L39 38Q37 44 30 43H16Q8 44 7 35L3 23Q1 17 9 13Z" fill="currentColor"/>
+        <use href="#crew-shape-star" stroke="currentColor" stroke-opacity=".55" stroke-width="1.35" stroke-dasharray=".5 .65 1 .4 .7 .46"/>
+        <path d="M19 6Q24 1 30 7L36 12Q48 15 43 26L39 38Q37 44 30 43H16Q8 44 7 35L3 23Q1 17 9 13Z" fill="url(#crew-glaze)" stroke="url(#crew-rim)" stroke-width="1.35"/>
+        <path d="M19 6Q24 1 30 7L36 12Q48 15 43 26L39 38Q37 44 30 43H16Q8 44 7 35L3 23Q1 17 9 13Z" fill="url(#crew-fleece)"/>
+        <use href="#crew-eye" transform="translate(17.4 28) rotate(-5) scale(3.1 4.4)"/>
+        <use href="#crew-eye" transform="translate(30.6 28) rotate(-4) scale(3.1 4.4)"/>
+      </g>
+    </symbol>
+    <symbol id="mark-bean" viewBox="0 0 48 48">
+      <g transform="rotate(-7 24 24)">
+        <path id="crew-shape-bean" d="M3 30C3 4 45 3 45 31Q45 41 36 38Q32 42 28 39Q24 43 19 39Q14 42 10 38Q2 40 3 30Z" fill="currentColor"/>
+        <use href="#crew-shape-bean" stroke="currentColor" stroke-opacity=".55" stroke-width="1.35" stroke-dasharray=".5 .65 1 .4 .7 .46"/>
+        <path d="M3 30C3 4 45 3 45 31Q45 41 36 38Q32 42 28 39Q24 43 19 39Q14 42 10 38Q2 40 3 30Z" fill="url(#crew-glaze)" stroke="url(#crew-rim)" stroke-width="1.35"/>
+        <path d="M3 30C3 4 45 3 45 31Q45 41 36 38Q32 42 28 39Q24 43 19 39Q14 42 10 38Q2 40 3 30Z" fill="url(#crew-fleece)"/>
+        <use href="#crew-eye" transform="translate(18 27) rotate(-5) scale(2.7 4.65)"/>
+        <use href="#crew-eye" transform="translate(30 27) rotate(-4) scale(2.7 4.65)"/>
+      </g>
+    </symbol>
+    <symbol id="mark-drop" viewBox="0 0 48 48">
+      <g transform="rotate(5 24 24)">
+        <path id="crew-shape-drop" d="M18 8Q23 0 29 8L39 24C50 52 -1 52 10 24Z" fill="currentColor"/>
+        <use href="#crew-shape-drop" stroke="currentColor" stroke-opacity=".55" stroke-width="1.35" stroke-dasharray=".5 .65 1 .4 .7 .46"/>
+        <path d="M18 8Q23 0 29 8L39 24C50 52 -1 52 10 24Z" fill="url(#crew-glaze)" stroke="url(#crew-rim)" stroke-width="1.35"/>
+        <path d="M18 8Q23 0 29 8L39 24C50 52 -1 52 10 24Z" fill="url(#crew-fleece)"/>
+        <use href="#crew-eye" transform="translate(17.8 29) rotate(-5) scale(3.25 5.1)"/>
+        <use href="#crew-eye" transform="translate(30.2 29) rotate(-4) scale(3.25 5.1)"/>
+      </g>
+    </symbol>
+    <symbol id="mark-arch" viewBox="0 0 48 48">
+      <g transform="rotate(-2 24 24)">
+        <path id="crew-shape-arch" d="M7 25C7 -1 41 -1 41 25V36Q41 47 32 40Q28 45 24 40Q19 45 15 40Q6 47 7 36Z" fill="currentColor"/>
+        <use href="#crew-shape-arch" stroke="currentColor" stroke-opacity=".55" stroke-width="1.35" stroke-dasharray=".5 .65 1 .4 .7 .46"/>
+        <path d="M7 25C7 -1 41 -1 41 25V36Q41 47 32 40Q28 45 24 40Q19 45 15 40Q6 47 7 36Z" fill="url(#crew-glaze)" stroke="url(#crew-rim)" stroke-width="1.35"/>
+        <path d="M7 25C7 -1 41 -1 41 25V36Q41 47 32 40Q28 45 24 40Q19 45 15 40Q6 47 7 36Z" fill="url(#crew-fleece)"/>
+        <use href="#crew-eye" transform="translate(17.4 27) rotate(-5) scale(2.6 5.4)"/>
+        <use href="#crew-eye" transform="translate(30.6 27) rotate(-4) scale(2.6 5.4)"/>
+      </g>
+    </symbol>
+  </defs>
+  <use href="#mark-prism" x="12" y="12" width="96" height="96" color="#86CE24"/>
+  <use href="#mark-orb" x="132" y="12" width="96" height="96" color="#13BD85"/>
+  <use href="#mark-cloud" x="252" y="12" width="96" height="96" color="#1EBDE9"/>
+  <use href="#mark-cube" x="372" y="12" width="96" height="96" color="#398DF3"/>
+  <use href="#mark-hex" x="12" y="132" width="96" height="96" color="#8550EE"/>
+  <use href="#mark-capsule" x="132" y="132" width="96" height="96" color="#ED48B5"/>
+  <use href="#mark-ghost" x="252" y="132" width="96" height="96" color="#F073A1"/>
+  <use href="#mark-block" x="372" y="132" width="96" height="96" color="#EE4C49"/>
+  <use href="#mark-star" x="12" y="252" width="96" height="96" color="#F2B618"/>
+  <use href="#mark-bean" x="132" y="252" width="96" height="96" color="#5757E5"/>
+  <use href="#mark-drop" x="252" y="252" width="96" height="96" color="#F88718"/>
+  <use href="#mark-arch" x="372" y="252" width="96" height="96" color="#CBA363"/>
+</svg>

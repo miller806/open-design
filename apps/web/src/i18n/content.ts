@@ -449,6 +449,7 @@ const DE_DESIGN_SYSTEM_SUMMARIES: Record<string, string> = {
   xiaohongshu: 'Lifestyle-UGC-Social-Plattform. Singuläres Brand-Rot, großzügiger Radius, content-first.',
   wechat: 'WeChat Mini Programs. Frisches Grün (#07C160), PingFang SC, Chat-Bubble-UI, Tab-Leiste.',
   zapier: 'Automatisierungsplattform. Warmes Orange, freundlich illustrationsgetrieben.',
+  'crew-signal': "Sanftes Weiß am Tag, Graphit bei Nacht. Kompakte Typografie, farbige Erkennungszeichen, invertierte Hauptaktionen und dezente Übergänge für dichte Arbeitsbereiche.",
 };
 
 const DE_DESIGN_SYSTEM_CATEGORIES: Record<string, string> = {

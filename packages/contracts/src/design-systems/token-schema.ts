@@ -209,6 +209,14 @@ export const TOKEN_SCHEMA: readonly TokenSpec[] = [
  * TOKEN_SCHEMA (typically as a B-slot or A2) and remove it here.
  */
 export const BRAND_EXTENSIONS: Readonly<Record<string, readonly string[]>> = {
+  "crew-signal": [
+    "--rail", "--lane", "--hover", "--muted-control", "--record-stroke", "--nav-active", "--veil",
+    "--signal-violet", "--signal-mint", "--elev-card",
+    "--info", "--tag-teal", "--tag-rose",
+    "--crew-ink", "--crew-1", "--crew-2", "--crew-3", "--crew-4", "--crew-5", "--crew-6",
+    "--crew-7", "--crew-8", "--crew-9", "--crew-10", "--crew-11", "--crew-12",
+    "--motion-enter", "--motion-exit", "--motion-handoff", "--motion-theme",
+  ],
   "modern-engineering-workspace": [
     "--info", "--neutral", "--control", "--row", "--header", "--sidebar", "--rail",
     "--hover", "--selected", "--disabled", "--button-primary",

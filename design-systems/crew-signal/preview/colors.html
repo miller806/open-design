@@ -1,0 +1,195 @@
+<!doctype html><html lang="en" data-theme="light"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Crew Signal · Semantic palette</title>
+<style>
+/* design-systems/crew-signal/tokens.css
+ * Crew Signal — clear white by day, graphite by night.
+ * Semantic tokens drive every component. Identity hues stay stable across themes.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Day — crisp white canvas with quiet cool-tinted navigation and subtle elevation */
+  --bg: #ffffff;
+  --surface: #fafbfc;
+  --surface-warm: #ffffff;
+  --rail: #f8f9fb;
+  --lane: #ffffff;
+  --hover: color-mix(in oklab, var(--fg) 4.5%, transparent);
+  --muted-control: color-mix(in oklab, var(--fg) 3%, var(--bg));
+  --record-stroke: color-mix(in oklab, var(--fg) 10%, transparent);
+  --nav-active: color-mix(in oklab, var(--accent) 8%, var(--rail));
+  --veil: color-mix(in srgb, var(--fg) 18%, transparent);
+  --signal-violet: #6660eb;
+  --signal-mint: #14ac86;
+  --elev-card: 0 1px 2px rgb(24 29 40 / 5%), 0 3px 10px rgb(24 29 40 / 4%);
+
+  /* Foreground */
+  --fg: #161618;
+  --fg-2: #424246;
+  --muted: #67676d;
+  --meta: #68686d;
+
+  /* Border */
+  --border: #e0e2e6;
+  --border-soft: #edeef1;
+
+  /* Accent — progress / selection / focus */
+  --accent: #514ccf;
+  --accent-on: #ffffff;
+  --accent-hover: #4048c7;
+  --accent-active: #353cb1;
+
+  /* Semantic feedback */
+  --success: #08765a;
+  --warn: #895600;
+  --danger: #b8293d;
+  --info: #0b6c8c;
+
+  /* Classification accents */
+  --tag-teal: #0b7266;
+  --tag-rose: #b23b81;
+
+  /* Identity hues — fixed across both themes */
+  --crew-ink: #0a0b0c;
+  --crew-1: #86ce24;
+  --crew-2: #13bd85;
+  --crew-3: #1ebde9;
+  --crew-4: #398df3;
+  --crew-5: #8550ee;
+  --crew-6: #ed48b5;
+  --crew-7: #f073a1;
+  --crew-8: #ee4c49;
+  --crew-9: #f2b618;
+  --crew-10: #5757e5;
+  --crew-11: #f88718;
+  --crew-12: #cba363;
+
+  /* Typography */
+  --font-display: Inter, "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-mono: "JetBrains Mono", "SF Mono", Consolas, ui-monospace, monospace;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 15px;
+  --text-xl: 16px;
+  --text-2xl: 20px;
+  --text-3xl: 26px;
+  --text-4xl: 32px;
+  --leading-body: 1.45;
+  --leading-tight: 1.2;
+  --tracking-display: -0.02em;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Section rhythm */
+  --section-y-desktop: 20px;
+  --section-y-tablet: 16px;
+  --section-y-phone: 12px;
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 2px 6px rgb(24 29 40 / 5%), 0 16px 48px rgb(24 29 40 / 13%);
+
+  /* Focus */
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --motion-enter: 200ms;
+  --motion-exit: 140ms;
+  --motion-handoff: 460ms;
+  --motion-theme: 500ms;
+  --ease-standard: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Layout */
+  --container-max: 1920px;
+  --container-gutter-desktop: 20px;
+  --container-gutter-tablet: 16px;
+  --container-gutter-phone: 12px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #121213;
+  --surface: #19191a;
+  --surface-warm: #232324;
+  --rail: #0c0c0d;
+  --lane: #19191a;
+  --hover: color-mix(in oklab, var(--fg) 6%, transparent);
+  --muted-control: color-mix(in oklab, var(--fg) 5%, var(--bg));
+  --record-stroke: rgb(255 255 255 / 8%);
+  --nav-active: color-mix(in oklab, var(--fg) 10%, transparent);
+  --veil: rgb(6 7 9 / 48%);
+  --signal-violet: #8176ff;
+  --signal-mint: #24c493;
+  --elev-card: 0 1px 3px rgb(0 0 0 / 14%);
+
+  --fg: #f6f6f7;
+  --fg-2: #c4c4c9;
+  --muted: #a3a3aa;
+  --meta: #a4a4a9;
+
+  --border: #303033;
+  --border-soft: #27272a;
+
+  --accent: #978aff;
+  --accent-on: #0a0b0c;
+  --accent-hover: #a3a8ff;
+  --accent-active: #777de8;
+
+  --success: #48d6a2;
+  --warn: #f4bf55;
+  --danger: #ff7e88;
+  --info: #66c8f2;
+
+  --tag-teal: #45c7b5;
+  --tag-rose: #e278b4;
+
+  --elev-raised: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 12px 28px rgb(0 0 0 / 30%);
+}
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--font-body);font-variant-numeric:tabular-nums}
+main{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:20px 0;overflow-wrap:anywhere}
+header,.row{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+header{border-bottom:1px solid var(--border-soft);margin-bottom:22px;justify-content:space-between}
+h1,h2,h3{margin:0;font-family:var(--font-display);line-height:1.2;letter-spacing:-.02em}
+h1{font-size:var(--text-xl)}h2{font-size:var(--text-lg)}h3{font-size:var(--text-lg)}
+p{margin:0;color:var(--muted)}small,.muted{color:var(--muted);font-size:var(--text-xs)}
+code{font:12px/1.4 var(--font-mono);color:var(--muted)}
+button{border:1px solid var(--border);background:var(--surface);color:var(--fg);border-radius:var(--radius-sm);min-height:32px;padding:0 12px;font:inherit;cursor:pointer}
+button:hover{background:var(--surface-warm)}
+:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+section,.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.sw{border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;background:var(--surface-warm)}
+.sw i{display:block;height:54px;background:var(--c)}
+.sw div{padding:8px 10px;display:grid;gap:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:3px 9px;font-size:12px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+a{color:var(--accent)}
+</style>
+<main><header><div><p>Crew Signal / Semantic palette</p><h1>Surface, signal and identity colours</h1></div><button type="button" id="themeToggle">Switch to Night</button></header><section><div class="row"><h2>Semantic tokens</h2><small>Day is the default. Night uses data-theme="dark".</small></div><div class="grid"><div class="sw"><i style="--c: var(--rail)"></i><div><strong>--rail</strong><code>rail</code></div></div><div class="sw"><i style="--c: var(--lane)"></i><div><strong>--lane</strong><code>lane</code></div></div><div class="sw"><i style="--c: var(--signal-violet)"></i><div><strong>--signal-violet</strong><code>signal-violet</code></div></div><div class="sw"><i style="--c: var(--signal-mint)"></i><div><strong>--signal-mint</strong><code>signal-mint</code></div></div><div class="sw"><i style="--c: var(--bg)"></i><div><strong>--bg</strong><code>bg</code></div></div><div class="sw"><i style="--c: var(--surface)"></i><div><strong>--surface</strong><code>surface</code></div></div><div class="sw"><i style="--c: var(--surface-warm)"></i><div><strong>--surface-warm</strong><code>surface-warm</code></div></div><div class="sw"><i style="--c: var(--border)"></i><div><strong>--border</strong><code>border</code></div></div><div class="sw"><i style="--c: var(--border-soft)"></i><div><strong>--border-soft</strong><code>border-soft</code></div></div><div class="sw"><i style="--c: var(--fg)"></i><div><strong>--fg</strong><code>fg</code></div></div><div class="sw"><i style="--c: var(--fg-2)"></i><div><strong>--fg-2</strong><code>fg-2</code></div></div><div class="sw"><i style="--c: var(--muted)"></i><div><strong>--muted</strong><code>muted</code></div></div><div class="sw"><i style="--c: var(--meta)"></i><div><strong>--meta</strong><code>meta</code></div></div><div class="sw"><i style="--c: var(--accent)"></i><div><strong>--accent</strong><code>accent</code></div></div><div class="sw"><i style="--c: var(--accent-hover)"></i><div><strong>--accent-hover</strong><code>accent-hover</code></div></div><div class="sw"><i style="--c: var(--accent-active)"></i><div><strong>--accent-active</strong><code>accent-active</code></div></div><div class="sw"><i style="--c: var(--success)"></i><div><strong>--success</strong><code>success</code></div></div><div class="sw"><i style="--c: var(--warn)"></i><div><strong>--warn</strong><code>warn</code></div></div><div class="sw"><i style="--c: var(--danger)"></i><div><strong>--danger</strong><code>danger</code></div></div><div class="sw"><i style="--c: var(--info)"></i><div><strong>--info</strong><code>info</code></div></div><div class="sw"><i style="--c: var(--tag-teal)"></i><div><strong>--tag-teal</strong><code>tag-teal</code></div></div><div class="sw"><i style="--c: var(--tag-rose)"></i><div><strong>--tag-rose</strong><code>tag-rose</code></div></div></div></section>
+<section><div class="row"><h2>Identity hues</h2><small>Stable across themes</small></div><div class="row"><span class="pill" style="--c: var(--crew-1)"><i></i>crew-1</span><span class="pill" style="--c: var(--crew-2)"><i></i>crew-2</span><span class="pill" style="--c: var(--crew-3)"><i></i>crew-3</span><span class="pill" style="--c: var(--crew-4)"><i></i>crew-4</span><span class="pill" style="--c: var(--crew-5)"><i></i>crew-5</span><span class="pill" style="--c: var(--crew-6)"><i></i>crew-6</span><span class="pill" style="--c: var(--crew-7)"><i></i>crew-7</span><span class="pill" style="--c: var(--crew-8)"><i></i>crew-8</span><span class="pill" style="--c: var(--crew-9)"><i></i>crew-9</span><span class="pill" style="--c: var(--crew-10)"><i></i>crew-10</span><span class="pill" style="--c: var(--crew-11)"><i></i>crew-11</span><span class="pill" style="--c: var(--crew-12)"><i></i>crew-12</span></div></section>
+<section><div class="row"><h2>Role map</h2></div><p>Use small colored marks for identity, labeled dots for categories and text with icons for feedback.</p></section></main>
+<script>
+(function(){var r=document.documentElement,t=document.getElementById('themeToggle');if(!t)return;function s(){t.textContent=r.dataset.theme==='light'?'Switch to Night':'Switch to Day'}t.addEventListener('click',function(){r.dataset.theme=r.dataset.theme==='light'?'dark':'light';s()});s()})();
+</script></html>

@@ -1085,6 +1085,7 @@ export const KO_DESIGN_SYSTEM_SUMMARIES: Record<string, string> = {
   'x-ai': 'Elon Musk의 AI 연구소. 극단적인 모노크롬, 미래적 미니멀리즘.',
   'xiaohongshu': '라이프스타일 UGC 소셜 플랫폼. 단일 브랜드 레드, 넉넉한 라운드, 콘텐츠 우선.',
   'zapier': '자동화 플랫폼. 따뜻한 오렌지, 친근한 일러스트 중심.',
+  'crew-signal': "낮에는 부드러운 흰색, 밤에는 흑연색을 사용합니다. 간결한 타이포그래피와 색상별 식별 마크, 반전 색상의 기본 버튼, 은은한 전환 효과로 정보가 많은 작업 공간을 정돈합니다.",
 };
 
 export const KO_DESIGN_SYSTEM_CATEGORIES: Record<string, string> = {

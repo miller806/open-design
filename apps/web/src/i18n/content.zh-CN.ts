@@ -1089,6 +1089,7 @@ export const ZH_CN_DESIGN_SYSTEM_SUMMARIES: Record<string, string> = {
   'x-ai': 'Elon Musk 的 AI 实验室。极简单色、未来主义极简风。',
   'xiaohongshu': '生活方式 UGC 社交平台。单一品牌红、宽裕的圆角、内容优先。',
   'zapier': '自动化平台。温暖的橙色，友好的插画驱动风格。',
+  'crew-signal': "日间采用清透白底，夜间采用石墨色。留白和细线分隔紧凑的卡片，彩色图标、进度环和跨栏动效帮助追踪工作。",
 };
 
 export const ZH_CN_DESIGN_SYSTEM_CATEGORIES: Record<string, string> = {

@@ -1085,6 +1085,7 @@ export const TR_DESIGN_SYSTEM_SUMMARIES: Record<string, string> = {
   'x-ai': 'Elon Musk\'ın yapay zeka laboratuvarı. Sade tek renk, fütüristik minimalizm.',
   'xiaohongshu': 'Yaşam tarzı UGC sosyal platformu. Tekil marka kırmızısı, cömert köşe yarıçapı, içerik öncelikli.',
   'zapier': 'Otomasyon platformu. Sıcak turuncu, samimi illüstrasyon odaklı.',
+  'crew-signal': "Gündüz yumuşak beyaz, gece grafit tonları. Yoğun çalışma alanları için kompakt tipografi, renkli kimlik işaretleri, ters renkli ana düğmeler ve hafif geçişler.",
 };
 
 export const TR_DESIGN_SYSTEM_CATEGORIES: Record<string, string> = {

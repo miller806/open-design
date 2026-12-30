@@ -1085,6 +1085,7 @@ export const PT_BR_DESIGN_SYSTEM_SUMMARIES: Record<string, string> = {
   'x-ai': 'Laboratório de IA de Elon Musk. Monocromático austero, minimalismo futurista.',
   'xiaohongshu': 'Plataforma social de UGC de lifestyle. Vermelho de marca singular, raio generoso, foco no conteúdo.',
   'zapier': 'Plataforma de automação. Laranja quente, amigável e guiada por ilustrações.',
+  'crew-signal': "Branco suave de dia e grafite à noite. Tipografia compacta, marcas coloridas de identificação, botões principais com cores invertidas e transições sutis.",
 };
 
 export const PT_BR_DESIGN_SYSTEM_CATEGORIES: Record<string, string> = {

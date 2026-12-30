@@ -1085,6 +1085,7 @@ export const HU_DESIGN_SYSTEM_SUMMARIES: Record<string, string> = {
   'x-ai': 'Elon Musk AI-laborja. Rideg monokróm, futurisztikus minimalizmus.',
   'xiaohongshu': 'Életstílus UGC közösségi platform. Egyetlen márkavörös, bőséges lekerekítés, tartalom-első.',
   'zapier': 'Automatizálási platform. Meleg narancs, barátságos, illusztráció-vezérelt.',
+  'crew-signal': "Lágy fehér nappal, grafit éjjel. Tömör tipográfia, színes azonosítójelek, inverz főgombok és finom átmenetek az adatokban gazdag munkafelületeken.",
 };
 
 export const HU_DESIGN_SYSTEM_CATEGORIES: Record<string, string> = {

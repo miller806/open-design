@@ -1085,6 +1085,7 @@ export const JA_DESIGN_SYSTEM_SUMMARIES: Record<string, string> = {
   'x-ai': 'イーロン・マスクの AI 研究所。極端なモノクローム、未来的なミニマリズム。',
   'xiaohongshu': 'ライフスタイル UGC ソーシャルプラットフォーム。単一のブランドレッド、ゆったりとした角丸、コンテンツ第一。',
   'zapier': '自動化プラットフォーム。温かみのあるオレンジ、親しみやすいイラスト主導。',
+  'crew-signal': "昼はやわらかな白、夜はグラファイト。コンパクトな文字組み、色分けした識別マーク、反転配色の主要ボタン、控えめな動きで情報量の多い作業画面を整えます。",
 };
 
 export const JA_DESIGN_SYSTEM_CATEGORIES: Record<string, string> = {

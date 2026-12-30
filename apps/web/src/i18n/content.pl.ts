@@ -1085,6 +1085,7 @@ export const PL_DESIGN_SYSTEM_SUMMARIES: Record<string, string> = {
   'x-ai': 'Laboratorium AI Elona Muska. Surowa monochromia, futurystyczny minimalizm.',
   'xiaohongshu': 'Lifestylowa platforma społecznościowa UGC. Charakterystyczna czerwień marki, hojne zaokrąglenia, treść na pierwszym miejscu.',
   'zapier': 'Platforma automatyzacji. Ciepły pomarańcz, przyjazna, oparta na ilustracjach.',
+  'crew-signal': "Delikatna biel za dnia, grafit nocą. Zwarta typografia, kolorowe oznaczenia, przyciski główne w odwróconych kolorach i subtelne przejścia w rozbudowanych obszarach roboczych.",
 };
 
 export const PL_DESIGN_SYSTEM_CATEGORIES: Record<string, string> = {

@@ -1085,6 +1085,7 @@ export const ID_DESIGN_SYSTEM_SUMMARIES: Record<string, string> = {
   'x-ai': 'Lab AI milik Elon Musk. Monokrom tegas, minimalisme futuristik.',
   'xiaohongshu': 'Platform sosial UGC gaya hidup. Merah merek tunggal, radius longgar, mengutamakan konten.',
   'zapier': 'Platform otomatisasi. Oranye hangat, ramah dan digerakkan ilustrasi.',
+  'crew-signal': "Putih lembut pada siang hari dan grafit pada malam hari. Tipografi ringkas, penanda identitas berwarna, tombol utama dengan warna terbalik, dan transisi halus.",
 };
 
 export const ID_DESIGN_SYSTEM_CATEGORIES: Record<string, string> = {

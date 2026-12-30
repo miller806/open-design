@@ -304,6 +304,7 @@ export const RU_DESIGN_SYSTEM_SUMMARIES: Record<string, string> = {
   xiaohongshu: 'Lifestyle UGC-соцсеть. Единый фирменный красный, щедрый радиус, content-first.',
   wechat: 'Мини-программы WeChat. Свежий зелёный (#07C160), PingFang SC, UI с чат-пузырями, панель вкладок.',
   zapier: 'Платформа автоматизации. Теплый оранжевый, дружелюбная иллюстративная подача.',
+  'crew-signal': "Днём — мягкий белый, ночью — графит. Компактная типографика, цветные метки, инверсные основные кнопки и плавные переходы для насыщенных данными рабочих пространств.",
 };
 
 export const RU_DESIGN_SYSTEM_CATEGORIES: Record<string, string> = {
